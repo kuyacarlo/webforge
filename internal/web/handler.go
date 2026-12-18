@@ -84,6 +84,7 @@ func (h *Handler) Routes(mux *http.ServeMux) {
 	}
 
 	pub("GET /login", h.login)
+	pub("GET /signup", h.login)
 	pub("GET /signed-out", h.signedOut)
 	pub("/", h.notFound)
 
