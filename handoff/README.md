@@ -15,6 +15,7 @@ Source of truth: `../MVP-HANDOFF.md` (rev 2). Shared context every agent reads f
 | E5 deploy | `60-E5-deploy.md` | **yes** (fresh box/andromeda) | E1; DEP-7 needs E2 | MVP launch |
 | E6 providers | `70-E6-providers.md` | partial | owner OAuth creds for PRV-1 | "any Git host" claim |
 | E7 design conformance | `80-E7-design.md` | no (uidev + Playwright) | E3 run first | DSN-S1 "N of 37" |
+| E9 prebuilds | `95-E9-prebuilds.md` | partial | E1 green; E0 for seam change | cold-start parity, image GC |
 
 ## Dispatch order
 
@@ -38,6 +39,7 @@ Source of truth: `../MVP-HANDOFF.md` (rev 2). Shared context every agent reads f
 - E7 screen diffs (needs E3 evidence + manifest)
 - E4 SEC-9 under-load (needs E2 harness)
 - DEP-7 sysctls (needs PERF-10 findings)
+- E9 prebuilds (needs E1 green for e2e coverage; PB-A can start on unit/integration tests earlier)
 
 ## Conflict map (don't double-assign)
 
@@ -46,6 +48,7 @@ Source of truth: `../MVP-HANDOFF.md` (rev 2). Shared context every agent reads f
 - `tests/design/` — E7 owns
 - `internal/web/templates` + `internal/web/static` — E3 fixes small, E7 reports diffs; E7 does NOT fix, E3 does NOT pixel-diff
 - `internal/core` — nobody touches; violations → `chore(core):` commit + report
+- `internal/workspace/build.go`, `cmd/webforge/adapters.go` — E9 owns; E1 only extends e2e coverage
 
 ## Reporting
 

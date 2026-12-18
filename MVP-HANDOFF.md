@@ -120,9 +120,10 @@ Quality:
 
 | Area | State | Risk |
 |------|-------|------|
-| Full e2e on live Podman | Written, not recently confirmed | **High** — E2E-1 first |
-| `webforge/base:bookworm` image | Referenced as default; e2e uses `debian:bookworm-slim` stand-in. **Does it exist?** | **High** — critical path |
-| Scale: any concurrency evidence | None — PERF-6..10 don't exist yet | **High** — mentor requirement |
+| Full e2e on live Podman | **Green 5/5 (2026-12-18, 274s)** | Low — rerun on changes |
+| `webforge/base:bookworm` image | **Built** (`images/base/Containerfile`); install.sh builds it when missing | Low |
+| Scale: concurrency evidence | PERF-6 + SEC-9 done via `cmd/webforge-load` (200 sessions, 0 fail); PERF-7/8/9/10 pending live install | Medium |
+| Prebuilds / cold start | Every create pays clone + `devcontainer build`; no image reuse or GC | **High** — biggest Codespaces-parity gap; spec'd in `handoff/95-E9-prebuilds.md` (E9) |
 | Email verification (`/verify`) | Not in code; spec says unverified can't create workspaces | Medium — decide now (see below) |
 | Docker Engine parity | Code supports it; e2e is Podman-only | Medium — cut claim unless E2E-2 green |
 | Wildcard TLS DNS-01 | Caddyfile block commented pending DNS plugin build | Medium |
@@ -138,15 +139,16 @@ Quality:
 
 ## Critical Path (ordered)
 
-1. **E2E-1 on Podman** — prove the slice before building anything new.
-2. **Build `webforge/base:bookworm`** — first Done-When bullet depends on it; e2e currently substitutes a stand-in.
-3. **Stub-agent load harness** — fake agent + k6/Go load tool; run PERF-6..9 without real containers.
+1. ~~E2E-1 on Podman~~ — **done, 5/5 green.**
+2. ~~Build `webforge/base:bookworm`~~ — **done.**
+3. ~~Stub-agent load harness~~ — **done** (`cmd/webforge-load`); PERF-7/8/9 still need the live dashboard.
 4. **PERF-10 on andromeda** — ramp real workspaces to failure; publish ceiling + first-breaking limit.
 5. **Sysctls in `install.sh`** — raise/document inotify etc. per PERF-10 findings; rerun.
 6. **Real GitHub OAuth smoke (MAN-1)** — scheduled, not optional.
-7. **Deploy evals DEP-1..6**, then **SEC-1..8 as a block**.
-8. **DSN evals** — V1..5 greps first (cheap), then S1/S2 manifest, then screen diffs.
-9. Post-MVP: worker-node design doc, Cloud decision, License screen if revenue path.
+7. **Deploy evals DEP-1..6**, then finish **SEC live checks** (SEC-3 two-tenant probe).
+8. **E9 prebuilds** — content-addressed image reuse (`handoff/95-E9-prebuilds.md`); closes the cold-start gap. PB-A (lazy build-once-reuse) is small; PB-C refresher + GC follow.
+9. **DSN evals** — V1..5 greps first (cheap), then S1/S2 manifest, then screen diffs.
+10. Post-MVP: worker-node design doc, Cloud decision, License screen if revenue path.
 
 ---
 
