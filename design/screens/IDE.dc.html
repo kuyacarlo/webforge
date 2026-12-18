@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WebForge — para-po editor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1017}
+h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
+a{color:#B3BDCA}a:hover{color:#C2DEFF}
+</style>
+</helmet>
+<div style="height: 100vh; min-height: 40rem; display: flex; flex-direction: column; background: #0C1017; color: #E7ECF2; font-family: Inter, system-ui, sans-serif; font-size: 1rem">
+  <header style="flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding: 0.375rem 0.75rem; border-bottom: 0.0625rem solid #242D3A; background: #10151D">
+    <a href="Main.dc.html" aria-label="Back to workspaces" style="display: flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 0.5rem; color: #E7ECF2">
+      <svg width="1.25em" height="1.25em" viewBox="0 0 24 24" fill="none" stroke="#4C9AFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"></path><path d="M6 18l2-6h8l2 6"></path><path d="M9 12V7h6v5"></path><path d="M12 4v3"></path></svg>
+    </a>
+    <a href="Workspace.dc.html" style="color: #E7ECF2; font-weight: 600; text-decoration: none">para-po</a>
+    <span style="font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: #95A1B0">main</span>
+    <span style="display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.125rem 0.5rem; border-radius: 62.4375rem; background: #0F2A1F; color: #5EE0A0; font-size: 1rem"><span style="width: 0.375rem; height: 0.375rem; border-radius: 50%; background: #34C98A"></span>Running</span>
+    <div style="margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem">
+      <button onClick="{{togglePorts}}" aria-expanded="{{portsOpen}}" style="display: inline-flex; align-items: center; gap: 0.375rem; min-height: 2.75rem; padding: 0 0.75rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: transparent; color: #E7ECF2; font: inherit; cursor: pointer">Ports <span style="font-family: 'JetBrains Mono', monospace; color: #95A1B0">3</span></button>
+      <button onClick="{{act.stop}}" style="min-height: 2.75rem; padding: 0 0.75rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: transparent; color: #E7ECF2; font: inherit; cursor: pointer">Stop</button>
+      <div style="width: 2rem; height: 2rem; border-radius: 50%; background: #263040; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 1rem">KC</div>
+    </div>
+  </header>
+
+  <div style="flex: 1; min-height: 0; position: relative; display: flex">
+    <div style="flex: none; width: 3rem; border-right: 0.0625rem solid #1C2430; background: #0A0D12; display: flex; flex-direction: column; align-items: center; gap: 0.25rem; padding-top: 0.5rem">
+      <button aria-label="Explorer" style="width: 2.75rem; height: 2.75rem; border: 0; border-radius: 0.5rem; background: #1C2430; color: #E7ECF2; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="1.125em" height="1.125em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M4 4h10l6 6v10H4z"></path></svg></button>
+      <button aria-label="Search" style="width: 2.75rem; height: 2.75rem; border: 0; border-radius: 0.5rem; background: transparent; color: #95A1B0; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="1.125em" height="1.125em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></button>
+      <button aria-label="Source control" style="width: 2.75rem; height: 2.75rem; border: 0; border-radius: 0.5rem; background: transparent; color: #95A1B0; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="1.125em" height="1.125em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="6" cy="5" r="2"></circle><circle cx="6" cy="19" r="2"></circle><circle cx="18" cy="8" r="2"></circle><path d="M6 7v10M18 10c0 4-6 3-12 7"></path></svg></button>
+    </div>
+    <div style="flex: none; width: 13.75rem; border-right: 0.0625rem solid #1C2430; background: #0E131A; padding: 0.625rem 0; font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: #B3BDCA; display: flex; flex-direction: column; gap: 0.125rem">
+      <span style="padding: 0.25rem 0.875rem; font-family: Inter, sans-serif; font-size: 1rem; color: #95A1B0">para-po</span>
+      <span style="padding: 0.25rem 0.875rem">▸ .devcontainer</span>
+      <span style="padding: 0.25rem 0.875rem">▾ cmd</span>
+      <span style="padding: 0.25rem 1.75rem">▾ server</span>
+      <span style="padding: 0.25rem 2.625rem; background: #1C2430; color: #E7ECF2">main.go</span>
+      <span style="padding: 0.25rem 0.875rem">▸ internal</span>
+      <span style="padding: 0.25rem 0.875rem">▸ web</span>
+      <span style="padding: 0.25rem 0.875rem">go.mod</span>
+      <span style="padding: 0.25rem 0.875rem">package.json</span>
+    </div>
+    <div style="flex: 1; min-width: 0; display: flex; flex-direction: column">
+      <div style="flex: none; display: flex; border-bottom: 0.0625rem solid #1C2430; background: #0A0D12; font-family: 'JetBrains Mono', monospace; font-size: 1rem">
+        <span style="padding: 0.5625rem 1rem; background: #0C1017; color: #E7ECF2; border-top: 0.125rem solid #4C9AFF">main.go</span>
+        <span style="padding: 0.5625rem 1rem; color: #95A1B0">devcontainer.json</span>
+      </div>
+      <pre style="flex: 1; min-height: 0; margin: 0; padding: 0.875rem 1.25rem; overflow: auto; font-family: 'JetBrains Mono', monospace; font-size: 1rem; line-height: 1.7; color: #B3BDCA"><span style="color: #95A1B0"> 1</span>  <span style="color: #E39B7B">package</span> main
+<span style="color: #95A1B0"> 2</span>
+<span style="color: #95A1B0"> 3</span>  <span style="color: #E39B7B">import</span> (
+<span style="color: #95A1B0"> 4</span>      <span style="color: #5EE0A0">"log"</span>
+<span style="color: #95A1B0"> 5</span>      <span style="color: #5EE0A0">"net/http"</span>
+<span style="color: #95A1B0"> 6</span>  )
+<span style="color: #95A1B0"> 7</span>
+<span style="color: #95A1B0"> 8</span>  <span style="color: #E39B7B">func</span> <span style="color: #F5C46B">main</span>() {
+<span style="color: #95A1B0"> 9</span>      mux := http.NewServeMux()
+<span style="color: #95A1B0">10</span>      mux.HandleFunc(<span style="color: #5EE0A0">"/api/jeeps"</span>, listJeeps)
+<span style="color: #95A1B0">11</span>      log.Fatal(http.ListenAndServe(<span style="color: #5EE0A0">":3000"</span>, mux))
+<span style="color: #95A1B0">12</span>  }</pre>
+      <div style="flex: none; height: 11.25rem; border-top: 0.0625rem solid #242D3A; background: #080B10; display: flex; flex-direction: column">
+        <div style="padding: 0.375rem 1rem; border-bottom: 0.0625rem solid #1C2430; font-size: 1rem; color: #B3BDCA">Terminal</div>
+        <pre style="margin: 0; padding: 0.625rem 1rem; font-family: 'JetBrains Mono', monospace; font-size: 1rem; line-height: 1.7; color: #B3BDCA; white-space: pre-wrap"><span style="color: #5EE0A0">dev@para-po</span>:<span style="color: #F5C46B">/workspaces/para-po</span>$ go run ./cmd/server
+listening on :3000
+<span style="color: #B3BDCA">↳ port 3000 forwarded · 3000-para-po.ws.kuyacarlo.dev (private)</span>
+<span style="color: #5EE0A0">dev@para-po</span>:<span style="color: #F5C46B">/workspaces/para-po</span>$ ▍</pre>
+      </div>
+    </div>
+
+    <sc-if value="{{showPorts}}" hint-placeholder-val="{{ false }}">
+      <div role="dialog" aria-label="Forwarded ports" style="position: absolute; top: 0.5rem; right: 0.75rem; width: 21.25rem; max-width: calc(100% - 1.5rem); padding: 0.75rem; border-radius: 0.75rem; border: 0.0625rem solid #33404F; background: #151B24; display: flex; flex-direction: column; gap: 0.375rem">
+        <sc-for list="{{ports}}" as="p" hint-placeholder-count="3">
+          <div style="display: flex; align-items: center; gap: 0.625rem; padding: 0.5rem; border-radius: 0.5rem; background: #0C1017">
+            <span style="font-family: 'JetBrains Mono', monospace; width: 2.75rem">{{p.port}}</span>
+            <span style="flex: 1; color: #B3BDCA">{{p.label}}</span>
+            <span style="font-size: 1rem; color: #B3BDCA; border: 0.0625rem solid #33404F; border-radius: 0.25rem; padding: 0.0625rem 0.375rem">{{p.vis}}</span>
+            <button type="button" onClick="{{act.openPort}}" style="border: 0; background: transparent; padding: 0; color: #8EC2FF; font: inherit; cursor: pointer; text-decoration: underline">Open</button>
+          </div>
+        </sc-for>
+        <a href="Workspace.dc.html" style="font-size: 1rem; padding: 0.25rem 0.5rem">Manage visibility →</a>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{idleShown}}" hint-placeholder-val="{{ true }}"><div role="status" style="position: absolute; left: 50%; bottom: 12.25rem; transform: translateX(-50%); display: flex; align-items: center; gap: 0.75rem; padding: 0.625rem 0.875rem; border-radius: 0.625rem; border: 0.0625rem solid #5C4A1C; background: #241D0C; color: #F5D58A; font-size: 1rem">
+      Idle for 25 min. Stopping in 5 min to free the host.
+      <button onClick="{{keep}}" style="min-height: 2.75rem; padding: 0 0.75rem; border-radius: 0.5rem; border: 0; background: #4C9AFF; color: #04101F; font: inherit; font-weight: 600; cursor: pointer">Keep running</button>
+    </div></sc-if>
+  </div>
+</div>
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><p role="status" style="position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 5; margin: 0; max-width: calc(100vw - 2rem); box-sizing: border-box; padding: 0.75rem 1rem; border-radius: 0.625rem; border: 0.0625rem solid #33404F; background: #151B24; color: #E7ECF2">{{toast}} <button onClick="{{act.close}}" style="margin-left: 0.75rem; min-height: 2.75rem; border: 0; background: transparent; color: #8EC2FF; font: inherit; cursor: pointer">Dismiss</button></p></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { ports: false, idle: true }; }
+  renderVals() {
+    const v = this._rv();
+    const st = this.state || {};
+    return { ...v, toast: st.toast || '', act: {
+        stop: () => this.setState({ toast: "Stopping para-po. Files on the volume are kept." }),
+        close: () => this.setState({ toast: '' }),
+        openPort: () => this.setState({ toast: "Opening the port in a new tab." })
+      } };
+  }
+  _rv() {
+    return {
+      showPorts: this.state.ports, idleShown: this.state.idle, keep: () => this.setState({ idle: false }),
+      portsOpen: this.state.ports ? 'true' : 'false',
+      togglePorts: () => this.setState({ ports: !this.state.ports }),
+      ports: [
+        { port: 3000, label: 'Web app', vis: 'Private' },
+        { port: 5432, label: 'Postgres', vis: 'Internal' },
+        { port: 8080, label: 'Detected', vis: 'Private' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

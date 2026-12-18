@@ -1,0 +1,12 @@
+{
+  // the "done when" repo: image + 2 features + postCreateCommand + forwardPorts
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:20",
+  "features": {
+    "ghcr.io/devcontainers/features/go:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+  },
+  "forwardPorts": [3000],
+  "portsAttributes": { "3000": { "label": "web" } },
+  "postCreateCommand": "pnpm install",
+  "hostRequirements": { "cpus": 8 },
+}

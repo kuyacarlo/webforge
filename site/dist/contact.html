@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebForge — Contact</title>
+<meta name="description" content="Contact WebForge support.">
+<meta property="og:title" content="WebForge — Contact">
+<meta property="og:description" content="Contact WebForge support.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="min-h-screen bg-bg font-sans text-base text-text">
+  <header class="border-b border-border">
+    <div class="mx-auto box-border flex max-w-[75rem] flex-wrap items-center gap-x-6 gap-y-2 px-[clamp(1rem,4vw,2rem)] py-3">
+      <a href="index.html" class="flex items-center gap-2.5 text-text no-underline">
+        <svg class="h-[1.375em] w-[1.375em]" viewBox="0 0 24 24" fill="none" stroke="#4C9AFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"></path><path d="M6 18l2-6h8l2 6"></path><path d="M9 12V7h6v5"></path><path d="M12 4v3"></path></svg>
+        <span class="font-display text-lg font-semibold">WebForge</span>
+      </a>
+      <nav aria-label="Site" class="flex flex-wrap gap-1 text-base">
+        <a href="pricing.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Pricing</a>
+        <a href="education.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Education</a>
+        <a href="selfhost.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Self-host</a>
+        <a href="docs.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Docs</a>
+        <a href="changelog.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Changelog</a>
+      </nav>
+      <div class="ml-auto flex gap-2 text-base">
+        <a href="/login" class="inline-flex min-h-[2.75rem] items-center px-3.5 text-text no-underline">Sign in</a>
+        <a href="/signup" class="inline-flex min-h-[2.75rem] items-center rounded-[0.5625rem] bg-accent px-4 font-semibold text-on-accent no-underline">Get started</a>
+      </div>
+    </div>
+  </header>
+  <main class="mx-auto box-border flex max-w-[62.5rem] flex-col gap-8 px-[clamp(1rem,4vw,2rem)] pb-20 pt-[clamp(2.5rem,6vw,4.5rem)]">
+    <header class="flex flex-col gap-2.5">
+      <h1 class="m-0 font-display text-[clamp(1.875rem,4vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.025em]">Contact support</h1>
+      <p class="m-0 leading-[1.65] text-[1.0625rem] text-text-2">Email <a href="mailto:support@[DOMAIN]">support@[DOMAIN]</a> or use the form. We reply within [RESPONSE TIME].</p>
+    </header>
+    <div class="flex flex-wrap items-start gap-6">
+      <form id="contact-form" novalidate class="flex min-w-0 flex-[2_1_26.25rem] flex-col gap-3.5 rounded-xl border border-border bg-surface p-5">
+        <div class="flex flex-col gap-3.5">
+          <div class="flex min-w-0 flex-col gap-1.5"><label for="cn" class="text-base font-medium">Name</label><input id="cn" name="name" required autocomplete="name" class="min-h-[2.75rem] rounded-[0.625rem] border border-border-strong bg-bg px-3 text-text"></div>
+          <div class="flex min-w-0 flex-col gap-1.5"><label for="ce" class="text-base font-medium">Email</label><input id="ce" name="email" required type="email" autocomplete="email" class="min-h-[2.75rem] rounded-[0.625rem] border border-border-strong bg-bg px-3 text-text"></div>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="ct" class="text-base font-medium">Topic</label>
+          <select id="ct" name="topic" class="min-h-[2.75rem] rounded-[0.625rem] border border-border-strong bg-bg px-3 text-text">
+            <option>A workspace won't build or start</option>
+            <option>Billing or invoices</option>
+            <option>Self-hosted install or license</option>
+            <option>Account or sign-in</option>
+            <option>Security report</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="flex flex-col gap-1.5">
+          <label for="cm" class="text-base font-medium">What happened?</label>
+          <textarea id="cm" name="message" required rows="6" class="min-h-[8.75rem] resize-y rounded-[0.625rem] border border-border-strong bg-bg px-3 py-2.5 text-text"></textarea>
+          <span class="text-base text-text-3">Include the workspace name or error ID if you have one.</span>
+        </div>
+        <p id="contact-sent" role="status" hidden class="m-0 text-running">Sent. We'll reply to your email; you can close this page.</p>
+        <button type="submit" class="inline-flex min-h-[2.75rem] items-center justify-center self-start rounded-[0.625rem] bg-accent px-[1.125rem] font-semibold text-on-accent">Send message</button>
+      </form>
+      <div class="flex min-w-0 flex-[1_1_16.25rem] flex-col gap-4">
+        <div class="flex flex-col gap-3.5 rounded-xl border border-border bg-surface p-5"><h2 class="m-0 text-lg font-semibold">Faster answers</h2><div class="-my-1.5 flex flex-col items-start"><a href="help.html" class="inline-flex min-h-[2.75rem] items-center">Help center</a><a href="docs.html" class="inline-flex min-h-[2.75rem] items-center">Docs</a></div></div>
+        <div class="flex flex-col gap-3.5 rounded-xl border border-border bg-surface p-5"><h2 class="m-0 text-lg font-semibold">Other addresses</h2><span class="leading-[1.7] text-text-2">Security: <a href="mailto:security@[DOMAIN]">security@[DOMAIN]</a><br>Privacy: <a href="mailto:privacy@[DOMAIN]">privacy@[DOMAIN]</a><br>Sales: <a href="mailto:sales@[DOMAIN]">sales@[DOMAIN]</a></span></div>
+      </div>
+    </div>
+  </main>
+  <footer class="border-t border-border bg-[#0A0D12]">
+    <div class="mx-auto box-border flex max-w-[75rem] flex-wrap justify-between gap-6 px-[clamp(1rem,4vw,2rem)] py-10 text-base">
+      <div class="flex max-w-[21.25rem] flex-col gap-2">
+        <span class="font-display font-semibold">WebForge</span>
+        <span class="leading-[1.6] text-text-3">Cloud dev environments, hosted or on your servers. [LICENSE]. Support: <a href="mailto:support@[DOMAIN]">support@[DOMAIN]</a></span>
+      </div>
+      <nav aria-label="Footer" class="-mt-3 flex content-start self-start max-w-[35rem] flex-wrap gap-x-6 gap-y-2.5">
+        <a href="docs.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Docs</a>
+        <a href="pricing.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Pricing</a>
+        <a href="changelog.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Changelog</a>
+        <a href="upgradenotes.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Upgrade notes</a>
+        <a href="help.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Help</a>
+        <a href="contact.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Contact</a>
+        <a href="terms.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Terms</a>
+        <a href="privacy.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Privacy</a>
+        <a href="[REPO URL]" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Source</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>

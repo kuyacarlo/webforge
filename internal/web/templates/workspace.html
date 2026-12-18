@@ -1,0 +1,108 @@
+{{define "body"}}{{$w := .D.W}}
+<div class="min-h-screen flex flex-wrap">
+  {{template "sidebar" .}}
+  <main class="{{template "app-main-class"}}">
+    <header class="flex flex-wrap justify-between items-end gap-4">
+      <div class="flex flex-col gap-2 min-w-0">
+        <div class="flex items-center gap-3 flex-wrap"><h1 class="title">{{$w.Name}}</h1>{{template "pill" $w.State}}</div>
+        <span class="mono text-text-3 [overflow-wrap:anywhere]">{{$w.RepoFullName}} · {{$w.Branch}}{{if $w.CommitSHA}} @ {{shortSHA $w.CommitSHA}}{{end}}{{if .D.Uptime}} · {{.D.Uptime}}{{end}}</span>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        {{if eq $w.State "running"}}<a href="/w/{{$w.ID}}/ide" class="btn btn-primary px-4.5">Open in browser</a>
+        <form method="post" action="/w/{{$w.ID}}/stop">{{template "csrf" .CSRF}}<button class="btn font-normal">Stop</button></form>
+        {{else if or (eq $w.State "stopped") (eq $w.State "failed")}}<form method="post" action="/w/{{$w.ID}}/start">{{template "csrf" .CSRF}}<button class="btn btn-primary px-4.5">Start</button></form>
+        {{else if or (eq $w.State "building") (eq $w.State "pending")}}<a href="/w/{{$w.ID}}/build" class="btn btn-primary px-4.5">View build</a>{{end}}
+        {{if or (eq $w.State "running") (eq $w.State "stopped") (eq $w.State "failed")}}<form method="post" action="/w/{{$w.ID}}/rebuild">{{template "csrf" .CSRF}}<button class="btn font-normal">Rebuild</button></form>{{end}}
+        {{if ne $w.State "deleting"}}<button type="button" class="btn btn-danger font-normal min-[50rem]:ml-3" data-open-dialog="del-dlg">Delete</button>{{end}}
+      </div>
+    </header>
+
+    <section aria-label="Summary" class="grid grid-cols-[repeat(auto-fit,minmax(11.25rem,1fr))] gap-3">
+      {{template "status-card" (dict "label" "Machine" "value" .D.Machine "mono" true)}}
+      {{template "status-card" (dict "label" "Auto-stop" "value" (printf "After %d min idle" .D.IdleMinutes))}}
+      {{if .D.Usage}}{{template "status-card" (dict "label" "Workspace volume" "value" (printf "%.1f / %d GB" .D.Usage.DiskUsedGB .D.DiskGB) "mono" true)}}
+      {{else}}{{template "status-card" (dict "label" "Workspace volume" "value" (printf "%d GB" .D.DiskGB) "mono" true)}}{{end}}
+      {{template "status-card" (dict "label" "Config" "value" (or (and .D.Overlay "Base + devcontainer") "Base only"))}}
+    </section>
+
+    <div id="ws-tabs-region" class="flex flex-col gap-6">
+      <div role="tablist" aria-label="Workspace sections" class="tabbar">
+        {{range .D.Tabs}}<a role="tab" href="{{.Href}}" aria-selected="{{.Selected}}" class="tab" hx-get="{{.Href}}" hx-target="#ws-tabs-region" hx-select="#ws-tabs-region" hx-swap="outerHTML" hx-push-url="true">{{.Label}}</a>{{end}}
+      </div>
+
+      {{if eq .D.Tab "ports"}}
+      <section aria-label="Ports" class="h-[22rem] overflow-y-auto flex flex-col gap-3">
+        <p class="m-0 text-text-3">Private: only you. Org: signed-in members of your org. Public needs admin permission.</p>
+        <div class="table-box flex-none">
+          <table class="stack min-[50rem]:min-w-[47.5rem]">
+            <thead><tr><th class="py-3 px-4">Port</th><th class="p-3">Label</th><th class="p-3">URL</th><th class="p-3">Visibility</th><th class="py-3 px-4">Source</th></tr></thead>
+            <tbody>
+            {{range .D.Ports}}
+              <tr>
+                <td class="st-key py-3 px-4 font-mono">{{.Port.Port}}</td>
+                <td class="st-main p-3">{{or .Label "Detected"}}</td>
+                <td class="st-full p-3 mono [overflow-wrap:anywhere]">{{if .URL}}<a href="{{.URL}}" target="_blank" rel="noopener" class="text-link">{{trimScheme .URL}}</a>{{else}}<span class="text-text-3">Not exposed</span>{{end}}</td>
+                <td class="st-act p-3">
+                  <form method="post" action="/w/{{$w.ID}}/ports/{{.Port.Port}}" hx-post="/w/{{$w.ID}}/ports/{{.Port.Port}}" hx-trigger="change" hx-swap="none">{{template "csrf" $.CSRF}}
+                    <label for="vis-{{.Port.Port}}" class="sr-only">Visibility for port {{.Port.Port}}</label>
+                    <select id="vis-{{.Port.Port}}" name="visibility" class="field rounded-sm px-2.5">
+                      <option value="private" {{if eq .Visibility "private"}}selected{{end}}>Private</option>
+                      <option value="org" {{if eq .Visibility "org"}}selected{{end}}>Org</option>
+                      {{if $.D.PublicOK}}<option value="public" {{if eq .Visibility "public"}}selected{{end}}>Public</option>{{else}}<option value="public" disabled>Public (admin disabled)</option>{{end}}
+                    </select>
+                  </form>
+                </td>
+                <td class="st-meta py-3 px-4 text-text-3" data-label="Source">{{.Source}}</td>
+              </tr>
+            {{end}}
+            </tbody>
+          </table>
+          {{if not .D.Ports}}<div class="py-10 px-5 text-center text-text-3 border-t border-border">No ports yet. Ports in forwardPorts and any the agent detects show up here.</div>{{end}}
+        </div>
+      </section>
+      {{else if eq .D.Tab "config"}}
+      <section aria-label="Resolved config" class="h-[22rem] overflow-y-auto flex flex-wrap gap-4 content-start">
+        <div class="flex-[1_1_20rem] min-w-0 border border-border rounded-lg bg-log overflow-hidden">
+          <div class="flex items-center justify-between gap-3 py-1.5 pl-4 pr-1.5 border-b border-border bg-bg-raised"><span class="font-semibold">Merged result</span>{{if .D.Config}}<button type="button" class="btn btn-sm font-normal border-0" data-copy="#merged-config">Copy</button>{{end}}</div>
+          <pre id="merged-config" class="log">{{range .D.Config}}{{.Key}}: {{.Value}}{{if .Layer}}  <span class="{{if eq .Layer "user"}}text-link{{else}}text-text-3{{end}}"># {{if eq .Layer "repo"}}devcontainer{{else}}{{.Layer}}{{end}}{{if .Locked}}, locked{{end}}</span>{{end}}
+{{else}}<span class="text-text-3">Config is recorded when the workspace builds.</span>{{end}}</pre>
+        </div>
+        <div class="flex-[1_1_16.25rem] min-w-0 p-4 card flex flex-col gap-3">
+          <span class="font-semibold">Precedence</span>
+          <span class="text-text-2 leading-relaxed">Platform-locked fields → devcontainer.json → instance defaults → user layer. Locked fields can't be changed by the repo; everything else in devcontainer.json wins over the base config.</span>
+          {{if .D.RawURL}}<a href="{{.D.RawURL}}" target="_blank" rel="noopener" class="text-link">View raw devcontainer.json</a>{{end}}
+        </div>
+      </section>
+      {{else if eq .D.Tab "lifecycle"}}
+      <section aria-label="Lifecycle" class="h-[22rem] overflow-y-auto card">
+        {{range .D.Hooks}}
+        <div class="flex flex-wrap gap-3 items-center py-3 px-4 border-t border-surface-hover first:border-t-0">
+          <span class="flex-[0_0_11.25rem] mono">{{.Name}}</span>
+          <span class="flex-[1_1_12.5rem] mono text-text-3">{{or .Command "not set"}}</span>
+          <span class="tag {{.Tone}}">{{.Result}}</span>
+        </div>
+        {{else}}<p class="m-0 py-10 px-5 text-center text-text-3">No lifecycle hooks have run yet.</p>{{end}}
+      </section>
+      {{else}}
+      <ol aria-label="Events" class="h-[22rem] overflow-y-auto m-0 p-0 list-none card">
+        {{range .D.Events}}<li class="flex gap-4 py-3 px-4 border-t border-surface-hover first:border-t-0"><span class="flex-[0_0_5.625rem] text-text-3 mono">{{.When}}</span><span>{{.Msg}}</span></li>
+        {{else}}<li class="py-10 px-5 text-center text-text-3">No events yet.</li>{{end}}
+      </ol>
+      {{end}}
+    </div>
+  </main>
+</div>
+
+<dialog id="del-dlg" aria-labelledby="del-title" class="m-auto w-[min(28rem,calc(100vw-2rem))] p-0 rounded-lg border border-border-strong bg-surface text-text backdrop:bg-bg/80">
+  <form method="post" action="/w/{{$w.ID}}/delete" class="p-5 flex flex-col gap-4">{{template "csrf" .CSRF}}
+    <h2 id="del-title" class="m-0 text-lg font-semibold">Delete {{$w.Name}}?</h2>
+    <p class="m-0 text-text-2 leading-normal">This removes the container and its volume. Files that aren't pushed are lost.</p>
+    <label class="flex flex-col gap-1.5"><span class="label">Type <code class="mono">{{$w.Name}}</code> to confirm</span>
+      <input name="confirm" required autocomplete="off" pattern="{{$w.Name}}" class="field font-mono"></label>
+    <div class="flex gap-2 justify-end flex-wrap">
+      <button type="button" class="btn font-normal" data-close-dialog>Cancel</button>
+      <button class="btn btn-danger">Delete workspace</button>
+    </div>
+  </form>
+</dialog>
+{{end}}

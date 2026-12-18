@@ -1,0 +1,57 @@
+{{define "body"}}
+<div class="min-h-screen flex flex-col">
+  <header class="flex flex-wrap items-center justify-between gap-3 py-3.5 px-[clamp(1rem,4vw,2.5rem)] border-b border-border bg-bg-raised">
+    <a href="/" class="flex items-center gap-2.5 no-underline text-text hover:text-text">{{template "logo-icon"}}<span class="font-display font-semibold text-lg">WebForge</span></a>
+    <a href="/" class="no-underline min-h-11 inline-flex items-center">Back to workspaces</a>
+  </header>
+
+  {{/* While building, the SSE extension holds the connection; app.js renders the engine's JSON events. */}}
+  <main id="build-main" class="flex-1 w-full max-w-[75rem] mx-auto box-border py-8 px-[clamp(1rem,4vw,2.5rem)] flex flex-col gap-6"
+    data-build="/w/{{.D.W.ID}}/build" {{if .D.Running}}hx-ext="sse" sse-connect="{{.D.StreamURL}}" sse-close="done"{{end}}>
+    {{if .D.Running}}<div hidden sse-swap="step,line,done" hx-swap="none"></div>{{end}}
+    {{template "build-head" .D}}
+
+    <div id="build-bar" class="progress" role="progressbar" aria-label="Build progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{.D.Pct}}"><div class="bg-text-2" style="width: {{.D.Pct}}%"></div></div>
+
+    <div class="flex flex-wrap gap-6 items-start">
+      <ol id="build-steps" aria-label="Build steps" class="flex-[1_1_17.5rem] m-0 p-0 list-none flex flex-col card overflow-hidden">
+        {{range .D.Steps}}
+        <li class="step" data-step="{{.Key}}" data-state="{{if .Done}}done{{else if .Current}}current{{else}}todo{{end}}">
+          <span class="step-num" data-n="{{.N}}">{{if .Done}}✓{{else}}{{.N}}{{end}}</span>
+          <span class="flex-1 flex flex-col gap-0.5 min-w-0">
+            <span class="step-label">{{.Label}}</span>
+            <span class="mono text-text-3">{{.Detail}}</span>
+          </span>
+          <span class="step-time mono text-text-3">{{if .Current}}…{{end}}</span>
+        </li>
+        {{end}}
+      </ol>
+
+      <section aria-labelledby="logs" class="flex-[2_1_32.5rem] min-w-0 border border-border rounded-lg bg-log flex flex-col overflow-hidden">
+        <div class="flex justify-between items-center gap-3 py-2.5 px-4 border-b border-border bg-bg-raised">
+          <h2 id="logs" class="m-0 text-base font-semibold">Build log</h2>
+          <label class="flex items-center gap-2 text-text-2 min-h-11 cursor-pointer"><input id="follow" type="checkbox" checked class="accent-accent size-4">Follow output</label>
+        </div>
+        <pre id="build-log" class="log min-h-[26.25rem] max-h-[70vh] overflow-y-auto" aria-live="polite">{{if not .D.Running}}{{if .D.Ready}}<span class="text-text-2">Build finished. The log is kept with the workspace's events.</span>{{end}}{{end}}</pre>
+      </section>
+    </div>
+  </main>
+</div>
+{{end}}
+
+{{define "build-head"}}
+<div id="build-head" class="flex flex-wrap justify-between items-end gap-4">
+  <div class="flex flex-col gap-2">
+    <div class="flex items-center gap-3 flex-wrap"><h1 class="title">{{.W.Name}}</h1>
+      {{if .Ready}}<span class="pill tone-running"><span class="pill-dot"></span>Ready</span>{{else if .Failed}}<span class="pill tone-failed"><span class="pill-dot"></span>Failed</span>{{else}}<span class="pill tone-building"><span class="pill-dot"></span>Building</span>{{end}}
+    </div>
+    <span class="mono text-text-3">{{.W.RepoFullName}} · {{.W.Branch}} · {{.Machine}}</span>
+  </div>
+  <div class="flex gap-2.5 flex-wrap" {{if .Ready}}data-build-ready="{{.IDEHref}}"{{end}}>
+    {{if .Running}}<form method="post" action="/w/{{.W.ID}}/cancel" hx-post="/w/{{.W.ID}}/cancel" hx-swap="none">{{template "csrf" .CSRF}}<button class="btn font-normal">Cancel build</button></form>{{end}}
+    {{if .Failed}}<form method="post" action="/w/{{.W.ID}}/rebuild">{{template "csrf" .CSRF}}<button class="btn font-normal">Rebuild</button></form><a href="/w/{{.W.ID}}" class="btn font-normal">Details</a>{{end}}
+    {{if .Ready}}<a href="{{.IDEHref}}" class="btn btn-primary px-4.5">Open when ready</a>{{else}}<a role="link" aria-disabled="true" class="btn btn-primary px-4.5">Open when ready</a>{{end}}
+  </div>
+  {{if .FailMsg}}<p class="banner banner-error basis-full">{{.FailMsg}}</p>{{end}}
+</div>
+{{end}}

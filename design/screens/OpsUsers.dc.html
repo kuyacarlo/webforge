@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WebForge Ops — Users</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1017}
+a{color:#8EC2FF}a:hover{color:#C2DEFF}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; align-content: flex-start; background: #0C1017; color: #E7ECF2; color-scheme: dark; font-family: Inter, system-ui, sans-serif; font-size: 1rem; line-height: 1.5">
+  <header style="flex: 1 1 100%; display: flex; align-items: center; gap: 1rem; min-height: 3.5rem; padding: 0 1rem; box-sizing: border-box; border-bottom: 0.0625rem solid #242D3A; background: #10151D; flex-wrap: wrap">
+    <a href="OpsUsers.dc.html" style="display: flex; align-items: center; gap: 0.5rem; color: #E7ECF2; text-decoration: none; font-family: 'Space Grotesk', sans-serif; font-weight: 600"><svg width="1.25em" height="1.25em" viewBox="0 0 24 24" fill="none" stroke="#4C9AFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"></path><path d="M6 18l2-6h8l2 6"></path><path d="M9 12V7h6v5"></path><path d="M12 4v3"></path></svg><span>WebForge</span><span style="color: #95A1B0; font-weight: 500">/ Ops</span></a>
+    <span style="display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.125rem 0.5rem; border-radius: 0.375rem; border: 0.0625rem solid #4A3B17; background: #2D2410; color: #F5C46B; font-weight: 500; font-family: 'JetBrains Mono', monospace"><span style="width: 0.5rem; height: 0.5rem; border-radius: 50%; background: #F5C46B"></span>production</span>
+    <label style="display: flex; align-items: center; gap: 0.5rem; flex: 0 1 30rem; margin-left: 1rem; min-height: 2.75rem; padding: 0 0.75rem; box-sizing: border-box; border: 0.0625rem solid #242D3A; border-radius: 0.5rem; background: #0C1017; color: #95A1B0"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span style="position: absolute; width: 0.0625rem; height: 0.0625rem; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Jump to a user, workspace or host</span><input type="search" onKeyDown="{{jump}}" placeholder="Jump to a user, workspace or host" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: #E7ECF2; font: inherit"><kbd style="padding: 0 0.375rem; border: 0.0625rem solid #33404F; border-radius: 0.25rem; color: #95A1B0; font-family: 'JetBrains Mono', monospace">/</kbd></label>
+    <div style="margin-left: auto; display: flex; align-items: center; gap: 0.75rem">
+      <a href="Main.dc.html" style="color: #B3BDCA; text-decoration: none; min-height: 2.75rem; display: inline-flex; align-items: center">Back to app</a>
+      <span style="display: inline-flex; align-items: center; gap: 0.5rem; color: #B3BDCA"><span aria-hidden="true" style="display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; border-radius: 50%; background: #1C2430; color: #E7ECF2; font-weight: 600">O</span>ops@[DOMAIN]</span>
+    </div>
+  </header>
+  <div style="flex: 1 1 100%; display: flex; flex-wrap: wrap; min-height: calc(100vh - 3.5rem)">
+  <nav aria-label="Ops" style="flex: 0 0 13rem; box-sizing: border-box; padding: 0.75rem 0.5rem; border-right: 0.0625rem solid #242D3A; background: #10151D; display: flex; flex-direction: column; gap: 0.125rem"><a href="OpsUsers.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 0.625rem; border-radius: 0.5rem; text-decoration: none; color: #E7ECF2; background: #1C2430; font-weight: 500"><span style="display: inline-flex; color: #E7ECF2"><svg width="1.125em" height="1.125em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7"></path><path d="M18 14.8c1.9.7 3.1 2.4 3.5 5.2"></path></svg></span><span style="flex: 1; white-space: nowrap">Users</span><span style="color: #95A1B0; font-variant-numeric: tabular-nums">48,213</span></a><a href="OpsFleet.dc.html" style="display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 0.625rem; border-radius: 0.5rem; text-decoration: none; color: #B3BDCA"><span style="display: inline-flex; color: #95A1B0"><svg width="1.125em" height="1.125em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="7" rx="1.5"></rect><rect x="3" y="13" width="18" height="7" rx="1.5"></rect><path d="M7 7.5h.01M7 16.5h.01"></path></svg></span><span style="flex: 1; white-space: nowrap">Workspaces & hosts</span><span style="color: #F5C46B; font-variant-numeric: tabular-nums">1</span></a><a href="OpsFlags.dc.html" style="display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 0.625rem; border-radius: 0.5rem; text-decoration: none; color: #B3BDCA"><span style="display: inline-flex; color: #95A1B0"><svg width="1.125em" height="1.125em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"></path><path d="M5 4h11l-2 4 2 4H5"></path></svg></span><span style="flex: 1; white-space: nowrap">Feature flags</span><span style="color: #95A1B0; font-variant-numeric: tabular-nums">12</span></a><a href="OpsAudit.dc.html" style="display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 0.625rem; border-radius: 0.5rem; text-decoration: none; color: #B3BDCA"><span style="display: inline-flex; color: #95A1B0"><svg width="1.125em" height="1.125em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"></path><path d="M9 11h7M9 15h7M9 7h3"></path></svg></span><span style="flex: 1; white-space: nowrap">Audit log</span><span style="color: #95A1B0; font-variant-numeric: tabular-nums"></span></a>
+    <span style="margin-top: auto; padding: 0.5rem 0.625rem; color: #95A1B0; font-family: 'JetBrains Mono', monospace">ops 0.14.2 · sin-1</span></nav>
+  <main style="flex: 1 1 32rem; min-width: 0; box-sizing: border-box; padding: 1.25rem; display: flex; flex-direction: column; gap: 1rem">
+    <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap"><h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 1.5rem; font-weight: 600; letter-spacing: -0.01em">Users</h1><span style="color: #95A1B0; font-variant-numeric: tabular-nums">48,213 accounts</span><div style="margin-left: auto; display: flex; gap: 0.5rem; flex-wrap: wrap"><button onClick="{{exportCsv}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: #151B24; color: #E7ECF2; font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>Export CSV</button></div></div>
+    <div style="display: flex; flex-wrap: wrap; border: 0.0625rem solid #242D3A; border-radius: 0.5rem; background: #151B24"><sc-for list="{{stats}}" as="s" hint-placeholder-count="4"><button onClick="{{s.go}}" aria-pressed="{{s.on}}" style="{{s.style}}"><span style="color: #95A1B0">{{s.label}}</span><span style="font-size: 1.25rem; font-weight: 600; font-variant-numeric: tabular-nums; color: {{s.color}}">{{s.value}}</span></button></sc-for></div>
+    <sc-if value="{{noneChecked}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center">
+      <label style="display: flex; align-items: center; gap: 0.5rem; flex: 1 1 16rem; min-height: 2.75rem; padding: 0 0.75rem; box-sizing: border-box; border: 0.0625rem solid #33404F; border-radius: 0.5rem; background: #0C1017; color: #95A1B0"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg><span style="position: absolute; width: 0.0625rem; height: 0.0625rem; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Filter by username, email or user ID</span><input type="search" value="{{q}}" onInput="{{search}}" placeholder="Username, email or usr_ ID" style="flex: 1; min-width: 0; background: transparent; border: 0; outline: none; color: #E7ECF2; font: inherit"></label>
+      <label for="fplan" style="position: absolute; width: 0.0625rem; height: 0.0625rem; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Plan</label><select id="fplan" onChange="{{pickPlan}}" style="min-height: 2.75rem; box-sizing: border-box; padding: 0 0.75rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: #0C1017; color: #E7ECF2; font: inherit"><sc-for list="{{planOpts}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}" selected="{{o.sel}}">{{o.v}}</option></sc-for></select>
+      <label for="fprov" style="position: absolute; width: 0.0625rem; height: 0.0625rem; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Git provider</label><select id="fprov" onChange="{{pickProv}}" style="min-height: 2.75rem; box-sizing: border-box; padding: 0 0.75rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: #0C1017; color: #E7ECF2; font: inherit"><sc-for list="{{provOpts}}" as="o" hint-placeholder-count="5"><option value="{{o.v}}" selected="{{o.sel}}">{{o.v}}</option></sc-for></select>
+      <sc-if value="{{filtered}}" hint-placeholder-val="{{ false }}"><button onClick="{{clearFilters}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: #151B24; color: #E7ECF2; font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap; border-color: transparent; background: transparent; color: #8EC2FF">Clear filters</button></sc-if>
+    </div>
+    </sc-if>
+    <sc-if value="{{anyChecked}}" hint-placeholder-val="{{ false }}">
+    <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center; min-height: 2.75rem; padding: 0 0.25rem 0 1rem; border: 0.0625rem solid #33404F; border-radius: 0.5rem; background: #1C2430">
+      <strong style="font-variant-numeric: tabular-nums">{{checkedCount}} selected</strong>
+      <div style="margin-left: auto; display: flex; gap: 0.5rem; flex-wrap: wrap"><button onClick="{{bulkSignOut}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: #151B24; color: #E7ECF2; font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap">Sign out sessions</button><button onClick="{{bulkExport}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: #151B24; color: #E7ECF2; font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap">Export</button><button onClick="{{bulkDisable}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #5B2A2D; background: transparent; color: #FCA5A5; font: inherit; font-weight: 500; cursor: pointer; white-space: nowrap">Disable</button><button onClick="{{clearChecked}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: #151B24; color: #E7ECF2; font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap; border-color: transparent; background: transparent">Clear</button></div>
+    </div>
+    </sc-if>
+    <div style="border: 0.0625rem solid #242D3A; border-radius: 0.5rem; background: #151B24; overflow: auto; max-height: 39rem">
+      <table style="width: 100%; min-width: 46rem; border-collapse: separate; border-spacing: 0">
+        <thead><tr>
+          <th style="position: sticky; top: 0; z-index: 1; padding: 0.625rem 0.625rem; text-align: left; font-weight: 500; color: #95A1B0; background: #10151D; border-bottom: 0.0625rem solid #242D3A; white-space: nowrap; width: 2.75rem; padding-right: 0"><label style="display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; margin: -0.625rem 0 -0.625rem -0.75rem; cursor: pointer"><span style="position: absolute; width: 0.0625rem; height: 0.0625rem; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Select all on this page</span><input type="checkbox" checked="{{allChecked}}" onChange="{{toggleAll}}" style="width: 1.125rem; height: 1.125rem; accent-color: #4C9AFF"></label></th>
+          <th style="position: sticky; top: 0; z-index: 1; padding: 0.625rem 0.625rem; text-align: left; font-weight: 500; color: #95A1B0; background: #10151D; border-bottom: 0.0625rem solid #242D3A; white-space: nowrap">User</th><th style="position: sticky; top: 0; z-index: 1; padding: 0.625rem 0.625rem; text-align: left; font-weight: 500; color: #95A1B0; background: #10151D; border-bottom: 0.0625rem solid #242D3A; white-space: nowrap">Plan</th><th style="position: sticky; top: 0; z-index: 1; padding: 0.625rem 0.625rem; text-align: left; font-weight: 500; color: #95A1B0; background: #10151D; border-bottom: 0.0625rem solid #242D3A; white-space: nowrap; text-align: right">Running</th><th style="position: sticky; top: 0; z-index: 1; padding: 0.625rem 0.625rem; text-align: left; font-weight: 500; color: #95A1B0; background: #10151D; border-bottom: 0.0625rem solid #242D3A; white-space: nowrap; text-align: right">Core-hrs</th><th style="position: sticky; top: 0; z-index: 1; padding: 0.625rem 0.625rem; text-align: left; font-weight: 500; color: #95A1B0; background: #10151D; border-bottom: 0.0625rem solid #242D3A; white-space: nowrap">Status</th><th style="position: sticky; top: 0; z-index: 1; padding: 0.625rem 0.625rem; text-align: left; font-weight: 500; color: #95A1B0; background: #10151D; border-bottom: 0.0625rem solid #242D3A; white-space: nowrap">Last active</th>
+        </tr></thead>
+        <tbody><sc-for list="{{rows}}" as="u" hint-placeholder-count="10"><tr style="{{u.rowStyle}}">
+          <td style="padding: 0.375rem 0.625rem; border-bottom: 0.0625rem solid #242D3A; vertical-align: middle; padding: 0 0 0 0.75rem; width: 2.75rem"><label style="display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; margin-left: -0.75rem; cursor: pointer"><span style="position: absolute; width: 0.0625rem; height: 0.0625rem; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap">Select {{u.name}}</span><input type="checkbox" checked="{{u.checked}}" onChange="{{u.check}}" style="width: 1.125rem; height: 1.125rem; accent-color: #4C9AFF"></label></td>
+          <td style="padding: 0.375rem 0.625rem; border-bottom: 0.0625rem solid #242D3A; vertical-align: middle"><button onClick="{{u.pick}}" aria-pressed="{{u.selA}}" style="display: flex; align-items: center; gap: 0.625rem; width: 100%; min-height: 2.75rem; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer"><span aria-hidden="true" style="{{u.av}}">{{u.ini}}</span><span style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 500; color: #E7ECF2">{{u.name}}</span><span style="color: #95A1B0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 11rem">{{u.email}}</span></span></button></td>
+          <td style="padding: 0.375rem 0.625rem; border-bottom: 0.0625rem solid #242D3A; vertical-align: middle; color: #B3BDCA">{{u.plan}}</td>
+          <td style="padding: 0.375rem 0.625rem; border-bottom: 0.0625rem solid #242D3A; vertical-align: middle; text-align: right; font-variant-numeric: tabular-nums; color: #B3BDCA">{{u.wsLabel}}</td>
+          <td style="padding: 0.375rem 0.625rem; border-bottom: 0.0625rem solid #242D3A; vertical-align: middle; text-align: right; font-variant-numeric: tabular-nums; color: #B3BDCA">{{u.hrs}}</td>
+          <td style="padding: 0.375rem 0.625rem; border-bottom: 0.0625rem solid #242D3A; vertical-align: middle"><span style="{{u.pill}}">{{u.status}}</span></td>
+          <td style="padding: 0.375rem 0.625rem; border-bottom: 0.0625rem solid #242D3A; vertical-align: middle; color: #B3BDCA; white-space: nowrap">{{u.last}}</td>
+        </tr></sc-for></tbody>
+      </table>
+      <sc-if value="{{none}}" hint-placeholder-val="{{ false }}"><div style="padding: 3rem 1rem; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; color: #95A1B0"><span>No account matches these filters.</span><button onClick="{{clearFilters}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: #151B24; color: #E7ECF2; font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap">Clear filters</button></div></sc-if>
+    </div>
+    <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap; color: #95A1B0">
+      <span style="font-variant-numeric: tabular-nums">{{range}}</span>
+      <div style="margin-left: auto; display: flex; gap: 0.5rem"><button disabled style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: #151B24; color: #E7ECF2; font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap; opacity: 0.45; cursor: not-allowed">Previous</button><button onClick="{{nextPage}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: #151B24; color: #E7ECF2; font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap">Next</button></div>
+    </div>
+  </main>
+  <aside aria-labelledby="ud" style="flex: 0 1 23rem; min-width: 18rem; box-sizing: border-box; border-left: 0.0625rem solid #242D3A; background: #10151D; display: flex; flex-direction: column">
+    <div style="padding: 1.25rem 1.25rem 0; display: flex; flex-direction: column; gap: 0.75rem">
+      <div style="display: flex; align-items: center; gap: 0.75rem"><span aria-hidden="true" style="{{d.avL}}">{{d.ini}}</span><div style="display: flex; flex-direction: column; min-width: 0"><h2 id="ud" style="margin: 0; font-size: 1.25rem; font-weight: 600">{{d.name}}</h2><span style="color: #95A1B0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{d.email}}</span></div></div>
+      <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap"><span style="{{d.pill}}">{{d.status}}</span><span style="color: #B3BDCA; font-family: 'JetBrains Mono', monospace">{{d.id}}</span><button onClick="{{copyId}}" aria-label="Copy user ID" style="display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border: 0; border-radius: 0.5rem; background: transparent; color: #95A1B0; cursor: pointer"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"></rect><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"></path></svg></button></div>
+      <div role="tablist" aria-label="User details" style="display: flex; gap: 0.25rem; border-bottom: 0.0625rem solid #242D3A; margin: 0 -1.25rem; padding: 0 0.75rem"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="4"><button role="tab" aria-selected="{{t.on}}" onClick="{{t.go}}" style="{{t.style}}">{{t.label}}</button></sc-for></div>
+    </div>
+    <div style="flex: 1; height: 30rem; overflow: auto; padding: 1rem 1.25rem; display: flex; flex-direction: column; gap: 1rem">
+      <sc-if value="{{tabOverview}}" hint-placeholder-val="{{ true }}">
+        <sc-if value="{{d.flagged}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-direction: column; gap: 0.375rem; padding: 0.75rem; border: 0.0625rem solid #4A3B17; border-radius: 0.5rem; background: #2D2410"><strong style="color: #F5C46B">Flagged for review</strong><ul style="margin: 0; padding-left: 1.125rem; display: flex; flex-direction: column; gap: 0.25rem"><sc-for list="{{d.signals}}" as="g" hint-placeholder-count="2"><li>{{g}}</li></sc-for></ul></div></sc-if>
+        <dl style="margin: 0; display: grid; grid-template-columns: 8.5rem 1fr; gap: 0.5rem 0.75rem">
+          <dt style="color: #95A1B0">Signed in with</dt><dd style="margin: 0">{{d.provider}}</dd>
+          <dt style="color: #95A1B0">Plan</dt><dd style="margin: 0">{{d.plan}}</dd>
+          <dt style="color: #95A1B0">Org</dt><dd style="margin: 0">{{d.org}}</dd>
+          <dt style="color: #95A1B0">Workspaces</dt><dd style="margin: 0">{{d.wsLabel}} running</dd>
+          <dt style="color: #95A1B0">Created</dt><dd style="margin: 0">{{d.created}}</dd>
+          <dt style="color: #95A1B0">Last IP</dt><dd style="margin: 0; font-family: 'JetBrains Mono', monospace">{{d.ip}}</dd>
+        </dl>
+        <div style="display: flex; flex-direction: column; gap: 0.5rem">
+          <div style="display: flex; justify-content: space-between"><span style="color: #95A1B0">Core-hours, last 14 days</span><span style="font-family: 'JetBrains Mono', monospace">{{d.hrs}}</span></div>
+          <div role="img" aria-label="{{d.chartLabel}}" style="display: flex; align-items: flex-end; gap: 0.1875rem; height: 3.5rem; padding-bottom: 0.25rem; border-bottom: 0.0625rem solid #242D3A"><sc-for list="{{d.bars}}" as="b" hint-placeholder-count="14"><span style="{{b}}"></span></sc-for></div>
+        </div>
+      </sc-if>
+      <sc-if value="{{tabWs}}" hint-placeholder-val="{{ false }}">
+        <sc-for list="{{d.wss}}" as="w" hint-placeholder-count="3"><div style="display: flex; align-items: center; gap: 0.5rem; padding-bottom: 0.75rem; border-bottom: 0.0625rem solid #242D3A"><div style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 500; font-family: 'JetBrains Mono', monospace">{{w.name}}</span><span style="color: #95A1B0">{{w.host}} · {{w.up}}</span></div><span style="{{w.pill}}">{{w.status}}</span><sc-if value="{{w.canStop}}" hint-placeholder-val="{{ true }}"><button onClick="{{w.stop}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: #151B24; color: #E7ECF2; font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap">Stop</button></sc-if></div></sc-for>
+        <sc-if value="{{d.noWs}}" hint-placeholder-val="{{ false }}"><span style="color: #95A1B0">No workspaces.</span></sc-if>
+      </sc-if>
+      <sc-if value="{{tabSessions}}" hint-placeholder-val="{{ false }}">
+        <sc-for list="{{d.sessions}}" as="s" hint-placeholder-count="2"><div style="display: flex; align-items: center; gap: 0.5rem; padding-bottom: 0.75rem; border-bottom: 0.0625rem solid #242D3A"><div style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-weight: 500">{{s.device}}</span><span style="color: #95A1B0"><span style="font-family: 'JetBrains Mono', monospace">{{s.ip}}</span> · {{s.when}}</span></div><button onClick="{{s.revoke}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: #151B24; color: #E7ECF2; font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap">Revoke</button></div></sc-for>
+        <sc-if value="{{d.noSessions}}" hint-placeholder-val="{{ false }}"><span style="color: #95A1B0">No active sessions.</span></sc-if>
+      </sc-if>
+      <sc-if value="{{tabNotes}}" hint-placeholder-val="{{ false }}">
+        <sc-for list="{{d.notes}}" as="n" hint-placeholder-count="2"><div style="display: flex; flex-direction: column; gap: 0.25rem; padding-bottom: 0.75rem; border-bottom: 0.0625rem solid #242D3A"><span style="color: #95A1B0">{{n.by}} · {{n.when}}</span><span>{{n.text}}</span></div></sc-for>
+        <label for="note" style="font-weight: 500">Add an internal note</label>
+        <textarea id="note" value="{{draft}}" onInput="{{typeNote}}" rows="3" style="min-height: 2.75rem; box-sizing: border-box; padding: 0 0.75rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: #0C1017; color: #E7ECF2; font: inherit; padding: 0.625rem 0.75rem; resize: vertical"></textarea>
+        <div><button onClick="{{addNote}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: #151B24; color: #E7ECF2; font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap">Save note</button></div>
+      </sc-if>
+    </div>
+    <div style="padding: 1rem 1.25rem; border-top: 0.0625rem solid #242D3A; display: flex; flex-direction: column; gap: 0.75rem">
+      <sc-if value="{{confirming}}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 0.75rem; padding: 0.75rem; border: 0.0625rem solid #5B2A2D; border-radius: 0.5rem; background: #2E1517"><span>Stops {{d.running}} running workspace(s) and blocks sign-in for <strong>{{d.name}}</strong>. Files are kept.</span><div style="display: flex; gap: 0.5rem; flex-wrap: wrap"><button onClick="{{confirmDisable}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0; background: #FCA5A5; color: #2E1517; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap">Disable account</button><button onClick="{{cancelDisable}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: #151B24; color: #E7ECF2; font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap">Cancel</button></div></div>
+      </sc-if>
+      <sc-if value="{{notConfirming}}" hint-placeholder-val="{{ true }}">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem"><button onClick="{{viewAs}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: #151B24; color: #E7ECF2; font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap">View as user</button><button onClick="{{signOut}}" style="display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: #151B24; color: #E7ECF2; font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap">Sign out all</button><button onClick="{{toggleUser}}" style="{{d.btn}}; grid-column: 1 / -1">{{d.action}}</button></div>
+      </sc-if>
+    </div>
+  </aside>
+  </div>
+  <sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><p role="status" style="position: fixed; right: 1.5rem; bottom: 1.5rem; z-index: 5; margin: 0; max-width: calc(100vw - 3rem); box-sizing: border-box; display: flex; align-items: center; gap: 0.75rem; padding: 0.25rem 0.25rem 0.25rem 1rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: #1C2430; color: #E7ECF2">{{toast}}<button onClick="{{closeToast}}" style="min-height: 2.75rem; padding: 0 0.75rem; border: 0; background: transparent; color: #8EC2FF; font: inherit; cursor: pointer">Dismiss</button></p></sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1041}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { q: '', f: 'All', plan: 'All plans', prov: 'All providers', sel: 'usr_01HB2C', chk: {}, dis: {}, tab: 'Overview', confirm: false, stopped: {}, out: {}, rev: {}, notes: {}, draft: '', toast: '' }; }
+  renderVals() {
+    const st = this.state;
+    const P = (bg, fg) => 'display:inline-flex;align-items:center;gap:0.375rem;padding:0.0625rem 0.5rem;border-radius:0.375rem;font-weight:500;white-space:nowrap;background:' + bg + ';color:' + fg;
+    const ok = P('#0F2A1F', '#5EE0A0'), warn = P('#2D2410', '#F5C46B'), bad = P('#2E1517', '#FCA5A5'), idle = P('#1C2430', '#B3BDCA');
+    const statStyle = (on, last) => 'flex: 1 1 9rem; display: flex; flex-direction: column; align-items: flex-start; gap: 0.125rem; padding: 0.625rem 1rem; border: 0; ' + (last ? '' : 'border-right: 0.0625rem solid #242D3A; ') + 'background: ' + (on ? '#1C2430' : 'transparent') + '; color: inherit; font: inherit; text-align: left; cursor: pointer';
+    const all = [
+      ['usr_01HB2C', 'miner-bot', 'x9@tempmail.example', 'GitHub', 'Community', 4, 4, 1312, 'Flagged', '2 min ago', '2026-11-21', 'none', '203.0.113.88'],
+      ['usr_01H8K2', 'kuya-carlo', 'karlo@company.com', 'GitHub', 'Team', 2, 5, 96, 'Active', 'Now', '2025-03-02', 'company', '192.0.2.44'],
+      ['usr_01H9QX', 'mara-santos', 'mara@company.com', 'GitLab', 'Team', 1, 3, 71, 'Active', '12 min ago', '2025-03-04', 'company', '192.0.2.51'],
+      ['usr_01HA7M', 'student-04', 'student04@bulsu.edu.ph', 'Forgejo', 'Community', 0, 1, 18, 'Active', '3 days ago', '2026-08-19', 'bulsu-cpe', '198.51.100.23'],
+      ['usr_01HC5T', 'jdelacruz', 'jd@studio.example', 'Gitea', 'Maker', 0, 2, 0, 'Active', 'Oct 28', '2026-01-11', 'none', '198.51.100.70'],
+      ['usr_01HD0P', 'spam-acct-77', 'spam77@mailbox.example', 'GitHub', 'Community', 0, 0, 0, 'Disabled', 'Nov 14', '2026-11-13', 'none', '203.0.113.19'],
+      ['usr_01HD3R', 'lena.k', 'lena@fintrack.example', 'GitHub', 'Business', 3, 9, 402, 'Active', '1 hr ago', '2025-06-30', 'fintrack', '192.0.2.120'],
+      ['usr_01HD8W', 'rpascual', 'rp@fintrack.example', 'GitHub', 'Business', 1, 4, 233, 'Active', '4 hr ago', '2025-07-02', 'fintrack', '192.0.2.121'],
+      ['usr_01HE1A', 'ci-runner-3', 'ops+ci3@fintrack.example', 'GitLab', 'Business', 2, 2, 690, 'Active', '5 min ago', '2025-09-15', 'fintrack', '10.4.2.17'],
+      ['usr_01HE6K', 'aya.m', 'aya@makerspace.example', 'Codeberg', 'Maker', 0, 1, 12, 'Active', 'Yesterday', '2026-05-07', 'none', '198.51.100.140'],
+      ['usr_01HF2Z', 'gpu-farm-1', 'g1@disposable.example', 'GitHub', 'Community', 3, 3, 980, 'Flagged', '9 min ago', '2026-11-22', 'none', '203.0.113.91'],
+      ['usr_01HF9B', 'tobi.w', 'tobi@schule.example', 'Forgejo', 'Community', 0, 1, 4, 'Active', 'Nov 19', '2026-09-01', 'none', '198.51.100.9']
+    ].map(([id, name, email, provider, plan, run, total, hrs, status, last, created, org, ip]) => ({ id, name, email, provider, plan, run, total, hrs, status, last, created, org, ip }));
+    const sig = { usr_01HB2C: ['4 workspaces pinned at 100% CPU for 6 hrs', 'Outbound traffic to a known mining pool', 'Signed up from a disposable email domain'],
+                  usr_01HF2Z: ['3 workspaces at 100% CPU since sign-up', 'Signed up from a disposable email domain'] };
+    const statusOf = (u) => st.dis[u.id] === true ? 'Disabled' : st.dis[u.id] === false ? 'Active' : u.status;
+    const pillOf = (s) => s === 'Active' ? ok : s === 'Disabled' ? bad : warn;
+    const avatar = (u, size) => { const hues = ['#1C2B45', '#2A2140', '#14302A', '#3A2618', '#2B2B2B']; const h = hues[u.name.charCodeAt(0) % hues.length];
+      return 'display:inline-flex;align-items:center;justify-content:center;flex:none;width:' + size + 'rem;height:' + size + 'rem;border-radius:0.375rem;background:' + h + ';color:#E7ECF2;font-weight:600'; };
+    const q = st.q.toLowerCase();
+    const shown = all.filter(u => (st.f === 'All' || statusOf(u) === st.f) && (st.plan === 'All plans' || u.plan === st.plan) && (st.prov === 'All providers' || u.provider === st.prov) && (!q || (u.name + ' ' + u.email + ' ' + u.id).toLowerCase().includes(q)));
+    const rows = shown.map(u => { const s = statusOf(u), on = st.sel === u.id;
+      return { ...u, status: s, pill: pillOf(s), ini: u.name[0].toUpperCase(), av: avatar(u, 2.25), wsLabel: u.run + ' / ' + u.total, hrs: u.hrs.toLocaleString('en-US'),
+        selA: on ? 'true' : 'false', checked: !!st.chk[u.id], check: () => this.setState({ chk: { ...st.chk, [u.id]: !st.chk[u.id] } }),
+        pick: () => this.setState({ sel: u.id, confirm: false }),
+        rowStyle: on ? 'background:#1C2430;box-shadow:inset 0.1875rem 0 0 #4C9AFF' : (st.chk[u.id] ? 'background:#171E28' : '') }; });
+    const counts = { All: 48213, Active: 44108, Disabled: 37 + Object.values(st.dis).filter(v => v).length, Flagged: all.filter(u => statusOf(u) === 'Flagged').length };
+    const defs = [['All', 'All accounts', '#E7ECF2'], ['Active', 'Active, 30d', '#E7ECF2'], ['Flagged', 'Flagged for review', '#F5C46B'], ['Disabled', 'Disabled', '#E7ECF2']];
+    const stats = defs.map(([k, label, color], i) => ({ label, color, value: counts[k].toLocaleString('en-US'), on: st.f === k ? 'true' : 'false', style: statStyle(st.f === k, i === defs.length - 1), go: () => this.setState({ f: k }) }));
+    const checkedIds = Object.keys(st.chk).filter(k => st.chk[k]);
+    const d0 = all.find(u => u.id === st.sel) || all[0];
+    const s0 = statusOf(d0), off = s0 === 'Disabled';
+    const seed = d0.id.charCodeAt(9) + d0.id.charCodeAt(8);
+    const series = Array.from({ length: 14 }, (_, i) => d0.hrs === 0 ? 0 : Math.max(1, Math.round((d0.status === 'Flagged' ? 60 + (i > 10 ? 40 : 0) : 20 + ((seed * (i + 3)) % 70)) * (d0.hrs > 300 ? 1 : 0.6))));
+    const mx = Math.max(1, ...series);
+    const bars = series.map(v => 'flex:1;border-radius:0.125rem 0.125rem 0 0;min-height:0.125rem;background:' + (d0.status === 'Flagged' ? '#F5C46B' : '#5B6B80') + ';height:' + Math.round(v / mx * 100) + '%');
+    const stopped = st.stopped;
+    const wsNames = { usr_01HB2C: ['xmrig-test', 'xmrig-2', 'node-a', 'node-b'], usr_01HF2Z: ['train-1', 'train-2', 'train-3'], usr_01H8K2: ['para-po', 'webforge-api', 'kicad-libs', 'thesis', 'sandbox'] };
+    const names = wsNames[d0.id] || Array.from({ length: d0.total }, (_, i) => d0.name.split(/[.-]/)[0] + '-ws' + (i + 1));
+    const wss = names.map((n, i) => { const running = i < d0.run && !stopped[n] && !off;
+      return { name: n, host: ['ws-sin-01', 'ws-sin-02', 'ws-fra-01'][i % 3], up: running ? 'up ' + (2 + i * 3) + 'h' : 'stopped', status: running ? 'Running' : 'Stopped', pill: running ? ok : idle, canStop: running,
+        stop: () => this.setState({ stopped: { ...stopped, [n]: true }, toast: 'Stopped ' + n + '. Owner notified by email.' }) }; });
+    const sessions = (off || st.out[d0.id]) ? [] : [{ device: 'Firefox on Linux', ip: d0.ip, when: d0.last }, { device: 'WebForge CLI', ip: d0.ip, when: 'Today' }].filter(s => !st.rev[d0.id + s.device])
+      .map(s => ({ ...s, revoke: () => this.setState({ rev: { ...st.rev, [d0.id + s.device]: true }, toast: 'Revoked ' + s.device + ' for ' + d0.name + '.' }) }));
+    const notes = st.notes[d0.id] || (d0.status === 'Flagged' ? [{ by: 'abuse-bot', when: 'Today, 10:32', text: 'Auto-flagged: sustained 100% CPU with mining-pool egress.' }] : []);
+    const tabNames = ['Overview', 'Workspaces', 'Sessions', 'Notes'];
+    const tabs = tabNames.map(t => ({ label: t, on: st.tab === t ? 'true' : 'false', go: () => this.setState({ tab: t }),
+      style: 'flex:1 1 auto;min-height:2.75rem;padding:0 0.375rem;border:0;border-bottom:0.125rem solid ' + (st.tab === t ? '#E7ECF2' : 'transparent') + ';margin-bottom:-0.0625rem;background:transparent;font:inherit;font-weight:500;cursor:pointer;color:' + (st.tab === t ? '#E7ECF2' : '#95A1B0') }));
+    const running = wss.filter(w => w.canStop).length;
+    const d = { ...d0, status: s0, pill: pillOf(s0), ini: d0.name[0].toUpperCase(), avL: avatar(d0, 2.75), wsLabel: running + ' of ' + d0.total, hrs: d0.hrs.toLocaleString('en-US') + ' total',
+      flagged: s0 === 'Flagged', signals: sig[d0.id] || [], bars, chartLabel: 'Daily core-hours over the last 14 days, peak ' + mx, wss, noWs: wss.length === 0, sessions, noSessions: sessions.length === 0, notes, running,
+      action: off ? 'Enable account' : 'Disable account', btn: off ? 'display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: #151B24; color: #E7ECF2; font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap' : 'display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #5B2A2D; background: transparent; color: #FCA5A5; font: inherit; font-weight: 500; cursor: pointer; white-space: nowrap' };
+    const opts = (list, cur) => list.map(v => ({ v, sel: v === cur }));
+    const filtered = st.q !== '' || st.f !== 'All' || st.plan !== 'All plans' || st.prov !== 'All providers';
+    return { stats, rows, none: rows.length === 0, d, q: st.q, tabs, draft: st.draft,
+      tabOverview: st.tab === 'Overview', tabWs: st.tab === 'Workspaces', tabSessions: st.tab === 'Sessions', tabNotes: st.tab === 'Notes',
+      planOpts: opts(['All plans', 'Community', 'Maker', 'Team', 'Business'], st.plan), provOpts: opts(['All providers', 'GitHub', 'GitLab', 'Forgejo', 'Gitea', 'Codeberg'], st.prov),
+      filtered, range: filtered ? rows.length + ' of ' + rows.length + ' matches on this page' : '1–' + rows.length + ' of 48,213',
+      anyChecked: checkedIds.length > 0, noneChecked: checkedIds.length === 0, checkedCount: checkedIds.length,
+      allChecked: rows.length > 0 && rows.every(r => st.chk[r.id]),
+      toggleAll: () => { const all2 = rows.length > 0 && rows.every(r => st.chk[r.id]); const c = {}; if (!all2) rows.forEach(r => { c[r.id] = true; }); this.setState({ chk: c }); },
+      clearChecked: () => this.setState({ chk: {} }),
+      bulkDisable: () => { const dis = { ...st.dis }; checkedIds.forEach(k => { dis[k] = true; }); this.setState({ dis, chk: {}, toast: 'Disabled ' + checkedIds.length + ' account(s). Logged as user.disable.' }); },
+      bulkSignOut: () => this.setState({ chk: {}, toast: 'Signed ' + checkedIds.length + ' account(s) out everywhere.' }),
+      bulkExport: () => this.setState({ toast: 'Exporting ' + checkedIds.length + ' row(s) as CSV.' }),
+      search: (e) => this.setState({ q: e.target.value }), pickPlan: (e) => this.setState({ plan: e.target.value }), pickProv: (e) => this.setState({ prov: e.target.value }),
+      clearFilters: () => this.setState({ q: '', f: 'All', plan: 'All plans', prov: 'All providers' }),
+      nextPage: () => this.setState({ toast: 'Loading rows 13–24.' }),
+      exportCsv: () => this.setState({ toast: 'Exporting ' + (filtered ? rows.length : '48,213') + ' rows as CSV. The link arrives by email.' }),
+      copyId: () => this.setState({ toast: 'Copied ' + d0.id + '.' }),
+      confirming: st.confirm, notConfirming: !st.confirm,
+      toggleUser: () => off ? this.setState({ dis: { ...st.dis, [d0.id]: false }, toast: 'Enabled ' + d0.name + '. Logged as user.enable.' }) : this.setState({ confirm: true }),
+      confirmDisable: () => this.setState({ confirm: false, dis: { ...st.dis, [d0.id]: true }, toast: 'Disabled ' + d0.name + '. Logged as user.disable.' }),
+      cancelDisable: () => this.setState({ confirm: false }),
+      viewAs: () => this.setState({ toast: 'Opened ' + d0.name + ' read-only. They see this in their security log.' }),
+      signOut: () => this.setState({ out: { ...st.out, [d0.id]: true }, toast: 'Signed ' + d0.name + ' out of every session.' }),
+      typeNote: (e) => this.setState({ draft: e.target.value }),
+      addNote: () => { if (!st.draft.trim()) return; this.setState({ notes: { ...st.notes, [d0.id]: [...notes, { by: 'ops@[DOMAIN]', when: 'Just now', text: st.draft.trim() }] }, draft: '' }); },
+      jump: (e) => { if (e.key === 'Enter' && e.target.value) this.setState({ toast: 'Searching every record for "' + e.target.value + '".' }); },
+      toast: st.toast, closeToast: () => this.setState({ toast: '' }) };
+  }
+}
+</script>
+</body>
+</html>

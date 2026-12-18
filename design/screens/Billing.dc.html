@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WebForge — Billing</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1017}
+h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
+a{color:#B3BDCA}a:hover{color:#C2DEFF}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #0C1017; color: #E7ECF2; font-family: Inter, system-ui, sans-serif; font-size: 1rem">
+  <aside style="flex: 0 0 15rem; max-width: 100%; box-sizing: border-box; padding: 1.25rem 1rem; border-right: 0.0625rem solid #242D3A; background: #10151D; display: flex; flex-direction: column; gap: 1.5rem">
+    <a href="Main.dc.html" style="display: flex; align-items: center; gap: 0.625rem; text-decoration: none; color: #E7ECF2; padding: 0.25rem 0.5rem">
+      <svg width="1.375em" height="1.375em" viewBox="0 0 24 24" fill="none" stroke="#4C9AFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"></path><path d="M6 18l2-6h8l2 6"></path><path d="M9 12V7h6v5"></path><path d="M12 4v3"></path></svg>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.125rem; letter-spacing: -0.01em">WebForge</span>
+    </a>
+    <nav aria-label="Main" style="display: flex; flex-direction: column; gap: 0.125rem">
+      <a href="Main.dc.html" style="display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 0.75rem; border-radius: 0.5rem; text-decoration: none; color: #B3BDCA">
+        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 21h8"></path></svg>Workspaces</a>
+      <a href="NewWorkspace.dc.html" style="display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 0.75rem; border-radius: 0.5rem; text-decoration: none; color: #B3BDCA">
+        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New workspace</a>
+      <a href="Team.dc.html" style="display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 0.75rem; border-radius: 0.5rem; text-decoration: none; color: #B3BDCA">
+        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .6 3.3 2.4 3.8 5.5"></path></svg>Team</a>
+      <a href="Settings.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 0.75rem; border-radius: 0.5rem; text-decoration: none; color: #E7ECF2; background: #1C2430; font-weight: 500">
+        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Settings</a>
+      <a href="Admin.dc.html" style="display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 0.75rem; border-radius: 0.5rem; text-decoration: none; color: #B3BDCA">
+        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"></rect><rect x="3" y="14" width="18" height="7" rx="1.5"></rect><path d="M7 6.5h.01M7 17.5h.01"></path></svg>Admin</a>
+    </nav>
+    <div style="margin-top: auto; display: flex; align-items: center; gap: 0.625rem; padding: 0.25rem 0 0.25rem 0.5rem">
+      <div aria-hidden="true" style="flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: #263040; display: flex; align-items: center; justify-content: center; font-weight: 600">K</div>
+      <div style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 500; white-space: nowrap">kuya-carlo</span><span style="color: #95A1B0">github.com</span></div>
+      <a href="SignedOut.dc.html" aria-label="Sign out" title="Sign out" style="margin-left: auto; display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 0.5rem; color: #95A1B0"><svg width="1.125em" height="1.125em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"></path><path d="M10 16l-4-4 4-4"></path><path d="M6 12h10"></path></svg></a>
+    </div>
+  </aside>
+  <main style="flex: 999 1 35rem; min-width: 0; box-sizing: border-box; padding: 2rem clamp(1rem, 4vw, 3rem); display: flex; flex-direction: column; gap: 1.5rem; max-width: 65rem">
+<header style="display: flex; flex-direction: column; gap: 0.375rem"><h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 1.875rem; font-weight: 600; letter-spacing: -0.02em">Settings</h1></header>
+    <nav aria-label="Settings sections" style="display: flex; gap: 0.25rem; border-bottom: 0.0625rem solid #242D3A; overflow-x: auto; font-size: 1rem"><a href="Settings.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; text-decoration: none; white-space: nowrap; margin-bottom: -0.0625rem; border-bottom: 0.125rem solid transparent; color: #95A1B0">Profile</a><a href="Notifications.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; text-decoration: none; white-space: nowrap; margin-bottom: -0.0625rem; border-bottom: 0.125rem solid transparent; color: #95A1B0">Notifications</a><a href="ApiKeys.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; text-decoration: none; white-space: nowrap; margin-bottom: -0.0625rem; border-bottom: 0.125rem solid transparent; color: #95A1B0">API keys & webhooks</a><a href="Billing.dc.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; text-decoration: none; white-space: nowrap; margin-bottom: -0.0625rem; border-bottom: 0.125rem solid #4C9AFF; color: #E7ECF2; font-weight: 500">Billing</a></nav>
+    <section style="padding: 1.25rem; border: 0.0625rem solid #242D3A; border-radius: 0.75rem; background: #151B24; display: flex; flex-direction: column; gap: 0.875rem"><div style="display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: flex-start"><div style="display: flex; flex-direction: column; gap: 0.25rem"><span style="font-size: 1rem; color: #95A1B0">Current plan</span><span style="font-size: 1.375rem; font-weight: 600">{{plan}}</span><span style="color: #B3BDCA">{{planNote}}</span></div><a href="Pricing.dc.html" style="display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 0.625rem; border: 0.0625rem solid #33404F; background: transparent; color: #E7ECF2; font: inherit; text-decoration: none; cursor: pointer">Compare plans</a></div>
+      <div style="display: flex; flex-direction: column; gap: 0.375rem"><div style="display: flex; justify-content: space-between; font-size: 1rem"><span style="color: #95A1B0">Compute this period</span><span style="font-family: 'JetBrains Mono', monospace">[USED] / [HOURS] core-hours</span></div><div style="height: 0.375rem; border-radius: 0.1875rem; background: #242D3A"><div style="width: 46%; height: 0.375rem; border-radius: 0.1875rem; background: #B3BDCA"></div></div></div>
+      <div role="radiogroup" aria-label="Change plan" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr)); gap: 0.625rem">
+        <sc-for list="{{plans}}" as="pl" hint-placeholder-count="4"><button role="radio" aria-checked="{{pl.checked}}" onClick="{{pl.pick}}" style="{{pl.style}}"><strong>{{pl.name}}</strong><span style="font-size: 1rem; color: #95A1B0">{{pl.price}}</span><span style="font-size: 1rem; color: #B3BDCA">{{pl.hint}}</span></button></sc-for>
+      </div>
+      <sc-if value="{{changing}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 0.625rem; align-items: center; justify-content: space-between; padding: 0.875rem; border-radius: 0.625rem; background: #1C2430"><span>{{changeText}}</span><button onClick="{{applyChange}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 1.125rem; border-radius: 0.625rem; border: 0; background: #4C9AFF; color: #04101F; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer">Confirm change</button></div></sc-if>
+      <sc-if value="{{sales}}" hint-placeholder-val="{{ false }}"><div style="display: flex; flex-wrap: wrap; gap: 0.625rem; align-items: center; justify-content: space-between; padding: 0.875rem; border-radius: 0.625rem; background: #1C2430"><span>Business needs a short call to set up SSO and the contract.</span><a href="mailto:sales@[DOMAIN]" style="display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 1.125rem; border-radius: 0.625rem; border: 0; background: #4C9AFF; color: #04101F; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer">Contact sales</a></div></sc-if>
+    </section>
+    <section style="padding: 1.25rem; border: 0.0625rem solid #242D3A; border-radius: 0.75rem; background: #151B24; display: flex; flex-direction: column; gap: 0.875rem"><h2 style="margin: 0; font-size: 1.125rem; font-weight: 600">Payment method</h2><div style="display: flex; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; align-items: center"><span style="color: #B3BDCA">Visa ending 4242 · expires 08/28</span><button type="button" onClick="{{act.portal}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 0.625rem; border: 0.0625rem solid #33404F; background: transparent; color: #E7ECF2; font: inherit; text-decoration: none; cursor: pointer; cursor: pointer; font: inherit">Update in billing portal</button></div><span style="font-size: 1rem; color: #95A1B0">Card details are handled by [PAYMENT PROCESSOR]; WebForge never stores them.</span></section>
+    <section style="padding: 1.25rem; border: 0.0625rem solid #242D3A; border-radius: 0.75rem; background: #151B24; display: flex; flex-direction: column; gap: 0.875rem"><h2 style="margin: 0; font-size: 1.125rem; font-weight: 600">Invoices</h2>
+      <div style="overflow-x: auto"><table style="width: 100%; min-width: 32.5rem; border-collapse: collapse"><thead><tr style="text-align: left; color: #95A1B0; font-size: 1rem"><th style="padding: 0.625rem 0; font-weight: 500">Date</th><th style="padding: 0.625rem; font-weight: 500">Description</th><th style="padding: 0.625rem; font-weight: 500">Amount</th><th style="padding: 0.625rem; font-weight: 500">Status</th><th><span style="position: absolute; width: 0.0625rem; height: 0.0625rem; overflow: hidden; clip: rect(0 0 0 0)">Download</span></th></tr></thead>
+      <tbody><tr style="border-top: 0.0625rem solid #242D3A"><td style="padding: 0.75rem 0; color: #B3BDCA">Nov 23, 2026</td><td style="padding: 0.75rem 0.625rem; color: #B3BDCA">Team plan, 3 seats</td><td style="padding: 0.75rem 0.625rem; font-family: 'JetBrains Mono', monospace">[AMOUNT]</td><td style="padding: 0.75rem 0.625rem"><span style="display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.1875rem 0.625rem; border-radius: 62.4375rem; font-size: 1rem; font-weight: 500; background: #0F2A1F; color: #5EE0A0">Paid</span></td><td style="text-align: right"><button type="button" onClick="{{act.pdf}}" style="border: 0; background: transparent; padding: 0; color: #8EC2FF; font: inherit; cursor: pointer; text-decoration: underline">PDF</button></td></tr><tr style="border-top: 0.0625rem solid #242D3A"><td style="padding: 0.75rem 0; color: #B3BDCA">Oct 23, 2026</td><td style="padding: 0.75rem 0.625rem; color: #B3BDCA">Team plan, 3 seats + compute overage</td><td style="padding: 0.75rem 0.625rem; font-family: 'JetBrains Mono', monospace">[AMOUNT]</td><td style="padding: 0.75rem 0.625rem"><span style="display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.1875rem 0.625rem; border-radius: 62.4375rem; font-size: 1rem; font-weight: 500; background: #0F2A1F; color: #5EE0A0">Paid</span></td><td style="text-align: right"><button type="button" onClick="{{act.pdf}}" style="border: 0; background: transparent; padding: 0; color: #8EC2FF; font: inherit; cursor: pointer; text-decoration: underline">PDF</button></td></tr><tr style="border-top: 0.0625rem solid #242D3A"><td style="padding: 0.75rem 0; color: #B3BDCA">Sep 23, 2026</td><td style="padding: 0.75rem 0.625rem; color: #B3BDCA">Maker plan</td><td style="padding: 0.75rem 0.625rem; font-family: 'JetBrains Mono', monospace">[AMOUNT]</td><td style="padding: 0.75rem 0.625rem"><span style="display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.1875rem 0.625rem; border-radius: 62.4375rem; font-size: 1rem; font-weight: 500; background: #0F2A1F; color: #5EE0A0">Paid</span></td><td style="text-align: right"><button type="button" onClick="{{act.pdf}}" style="border: 0; background: transparent; padding: 0; color: #8EC2FF; font: inherit; cursor: pointer; text-decoration: underline">PDF</button></td></tr></tbody></table></div></section>
+    <section style="padding: 1.25rem; border: 0.0625rem solid #242D3A; border-radius: 0.75rem; background: #151B24; display: flex; flex-direction: column; gap: 0.875rem; border-color: #5B2A2D"><h2 style="margin: 0; font-size: 1.125rem; font-weight: 600">Cancel plan</h2>
+      <sc-if value="{{notCancelled}}" hint-placeholder-val="{{ true }}"><p style="margin: 0; color: #B3BDCA; line-height: 1.65; font-size: 1rem">You keep paid features until the end of this billing period, then move to Community. Workspaces on private repos stop but are not deleted.</p><button onClick="{{cancel}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 0.625rem; border: 0.0625rem solid #5B2A2D; background: transparent; color: #FCA5A5; font: inherit; text-decoration: none; cursor: pointer; align-self: flex-start">Cancel plan</button></sc-if>
+      <sc-if value="{{cancelled}}" hint-placeholder-val="{{ false }}"><p role="status" style="margin: 0; color: #B3BDCA; line-height: 1.65; font-size: 1rem">Cancelled. Team features stay on until [DATE]. You won't be charged again.</p><button onClick="{{undo}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 0.625rem; border: 0.0625rem solid #33404F; background: transparent; color: #E7ECF2; font: inherit; text-decoration: none; cursor: pointer; align-self: flex-start">Keep my plan</button></sc-if>
+    </section>
+  </main>
+</div>
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><p role="status" style="position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 5; margin: 0; max-width: calc(100vw - 2rem); box-sizing: border-box; padding: 0.75rem 1rem; border-radius: 0.625rem; border: 0.0625rem solid #33404F; background: #151B24; color: #E7ECF2">{{toast}} <button onClick="{{act.close}}" style="margin-left: 0.75rem; min-height: 2.75rem; border: 0; background: transparent; color: #8EC2FF; font: inherit; cursor: pointer">Dismiss</button></p></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1147}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { cur: 'Team', sel: 'Team', cancelled: false }; }
+  renderVals() {
+    const v = this._rv();
+    const st = this.state || {};
+    return { ...v, toast: st.toast || '', act: {
+        portal: () => this.setState({ toast: "Opening the billing portal in a new tab." }),
+        pdf: () => this.setState({ toast: "Downloading the invoice PDF." }),
+        close: () => this.setState({ toast: '' })
+      } };
+  }
+  _rv() {
+    const cur = this.state.cur, sel = this.state.sel;
+    const defs = [['Community', 'Free', 0], ['Maker', '[PRICE] / month', 1], ['Team', '[PRICE] / user / month', 2], ['Business', 'Custom', 3]];
+    const rank = Object.fromEntries(defs.map(d => [d[0], d[2]]));
+    const plans = defs.map(([name, price, r]) => ({ name, price, checked: sel === name ? 'true' : 'false',
+      hint: name === cur ? 'Current' : (name === 'Business' ? 'Contact sales' : (r > rank[cur] ? 'Upgrade' : 'Downgrade')),
+      pick: () => this.setState({ sel: name }),
+      style: 'display:flex;flex-direction:column;align-items:flex-start;gap:0.25rem;padding:0.75rem;border-radius:0.625rem;font:inherit;color:#E7ECF2;text-align:left;cursor:pointer;background:' + (sel === name ? '#1C2430' : '#0C1017') + ';border:0.0625rem solid ' + (sel === name ? '#4C9AFF' : '#242D3A') }));
+    const changing = sel !== cur && sel !== 'Business';
+    const sales = sel === 'Business' && cur !== 'Business';
+    const up = rank[sel] > rank[cur];
+    return { plans, sales, plan: cur, planNote: 'Renews Dec 23, 2026 · 3 seats', changing,
+      changeText: up ? 'Upgrade to ' + sel + ' now. You pay the pro-rated difference today.' : 'Downgrade to ' + sel + ' at the end of this period. Nothing is charged today.',
+      applyChange: () => this.setState({ cur: sel }),
+      notCancelled: !this.state.cancelled, cancelled: this.state.cancelled,
+      cancel: () => this.setState({ cancelled: true }), undo: () => this.setState({ cancelled: false }) };
+  }
+}
+</script>
+</body>
+</html>

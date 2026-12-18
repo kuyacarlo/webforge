@@ -1,0 +1,108 @@
+#!/bin/sh
+# WebForge workspace start: launches webforge-agent and openvscode-server as
+# the workspace user. POSIX sh only (Debian, Ubuntu; Alpine runs the agent only).
+#
+# Usage: /opt/webforge/bin/start [--detach]
+#   default   stay in the foreground until both exit (usable as container CMD)
+#   --detach  return once both are launched (for `exec` into a running container)
+#
+# Env (all optional except where the agent needs them):
+#   WEBFORGE_USER          drop from root to this user (e.g. dev); else run as caller
+#   WEBFORGE_IDE_PORT      IDE port, default 3100
+#   WEBFORGE_IDE_TOKEN     connection token; generated and kept if unset
+#   WEBFORGE_FOLDER        folder the IDE opens, e.g. /workspaces/repo
+#   WEBFORGE_POST_START_COMMAND  run once per start through bin/hook
+#   WEBFORGE_STATE_DIR     logs, pids, token, hook status; default /tmp/webforge
+#   WEBFORGE_API_URL, WEBFORGE_AGENT_TOKEN, WEBFORGE_WORKSPACE_ID  for the agent
+set -u
+
+ROOT=$(cd "$(dirname "$0")/.." && pwd)
+STATE=${WEBFORGE_STATE_DIR:-/tmp/webforge}
+IDE_PORT=${WEBFORGE_IDE_PORT:-3100}
+RUN_USER=${WEBFORGE_USER:-}
+DETACH=0
+[ "${1:-}" = "--detach" ] && DETACH=1
+case $IDE_PORT in ''|*[!0-9]*) echo "start: WEBFORGE_IDE_PORT must be a number" >&2; exit 2 ;; esac
+
+mkdir -p "$STATE" || { echo "start: cannot create $STATE" >&2; exit 1; }
+log() { printf '%s start: %s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$*" | tee -a "$STATE/start.log" >&2; }
+
+# Decide who runs the processes; su works on busybox and util-linux alike.
+DROP=0
+if [ "$(id -u)" = 0 ] && [ -n "$RUN_USER" ] && [ "$RUN_USER" != root ]; then
+  id "$RUN_USER" >/dev/null 2>&1 || { log "user $RUN_USER does not exist"; exit 1; }
+  DROP=1
+  chown "$RUN_USER" "$STATE"
+fi
+chmod 0755 "$STATE"
+
+# A restarted container keeps /tmp but has a new PID 1: drop the previous
+# run's pid files and once-per-start marker so they cannot block this one.
+BOOT_ID="$(cat /proc/sys/kernel/random/boot_id 2>/dev/null)-$(sed 's/.*) //' /proc/1/stat 2>/dev/null | cut -d' ' -f20)"
+if [ "$(cat "$STATE/boot-id" 2>/dev/null)" != "$BOOT_ID" ]; then
+  rm -f "$STATE/agent.pid" "$STATE/ide.pid" "$STATE/post-start.done"
+  printf '%s' "$BOOT_ID" > "$STATE/boot-id"
+fi
+as_user() {
+  if [ "$DROP" = 1 ]; then su -s /bin/sh "$RUN_USER" -c "$1"; else /bin/sh -c "$1"; fi
+}
+alive() { [ -s "$1" ] && kill -0 "$(cat "$1")" 2>/dev/null; }
+
+# Connection token file, readable by the workspace user only.
+TOKEN_FILE=$STATE/ide-token
+if [ -n "${WEBFORGE_IDE_TOKEN:-}" ]; then
+  (umask 077; printf '%s' "$WEBFORGE_IDE_TOKEN" > "$TOKEN_FILE")
+elif [ ! -s "$TOKEN_FILE" ]; then
+  (umask 077; od -An -N16 -tx1 /dev/urandom | tr -d ' \n' > "$TOKEN_FILE")
+fi
+[ "$DROP" = 1 ] && chown "$RUN_USER" "$TOKEN_FILE"
+
+# openvscode-server ships glibc-only Node and node-pty; even with gcompat the
+# Node binary fails (fcntl64) and terminals segfault. musl images get the agent only.
+IDE_OK=1
+if ls /lib/ld-musl-* >/dev/null 2>&1; then
+  log "musl libc (Alpine) image: the IDE needs a glibc image such as Debian or Ubuntu; starting the agent only"
+  IDE_OK=0
+fi
+
+LAUNCHED=0
+
+# Agent: heartbeat to the API.
+if alive "$STATE/agent.pid"; then
+  log "agent already running"
+else
+  as_user "exec '$ROOT/bin/webforge-agent'" >>"$STATE/agent.log" 2>&1 &
+  echo $! > "$STATE/agent.pid"
+  LAUNCHED=1
+  log "agent started (pid $!)"
+fi
+
+# IDE: tokens are dropped from its env so editor terminals never see them.
+if [ "$IDE_OK" = 0 ]; then
+  :
+elif alive "$STATE/ide.pid"; then
+  log "IDE already running"
+else
+  FOLDER_ARG=
+  [ -n "${WEBFORGE_FOLDER:-}" ] && FOLDER_ARG="--default-folder '$WEBFORGE_FOLDER'"
+  as_user "unset WEBFORGE_AGENT_TOKEN WEBFORGE_IDE_TOKEN; cd \"\$HOME\" 2>/dev/null || cd /; \
+exec '$ROOT/openvscode-server/bin/openvscode-server' --host 0.0.0.0 --port $IDE_PORT \
+--connection-token-file '$TOKEN_FILE' --telemetry-level off $FOLDER_ARG" >>"$STATE/ide.log" 2>&1 &
+  echo $! > "$STATE/ide.pid"
+  LAUNCHED=1
+  log "IDE started on port $IDE_PORT (pid $!)"
+fi
+
+# postStartCommand, once per container start, status recorded for the agent.
+if [ -n "${WEBFORGE_POST_START_COMMAND:-}" ] && [ ! -e "$STATE/post-start.done" ]; then
+  : > "$STATE/post-start.done"
+  as_user "cd '${WEBFORGE_FOLDER:-.}' 2>/dev/null; exec '$ROOT/bin/hook' run postStartCommand \"\$WEBFORGE_POST_START_COMMAND\"" \
+    >>"$STATE/post-start.log" 2>&1 &
+fi
+
+[ "$DETACH" = 1 ] && exit 0
+[ "$LAUNCHED" = 0 ] && exit 0
+
+# Foreground: forward stop signals to our children, then wait for them.
+trap 'for p in "$STATE"/agent.pid "$STATE"/ide.pid; do [ -s "$p" ] && kill "$(cat "$p")" 2>/dev/null; done; exit 0' INT TERM
+wait

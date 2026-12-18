@@ -1,0 +1,25 @@
+# WebForge Postgres. Paths use systemd specifiers so the same units work
+# rootless (~/.config/containers/systemd) and rootful (/etc/containers/systemd):
+# %E = config dir (~/.config or /etc).
+[Unit]
+Description=WebForge Postgres
+
+[Container]
+ContainerName=webforge-postgres
+Image=docker.io/library/postgres:17-alpine
+Network=webforge.network
+NetworkAlias=postgres
+Volume=webforge-pgdata.volume:/var/lib/postgresql/data
+# Only POSTGRES_USER, POSTGRES_PASSWORD and POSTGRES_DB; never the app's .env.
+EnvironmentFile=%E/webforge/postgres.env
+HealthCmd=pg_isready -U webforge
+HealthInterval=5s
+# The unit counts as started once Postgres is healthy (Podman 5+).
+Notify=healthy
+
+[Service]
+Restart=always
+TimeoutStartSec=300
+
+[Install]
+WantedBy=default.target

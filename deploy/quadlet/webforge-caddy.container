@@ -1,0 +1,26 @@
+# Caddy terminates TLS and forwards everything to the API. Rootless Podman
+# needs net.ipv4.ip_unprivileged_port_start=80 to publish 80 and 443.
+[Unit]
+Description=WebForge Caddy
+Requires=webforge.service
+After=webforge.service
+
+[Container]
+ContainerName=webforge-caddy
+# Swap for a build with your DNS plugin (deploy/caddy/Containerfile).
+Image=docker.io/library/caddy:2
+Network=webforge.network
+PublishPort=80:80
+PublishPort=443:443
+PublishPort=443:443/udp
+# Only hostnames, ACME email and the DNS token; never the app's .env secrets.
+EnvironmentFile=%E/webforge/caddy.env
+Volume=%E/webforge/Caddyfile:/etc/caddy/Caddyfile:ro,Z
+Volume=webforge-caddy-data.volume:/data
+Volume=webforge-caddy-config.volume:/config
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

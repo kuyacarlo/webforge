@@ -1,0 +1,114 @@
+{{define "body"}}
+<div class="min-h-screen flex flex-wrap">
+  {{template "sidebar" .}}
+  <main class="{{template "app-main-class"}}">
+    <header><h1 class="title">New workspace</h1></header>
+    <form id="new-form" method="post" action="/new" class="flex flex-wrap gap-6 items-start">
+      {{template "csrf" .CSRF}}
+      <div class="flex-[3_1_32.5rem] min-w-0 flex flex-col gap-5">
+        <section aria-labelledby="s-repo" class="p-5 card flex flex-col gap-3.5">
+          <h2 id="s-repo" class="m-0 text-base font-semibold">1 · Repository</h2>
+          <label class="flex items-center gap-2 min-h-11 px-3 border border-border-strong rounded-md bg-bg text-text-3">
+            {{template "search-icon"}}<span class="sr-only">Search repositories</span>
+            <input type="search" name="q" value="{{.D.Q}}" placeholder="Search your repos or paste a clone URL" autocomplete="off"
+              hx-get="/new/repos" hx-trigger="input changed delay:250ms, search" hx-include="#new-form" hx-target="#repo-list" hx-swap="outerHTML"
+              class="flex-1 min-w-0 bg-transparent border-0 outline-none text-text font-[inherit] placeholder:text-text-3">
+          </label>
+          {{template "repo-list" .}}
+        </section>
+
+        {{template "branch-section" .}}
+
+        <section aria-labelledby="s-machine" class="p-5 card flex flex-col gap-3.5">
+          <div class="flex justify-between items-baseline gap-3 flex-wrap">
+            <h2 id="s-machine" class="m-0 text-base font-semibold">3 · Machine</h2>
+            <span class="text-text-3">Limits set by your admin. Platform config always wins here.</span>
+          </div>
+          <div role="radiogroup" aria-label="Machine size" class="grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-2.5"
+            hx-get="/new/resolve" hx-trigger="change" hx-include="#new-form" hx-target="#branch-section" hx-swap="outerHTML">
+            {{range .D.Machines}}
+            <label class="radio-card flex-col items-start gap-1 min-h-22 p-3.5">
+              <input type="radio" name="size" value="{{.Key}}" class="sr-only" {{if .Checked}}checked{{end}} {{if .Disabled}}disabled{{end}}>
+              <span class="font-semibold text-text">{{.Label}}</span>
+              <span class="mono text-text-2">{{.Spec}}</span>
+              <span class="text-text-3">{{.Note}}</span>
+            </label>
+            {{end}}
+          </div>
+        </section>
+      </div>
+      {{template "resolved" .}}
+    </form>
+  </main>
+</div>
+{{end}}
+
+{{define "repo-list"}}
+<div id="repo-list" role="radiogroup" aria-label="Repository" class="flex flex-col gap-1.5"
+  hx-get="/new/resolve" hx-trigger="change" hx-include="#new-form" hx-vals='{"repo_changed": "1"}' hx-target="#branch-section" hx-swap="outerHTML">
+  {{range .D.Repos}}{{$key := printf "%d:%s" .ProviderID .FullName}}
+  <label class="radio-card items-center justify-between gap-3 min-h-14 py-2.5 px-3.5">
+    <input type="radio" name="repo" value="{{$key}}" class="sr-only" {{if eq $key $.D.RepoKey}}checked{{end}}>
+    <span class="flex flex-col gap-0.5 min-w-0">
+      <span class="font-semibold text-text [overflow-wrap:anywhere]">{{.FullName}}</span>
+      {{if .Description}}<span class="text-text-3">{{.Description}}</span>{{end}}
+    </span>
+    <span class="tag flex-none font-mono bg-surface-hover text-text-2">{{if .Devcontainer}}devcontainer.json{{else}}base only{{end}}</span>
+  </label>
+  {{else}}<p class="m-0 py-4 text-text-3">No repository matches. Paste a clone URL instead.</p>{{end}}
+</div>
+{{end}}
+
+{{define "branch-section"}}
+<section id="branch-section" aria-labelledby="s-branch" class="p-5 card flex flex-wrap gap-4">
+  <h2 id="s-branch" class="m-0 text-base font-semibold basis-full">2 · Branch &amp; name</h2>
+  <div class="flex-[1_1_13.75rem] flex flex-col gap-1.5">
+    <label for="branch" class="label">Branch</label>
+    <select id="branch" name="branch" class="field"
+      hx-get="/new/resolve" hx-trigger="change" hx-include="#new-form" hx-target="#branch-section" hx-swap="outerHTML">
+      {{range .D.Branches}}<option {{if eq . $.D.Branch}}selected{{end}}>{{.}}</option>{{end}}
+    </select>
+  </div>
+  <div class="flex-[1_1_13.75rem] flex flex-col gap-1.5">
+    <label for="wsname" class="label">Workspace name</label>
+    <input id="wsname" name="name" value="{{.D.Name}}" required pattern="[a-z0-9]([a-z0-9\-]{0,61}[a-z0-9])?" class="field">
+  </div>
+</section>
+{{end}}
+
+{{define "new-dynamic"}}{{template "branch-section" .}}{{template "resolved" .}}{{end}}
+
+{{define "resolved"}}
+<section id="resolved" {{if .D.OOB}}hx-swap-oob="true"{{end}} aria-labelledby="s-config" class="flex-[2_1_23.75rem] min-w-0 p-5 card flex flex-col gap-4">
+  <div class="flex flex-col gap-1">
+    <h2 id="s-config" class="m-0 text-base font-semibold">Resolved config</h2>
+    <span class="text-text-3 leading-normal">How this workspace will be built, layer by layer.</span>
+  </div>
+  <ol class="m-0 p-0 list-none flex flex-col gap-2">
+    <li class="flex items-center gap-2.5 py-2.5 px-3 rounded-sm bg-bg border border-border"><span class="size-2.5 rounded-[0.1875rem] bg-text-3"></span><span class="flex-1">Instance base config</span><code class="mono text-text-3">webforge.yml</code></li>
+    <li class="flex items-center gap-2.5 py-2.5 px-3 rounded-sm bg-bg border border-border"><span class="size-2.5 rounded-[0.1875rem] bg-dot-building"></span><span class="flex-1">Repo overlay</span><code class="mono text-text-3 min-w-0 text-right [overflow-wrap:anywhere]">{{if .D.Repo.Devcontainer}}.devcontainer/devcontainer.json{{else}}none found{{end}}</code></li>
+    <li class="flex items-center gap-2.5 py-2.5 px-3 rounded-sm bg-bg border border-border"><span class="size-2.5 rounded-[0.1875rem] bg-accent"></span><span class="flex-1">Your dotfiles &amp; secrets</span><code class="mono text-text-3">settings</code></li>
+  </ol>
+  {{if .D.ResolveErr}}<p class="banner banner-error">{{.D.ResolveErr}}</p>{{end}}
+  {{if .D.Fields}}
+  <div class="border border-border rounded-md overflow-hidden">
+    {{range .D.Fields}}
+    <div class="flex gap-3 items-start py-2.5 px-3 border-t border-surface-hover first:border-t-0 bg-bg">
+      <span class="size-2.5 rounded-[0.1875rem] mt-1.5 flex-none {{.Chip}}" aria-hidden="true"></span>
+      <span class="flex-[0_0_9.5rem] mono text-text-3 [overflow-wrap:anywhere]">{{.Path}}</span>
+      <span class="flex-1 min-w-0 flex flex-col gap-0.5">
+        <span class="mono text-text [overflow-wrap:anywhere]">{{.Value}}</span>
+        {{if .Note}}<span class="text-building">{{.Note}}</span>{{end}}
+      </span>
+      {{if .Locked}}<span title="Set by platform; repo cannot override" class="text-text-2 border border-border-strong rounded-[0.25rem] py-px px-1.5">locked</span>{{end}}
+    </div>
+    {{end}}
+  </div>
+  {{end}}
+  {{if and .D.HasRepo (not .D.Repo.Devcontainer)}}<p class="banner bg-surface-hover text-text-2">No devcontainer.json in this repo, so it boots on the instance base image. You can add one later and rebuild.</p>{{end}}
+  <div class="flex gap-2.5 flex-wrap mt-1">
+    <button type="submit" class="btn btn-primary flex-[1_1_auto] min-h-11.5" {{if not .D.HasRepo}}disabled{{end}}>Create workspace</button>
+    <a href="/" class="btn font-normal min-h-11.5 px-4.5">Cancel</a>
+  </div>
+</section>
+{{end}}

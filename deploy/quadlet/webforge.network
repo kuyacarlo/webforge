@@ -1,0 +1,3 @@
+# Shared network for Caddy, the API and Postgres. Workspaces get their own.
+[Network]
+NetworkName=webforge

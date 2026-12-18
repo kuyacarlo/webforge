@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+@source "../../internal/web/templates";
+@source "../../internal/web/*.go";
+
+/* Canvas colours that are not design-system tokens: log ground, avatar, status dots, idle banner. */
+@theme {
+  --color-log: #080B10;
+  --color-editor: #0A0D12;
+  --color-editor-side: #0E131A;
+  --color-avatar: #263040;
+  --color-link-hover: #C2DEFF;
+  --color-dot-running: #34C98A;
+  --color-dot-building: #F0B44C;
+  --color-dot-stopped: #7B8494;
+  --color-dot-failed: #F87171;
+  --color-idle-border: #5C4A1C;
+  --color-idle-bg: #241D0C;
+  --color-idle-text: #F5D58A;
+  --color-lang-ts: #5B8FD6;
+  --color-lang-go: #4FB6C9;
+  --color-lang-py: #D9B44A;
+  --color-lang-rs: #C9825B;
+  --color-lang-cpp: #B85C8A;
+  --color-lang-sh: #7FB069;
+}
+
+/* Self-hosted latin subsets (copied by scripts/vendor.mjs). */
+@font-face { font-family: "Inter"; src: url("/static/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url("/static/fonts/jetbrains-mono.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+@font-face { font-family: "Space Grotesk"; src: url("/static/fonts/space-grotesk-600.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+
+@layer base {
+  html { color-scheme: dark; }
+  body { @apply m-0 bg-bg text-text font-sans text-base; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li { text-wrap: pretty; }
+  a { color: var(--color-text-2); }
+  a:hover { color: var(--color-link-hover); }
+  :focus-visible { outline: 0.125rem solid var(--color-accent); outline-offset: 0.125rem; }
+  [hidden] { display: none !important; }
+}
+
+@layer components {
+  /* Buttons: secondary (bordered), primary (accent fill), danger (red border). */
+  .btn { @apply inline-flex items-center justify-center gap-2 min-h-11 px-4 rounded-md border border-border-strong bg-transparent text-text font-[inherit] font-medium no-underline cursor-pointer whitespace-nowrap; }
+  .btn:hover { @apply bg-surface-hover text-text; }
+  .btn-sm { @apply px-3 rounded-sm; }
+  .btn-primary { @apply border-0 bg-accent text-on-accent font-semibold; }
+  .btn-primary:hover { @apply bg-accent text-on-accent brightness-110; }
+  .btn-danger { @apply border-failed-border text-failed; }
+  .btn-danger:hover { @apply bg-failed-bg text-failed; }
+  .btn[disabled], .btn[aria-disabled="true"] { @apply bg-border text-text-3 border-0 cursor-not-allowed pointer-events-none; }
+  .linkbtn { @apply border-0 bg-transparent p-0 text-link font-[inherit] underline cursor-pointer; }
+
+  /* Form fields */
+  .field { @apply min-h-11 box-border px-3 rounded-md border border-border-strong bg-bg text-text font-[inherit]; }
+  .label { @apply font-medium; }
+
+  .card { @apply border border-border rounded-lg bg-surface; }
+  .title { @apply m-0 font-display text-[1.875rem] font-semibold tracking-[-0.02em]; }
+  .mono { @apply font-mono text-base; }
+
+  /* Status pill: dot + word, never colour alone. */
+  .pill { @apply inline-flex items-center gap-1.5 py-1 px-2.5 rounded-pill text-base font-medium whitespace-nowrap; }
+  .pill-dot { @apply size-[0.4375rem] rounded-full; }
+  .tone-running { @apply bg-running-bg text-running; }
+  .tone-running .pill-dot { @apply bg-dot-running; }
+  .tone-building { @apply bg-building-bg text-building; }
+  .tone-building .pill-dot { @apply bg-dot-building; }
+  .tone-stopped { @apply bg-surface-hover text-text-2; }
+  .tone-stopped .pill-dot { @apply bg-dot-stopped; }
+  .tone-failed { @apply bg-failed-bg text-failed; }
+  .tone-failed .pill-dot { @apply bg-dot-failed; }
+  .tag { @apply text-base py-0.5 px-2.5 rounded-pill whitespace-nowrap; }
+
+  /* Sidebar nav */
+  .nav-item { @apply flex items-center gap-2.5 min-h-11 px-3 rounded-sm no-underline text-text-2 whitespace-nowrap; }
+  .nav-item[aria-current="page"] { @apply bg-surface-hover text-text font-medium; }
+
+  /* Data table: scrolls inside its box below its min width. */
+  .table-box { @apply relative overflow-x-auto border border-border rounded-lg bg-surface; }
+  .table-box table { @apply w-full border-collapse; }
+  .table-box th { @apply text-left text-text-3 font-medium text-base; }
+  .table-box tbody tr { @apply border-t border-border; }
+
+  /* Underline tab bar */
+  .tabbar { @apply flex gap-1 border-b border-border overflow-x-auto; }
+  .tab { @apply inline-flex items-center min-h-11 px-4 -mb-px border-0 border-b-2 border-transparent bg-transparent font-[inherit] font-medium text-text-3 no-underline whitespace-nowrap cursor-pointer; }
+  .tab[aria-selected="true"], .tab[aria-current="page"] { @apply border-accent text-text; }
+
+  /* Segmented control */
+  .seg { @apply flex gap-1 p-1 bg-surface border border-border rounded-md; }
+  .seg-item { @apply inline-flex items-center gap-2 min-h-11 px-3.5 rounded-[0.4375rem] border-0 bg-transparent text-text-2 font-[inherit] font-medium no-underline whitespace-nowrap cursor-pointer; }
+  .seg-item[aria-selected="true"] { @apply bg-border text-text; }
+
+  /* Radio card: a label wrapping a visually hidden radio. */
+  .radio-card { @apply flex rounded-md border border-border bg-bg cursor-pointer; }
+  .radio-card:has(input:checked) { @apply bg-surface-hover border-accent; }
+  .radio-card:has(input:focus-visible) { @apply outline-2 outline-accent outline-offset-2; }
+  .radio-card:has(input:disabled) { @apply cursor-not-allowed opacity-55; }
+
+  /* Switch */
+  .switch { @apply flex-none w-13 h-11 p-0 border-0 bg-transparent flex items-center justify-center cursor-pointer; }
+  .switch-track { @apply flex w-11 h-6.5 rounded-[0.8125rem] p-0.75 justify-start bg-border-strong; }
+  .switch-knob { @apply size-5 rounded-full bg-text-2; }
+  .switch[aria-checked="true"] .switch-track { @apply justify-end bg-accent; }
+  .switch[aria-checked="true"] .switch-knob { @apply bg-on-accent; }
+
+  /* Toast and banner */
+  .toast { @apply fixed left-1/2 bottom-6 -translate-x-1/2 z-10 m-0 max-w-[calc(100vw-2rem)] box-border py-3 px-4 rounded-md border border-border-strong bg-surface text-text flex items-center flex-wrap gap-x-3; }
+  .banner { @apply m-0 p-3 rounded-sm text-base leading-normal; }
+  .banner-error { @apply border border-failed-border bg-failed-bg text-failed; }
+
+  /* Log viewer and code block */
+  .log { @apply m-0 p-4 font-mono text-base leading-[1.7] text-text-2 whitespace-pre-wrap [overflow-wrap:anywhere]; }
+
+  /* Popover: hidden with display:none */
+  .popover { @apply absolute z-10 p-3 rounded-lg border border-border-strong bg-surface flex flex-col gap-1.5; }
+  .popover[hidden] { display: none; }
+
+  /* Build step list: data-state is todo, current or done (set by the server, then app.js). */
+  .step { @apply flex items-center gap-3 py-3 px-4 border-t border-surface-hover first:border-t-0; }
+  .step-num { @apply flex-none size-6 rounded-full flex items-center justify-center font-mono bg-surface-hover text-text-3; }
+  .step-label { @apply font-medium text-text-3; }
+  .step[data-state="current"] .step-num { @apply bg-building-bg text-building; }
+  .step[data-state="current"] .step-label { @apply font-semibold text-text; }
+  .step[data-state="done"] .step-num { @apply bg-running-bg text-running; }
+  .step[data-state="done"] .step-label { @apply text-text; }
+
+  .progress { @apply h-1.5 rounded-[0.1875rem] bg-border; }
+  .progress > div { @apply h-1.5 rounded-[0.1875rem]; }
+}
+
+/* Stacked data tables below 50rem: each row wraps its cells so the name,
+   status pill and action stay visible without horizontal scrolling.
+   Cell roles: st-main grows, st-key/st-pill keep size, st-full takes a line,
+   st-meta is muted detail (labelled by data-label), st-act sits at the end. */
+@media (width < 50rem) {
+  .stack, .stack tbody { display: block; min-width: 0 !important; width: 100%; }
+  .stack thead { position: absolute; width: 0.0625rem; height: 0.0625rem; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .stack tr { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; padding: 0.875rem 1rem; }
+  .stack td { display: block; padding: 0 !important; min-width: 0; }
+  .stack .st-main { flex: 1 1 10rem; }
+  .stack .st-key, .stack .st-pill { flex: none; }
+  .stack .st-full { flex: 1 1 100%; }
+  .stack .st-meta { flex: 0 1 auto; }
+  .stack .st-act { flex: none; margin-left: auto; }
+  .stack td[data-label]::before { content: attr(data-label) " "; color: var(--color-text-3); font-family: var(--font-sans); }
+}

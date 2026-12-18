@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WebForge — Changelog</title>
+<meta name="description" content="What shipped in WebForge, and what is next.">
+<meta property="og:title" content="WebForge — Changelog">
+<meta property="og:description" content="What shipped in WebForge, and what is next.">
+<meta property="og:type" content="website">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1017}
+h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
+a{color:#B3BDCA}a:hover{color:#C2DEFF}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0C1017; color: #E7ECF2; font-family: Inter, system-ui, sans-serif; font-size: 1rem">
+  <header style="border-bottom: 0.0625rem solid #242D3A">
+    <div style="max-width: 75rem; margin: 0 auto; box-sizing: border-box; padding: 0.75rem clamp(1rem, 4vw, 2rem); display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem">
+      <a href="Home.dc.html" style="display: flex; align-items: center; gap: 0.625rem; text-decoration: none; color: #E7ECF2">
+        <svg width="1.375em" height="1.375em" viewBox="0 0 24 24" fill="none" stroke="#4C9AFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"></path><path d="M6 18l2-6h8l2 6"></path><path d="M9 12V7h6v5"></path><path d="M12 4v3"></path></svg>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.125rem">WebForge</span>
+      </a>
+      <nav aria-label="Site" style="display: flex; flex-wrap: wrap; gap: 0.25rem; font-size: 1rem">
+        <a href="Pricing.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #B3BDCA; text-decoration: none">Pricing</a>
+        <a href="Education.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #B3BDCA; text-decoration: none">Education</a>
+        <a href="SelfHost.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #B3BDCA; text-decoration: none">Self-host</a>
+        <a href="Docs.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #B3BDCA; text-decoration: none">Docs</a>
+        <a href="Changelog.dc.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #E7ECF2; text-decoration: none; font-weight: 500">Changelog</a>
+      </nav>
+      <div style="margin-left: auto; display: flex; gap: 0.5rem; font-size: 1rem">
+        <a href="Login.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; color: #E7ECF2; text-decoration: none">Sign in</a>
+        <a href="Signup.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 0.5625rem; background: #4C9AFF; color: #04101F; font-weight: 600; text-decoration: none">Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <main style="max-width: 56.25rem; margin: 0 auto; box-sizing: border-box; padding: clamp(3rem, 7vw, 5.5rem) clamp(1rem, 4vw, 2rem) 5rem; display: flex; flex-direction: column; gap: 2.5rem">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem">
+      <div style="display: flex; flex-direction: column; gap: 0.625rem">
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.25rem, 5vw, 3.5rem); letter-spacing: -0.03em; font-weight: 600">Changelog</h1>
+        <p style="margin: 0; color: #B3BDCA">What shipped, and what's next.</p>
+      </div>
+    </div>
+
+    <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column">
+      <sc-for list="{{entries}}" as="e" hint-placeholder-count="4">
+        <li style="display: flex; flex-wrap: wrap; gap: 0.75rem 2rem; padding: 1.75rem 0; border-top: 0.0625rem solid #242D3A">
+          <div style="flex: 0 0 10rem; display: flex; flex-direction: column; gap: 0.375rem">
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: #B3BDCA">{{e.version}}</span>
+            <span style="font-size: 1rem; color: #95A1B0">{{e.date}}</span>
+          </div>
+          <div style="flex: 1 1 25rem; min-width: 0; display: flex; flex-direction: column; gap: 0.75rem">
+            <div style="display: flex; align-items: center; gap: 0.625rem; flex-wrap: wrap"><h2 style="margin: 0; font-size: 1.25rem; font-weight: 600">{{e.title}}</h2><span style="{{e.badge}}">{{e.kind}}</span></div>
+            <ul style="margin: 0; padding-left: 1.25rem; color: #B3BDCA; line-height: 1.8">
+              <sc-for list="{{e.items}}" as="it" hint-placeholder-count="3"><li>{{it}}</li></sc-for>
+            </ul>
+          </div>
+        </li>
+      </sc-for>
+    </ol>
+
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.25rem; border: 0.0625rem solid #242D3A; border-radius: 0.875rem; background: #151B24">
+      <span style="color: #B3BDCA">Follow releases in the repo or by feed.</span>
+      <div style="display: flex; gap: 0.5rem"><button type="button" onClick="{{act.rss}}" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: transparent; color: #E7ECF2; text-decoration: none; cursor: pointer; font: inherit">RSS</button><button type="button" onClick="{{act.rel}}" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: transparent; color: #E7ECF2; text-decoration: none; cursor: pointer; font: inherit">Releases</button></div>
+    </div>
+  </main>
+
+  <footer style="border-top: 0.0625rem solid #242D3A; background: #0A0D12">
+    <div style="max-width: 75rem; margin: 0 auto; box-sizing: border-box; padding: 2.5rem clamp(1rem, 4vw, 2rem); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; font-size: 1rem">
+      <div style="display: flex; flex-direction: column; gap: 0.5rem; max-width: 21.25rem"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600">WebForge</span><span style="color: #95A1B0; line-height: 1.6">Cloud dev environments, hosted or on your servers. [LICENSE]. Support: <a href="mailto:support@[DOMAIN]">support@[DOMAIN]</a></span></div>
+      <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; max-width: 35rem"><a href="Docs.dc.html" style="color: #B3BDCA; text-decoration: none">Docs</a><a href="Pricing.dc.html" style="color: #B3BDCA; text-decoration: none">Pricing</a><a href="Changelog.dc.html" style="color: #B3BDCA; text-decoration: none">Changelog</a><a href="UpgradeNotes.dc.html" style="color: #B3BDCA; text-decoration: none">Upgrade notes</a><a href="Help.dc.html" style="color: #B3BDCA; text-decoration: none">Help</a><a href="Contact.dc.html" style="color: #B3BDCA; text-decoration: none">Contact</a><a href="Terms.dc.html" style="color: #B3BDCA; text-decoration: none">Terms</a><a href="Privacy.dc.html" style="color: #B3BDCA; text-decoration: none">Privacy</a><a href="[REPO URL]" style="color: #B3BDCA; text-decoration: none">Source</a></nav>
+    </div>
+  </footer>
+</div>
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><p role="status" style="position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 5; margin: 0; max-width: calc(100vw - 2rem); box-sizing: border-box; padding: 0.75rem 1rem; border-radius: 0.625rem; border: 0.0625rem solid #33404F; background: #151B24; color: #E7ECF2">{{toast}} <button onClick="{{act.close}}" style="margin-left: 0.75rem; min-height: 2.75rem; border: 0; background: transparent; color: #8EC2FF; font: inherit; cursor: pointer">Dismiss</button></p></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1379}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { f: 'all' }; }
+  renderVals() {
+    const v = this._rv();
+    const st = this.state || {};
+    return { ...v, toast: st.toast || '', act: {
+        rss: () => this.setState({ toast: "Feed URL copied: [SITE URL]/changelog.xml" }),
+        rel: () => this.setState({ toast: "Opening the releases page in a new tab." }),
+        close: () => this.setState({ toast: '' })
+      } };
+  }
+  _rv() {
+    const f = this.state.f;
+    const tone = {
+      Planned: 'font-size:1rem;padding:0.1875rem 0.625rem;border-radius:62.4375rem;background:#1C2430;color:#B3BDCA',
+      Release: 'font-size:1rem;padding:0.1875rem 0.625rem;border-radius:62.4375rem;background:#1C2430;color:#B3BDCA',
+      Preview: 'font-size:1rem;padding:0.1875rem 0.625rem;border-radius:62.4375rem;background:#2D2410;color:#F5C46B'
+    };
+    const all = [
+      { version: 'v0.3', date: 'Planned', kind: 'Planned', title: 'Classes and prebuilds', items: ['Course rosters from Git host orgs', 'Prebuilt images on push', 'Reset workspaces to a template'] },
+      { version: 'v0.2', date: '[DATE]', kind: 'Release', title: 'Ports you can share', items: ['Per-port visibility: private or org', 'Agent detects new ports automatically', 'Idle auto-stop warning in the editor'] },
+      { version: 'v0.1.1', date: '[DATE]', kind: 'Release', title: 'Devcontainer features from any OCI registry', items: ['Features resolve from ghcr.io and self-hosted registries', 'Build logs show which config layer set each field'] },
+      { version: 'v0.1', date: '[DATE]', kind: 'Preview', title: 'First public preview', items: ['GitHub, GitLab, Forgejo and Gitea sign-in', 'Base config with devcontainer.json overlay', 'Browser editor with start, stop and delete'] }
+    ];
+    const entries = all.map(e => ({ ...e, badge: tone[e.kind] }));
+    const filters = [['all', 'All'], ['shipped', 'Shipped'], ['planned', 'Planned']].map(([id, label]) => ({
+      label, checked: f === id ? 'true' : 'false', pick: () => this.setState({ f: id }),
+      style: 'min-height:2.75rem;padding:0 0.875rem;border-radius:0.4375rem;border:0;cursor:pointer;font:inherit;font-size:1rem;font-weight:500;' + (f === id ? 'background:#242D3A;color:#E7ECF2' : 'background:transparent;color:#B3BDCA')
+    }));
+    return { entries, filters };
+  }
+}
+</script>
+</body>
+</html>

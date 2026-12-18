@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WebForge — For schools and bootcamps</title>
+<meta name="description" content="Dev environments for every student in the class.">
+<meta property="og:title" content="WebForge — For schools and bootcamps">
+<meta property="og:description" content="Dev environments for every student in the class.">
+<meta property="og:type" content="website">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1017}
+h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
+a{color:#B3BDCA}a:hover{color:#C2DEFF}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0C1017; color: #E7ECF2; font-family: Inter, system-ui, sans-serif; font-size: 1rem">
+  <header style="border-bottom: 0.0625rem solid #242D3A">
+    <div style="max-width: 75rem; margin: 0 auto; box-sizing: border-box; padding: 0.75rem clamp(1rem, 4vw, 2rem); display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem">
+      <a href="Home.dc.html" style="display: flex; align-items: center; gap: 0.625rem; text-decoration: none; color: #E7ECF2">
+        <svg width="1.375em" height="1.375em" viewBox="0 0 24 24" fill="none" stroke="#4C9AFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"></path><path d="M6 18l2-6h8l2 6"></path><path d="M9 12V7h6v5"></path><path d="M12 4v3"></path></svg>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.125rem">WebForge</span>
+      </a>
+      <nav aria-label="Site" style="display: flex; flex-wrap: wrap; gap: 0.25rem; font-size: 1rem">
+        <a href="Pricing.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #B3BDCA; text-decoration: none">Pricing</a>
+        <a href="Education.dc.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #E7ECF2; text-decoration: none; font-weight: 500">Education</a>
+        <a href="SelfHost.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #B3BDCA; text-decoration: none">Self-host</a>
+        <a href="Docs.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #B3BDCA; text-decoration: none">Docs</a>
+        <a href="Changelog.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #B3BDCA; text-decoration: none">Changelog</a>
+      </nav>
+      <div style="margin-left: auto; display: flex; gap: 0.5rem; font-size: 1rem">
+        <a href="Login.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; color: #E7ECF2; text-decoration: none">Sign in</a>
+        <a href="#pilot" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 0.5625rem; background: #4C9AFF; color: #04101F; font-weight: 600; text-decoration: none">Request a pilot</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section style="max-width: 75rem; margin: 0 auto; box-sizing: border-box; padding: clamp(3rem, 8vw, 6.5rem) clamp(1rem, 4vw, 2rem) 4rem; display: flex; flex-wrap: wrap; gap: 3rem; align-items: center">
+      <div style="flex: 1 1 28.75rem; display: flex; flex-direction: column; gap: 1.375rem">
+        <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.25rem, 5vw, 3.75rem); line-height: 1.04; letter-spacing: -0.03em; font-weight: 600">Dev environments for every student in the class</h1>
+        <p style="margin: 0; color: #B3BDCA; font-size: 1.125rem; line-height: 1.6; max-width: 33.75rem">Give every student the same working environment from any lab PC or laptop. Teachers set it up once per course on the school's own server.</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.75rem">
+          <a href="#pilot" style="display: inline-flex; align-items: center; min-height: 3.125rem; padding: 0 1.5rem; border-radius: 0.75rem; background: #4C9AFF; color: #04101F; font-weight: 600; text-decoration: none">Request a pilot</a>
+          <a href="Docs.dc.html" style="display: inline-flex; align-items: center; min-height: 3.125rem; padding: 0 1.5rem; border-radius: 0.75rem; border: 0.0625rem solid #33404F; color: #E7ECF2; text-decoration: none">Read the teacher guide</a>
+        </div>
+      </div>
+      <div style="flex: 1 1 25rem; min-width: 0; border: 0.0625rem solid #33404F; border-radius: 1rem; background: #151B24; overflow: hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.875rem 1.125rem; border-bottom: 0.0625rem solid #242D3A"><span style="font-weight: 600">CPE 2-1 · Data Structures</span><span style="font-size: 1rem; color: #95A1B0">Lab 4</span></div>
+        <sc-for list="{{students}}" as="s" hint-placeholder-count="5">
+          <div style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1.125rem; border-top: 0.0625rem solid #1C2430">
+            <span style="width: 1.875rem; height: 1.875rem; border-radius: 50%; background: #263040; display: flex; align-items: center; justify-content: center; font-size: 1rem; font-weight: 600">{{s.init}}</span>
+            <span style="flex: 1; min-width: 0"><span style="display: block">{{s.name}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: #95A1B0">{{s.repo}}</span></span>
+            <span style="{{s.badge}}">{{s.status}}</span>
+          </div>
+        </sc-for>
+        <div style="display: flex; gap: 0.5rem; padding: 0.875rem 1.125rem; border-top: 0.0625rem solid #242D3A; flex-wrap: wrap">
+          <button onClick="{{act.reset}}" style="min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: transparent; color: #E7ECF2; font: inherit; font-size: 1rem; cursor: pointer">Reset all to template</button>
+          <button onClick="{{act.stopAll}}" style="min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: transparent; color: #E7ECF2; font: inherit; font-size: 1rem; cursor: pointer">Stop class workspaces</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="steps" style="border-top: 0.0625rem solid #242D3A; background: #10151D">
+      <div style="max-width: 75rem; margin: 0 auto; box-sizing: border-box; padding: 5rem clamp(1rem, 4vw, 2rem); display: flex; flex-direction: column; gap: 2.25rem">
+        <h2 id="steps" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.75rem, 3.4vw, 2.625rem); letter-spacing: -0.02em; font-weight: 600">How a course runs</h2>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 1.25rem; max-width: 46rem">
+          <li style="display: grid; grid-template-columns: 2.5rem 1fr; column-gap: 0.75rem; row-gap: 0.25rem"><span style="grid-row: span 2; font-family: 'JetBrains Mono', monospace; color: #95A1B0">01</span><span style="font-weight: 600">Make a template repo</span><span style="color: #95A1B0; line-height: 1.6; font-size: 1rem">Starter code plus a devcontainer.json with the compilers and tools the course needs.</span></li>
+          <li style="display: grid; grid-template-columns: 2.5rem 1fr; column-gap: 0.75rem; row-gap: 0.25rem"><span style="grid-row: span 2; font-family: 'JetBrains Mono', monospace; color: #95A1B0">02</span><span style="font-weight: 600">Link a class org</span><span style="color: #95A1B0; line-height: 1.6; font-size: 1rem">Members of the class's GitHub, GitLab or Forgejo org become the roster. No separate accounts to manage.</span></li>
+          <li style="display: grid; grid-template-columns: 2.5rem 1fr; column-gap: 0.75rem; row-gap: 0.25rem"><span style="grid-row: span 2; font-family: 'JetBrains Mono', monospace; color: #95A1B0">03</span><span style="font-weight: 600">Students click once</span><span style="color: #95A1B0; line-height: 1.6; font-size: 1rem">Each gets their own fork and workspace, prebuilt so the lab starts on time.</span></li>
+          <li style="display: grid; grid-template-columns: 2.5rem 1fr; column-gap: 0.75rem; row-gap: 0.25rem"><span style="grid-row: span 2; font-family: 'JetBrains Mono', monospace; color: #95A1B0">04</span><span style="font-weight: 600">Reset at term end</span><span style="color: #95A1B0; line-height: 1.6; font-size: 1rem">Archive submissions, wipe workspaces, reuse the server next semester.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section style="max-width: 75rem; margin: 0 auto; box-sizing: border-box; padding: 5rem clamp(1rem, 4vw, 2rem); display: grid; grid-template-columns: repeat(auto-fit, minmax(16.25rem, 1fr)); gap: 2rem">
+      <div style="display: flex; flex-direction: column; gap: 0.5rem"><span style="font-weight: 600">Works on lab hardware</span><span style="color: #95A1B0; line-height: 1.6">Students only need a browser. Old lab PCs and Chromebooks are fine.</span></div>
+      <div style="display: flex; flex-direction: column; gap: 0.5rem"><span style="font-weight: 600">Your data, your campus</span><span style="color: #95A1B0; line-height: 1.6">Student code stays on the school's server, not in a foreign cloud.</span></div>
+      <div style="display: flex; flex-direction: column; gap: 0.5rem"><span style="font-weight: 600">Fair share of the server</span><span style="color: #95A1B0; line-height: 1.6">Per-student limits and idle auto-stop keep one runaway loop from slowing the lab.</span></div>
+    </section>
+
+    <section id="pilot" aria-labelledby="pilot-h" style="border-top: 0.0625rem solid #242D3A; background: #10151D">
+      <div style="max-width: 47.5rem; margin: 0 auto; box-sizing: border-box; padding: 5rem clamp(1rem, 4vw, 2rem); display: flex; flex-direction: column; gap: 1.5rem">
+        <div style="display: flex; flex-direction: column; gap: 0.625rem">
+          <h2 id="pilot-h" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.75rem, 3.4vw, 2.5rem); letter-spacing: -0.02em; font-weight: 600">Run a one-class pilot</h2>
+          <p style="margin: 0; color: #B3BDCA; line-height: 1.6">Tell us about the class. We'll send a setup guide for your server and help you through the first lab.</p>
+        </div>
+        <sc-if value="{{sent}}" hint-placeholder-val="{{ false }}">
+          <div role="status" style="padding: 1.125rem 1.25rem; border-radius: 0.75rem; background: #0F2A1F; color: #5EE0A0">Got it. Check your inbox for the setup guide.</div>
+        </sc-if>
+        <sc-if value="{{notSent}}" hint-placeholder-val="{{ true }}">
+          <form style="display: flex; flex-wrap: wrap; gap: 1rem">
+            <div style="flex: 1 1 16.25rem; display: flex; flex-direction: column; gap: 0.375rem"><label for="pn" style="font-weight: 500; font-size: 1rem">Your name</label><input id="pn" autocomplete="name" style="min-height: 2.875rem; box-sizing: border-box; padding: 0 0.75rem; border-radius: 0.625rem; border: 0.0625rem solid #33404F; background: #0C1017; color: #E7ECF2; font: inherit"></div>
+            <div style="flex: 1 1 16.25rem; display: flex; flex-direction: column; gap: 0.375rem"><label for="pe" style="font-weight: 500; font-size: 1rem">School email</label><input id="pe" type="email" autocomplete="email" style="min-height: 2.875rem; box-sizing: border-box; padding: 0 0.75rem; border-radius: 0.625rem; border: 0.0625rem solid #33404F; background: #0C1017; color: #E7ECF2; font: inherit"></div>
+            <div style="flex: 1 1 16.25rem; display: flex; flex-direction: column; gap: 0.375rem"><label for="ps" style="font-weight: 500; font-size: 1rem">School or organization</label><input id="ps" style="min-height: 2.875rem; box-sizing: border-box; padding: 0 0.75rem; border-radius: 0.625rem; border: 0.0625rem solid #33404F; background: #0C1017; color: #E7ECF2; font: inherit"></div>
+            <div style="flex: 1 1 16.25rem; display: flex; flex-direction: column; gap: 0.375rem"><label for="pc" style="font-weight: 500; font-size: 1rem">Students in the class</label><select id="pc" style="min-height: 2.875rem; padding: 0 0.75rem; border-radius: 0.625rem; border: 0.0625rem solid #33404F; background: #0C1017; color: #E7ECF2; font: inherit"><option>Under 20</option><option>20–40</option><option>40–80</option><option>More than 80</option></select></div>
+            <div style="flex: 1 1 100%; display: flex; flex-direction: column; gap: 0.375rem"><label for="pf" style="font-weight: 500; font-size: 1rem">Where does the class keep its code?</label><select id="pf" style="min-height: 2.875rem; padding: 0 0.75rem; border-radius: 0.625rem; border: 0.0625rem solid #33404F; background: #0C1017; color: #E7ECF2; font: inherit"><option>GitHub</option><option>GitLab</option><option>Self-hosted Forgejo or Gitea</option><option>Not decided yet</option></select></div>
+            <button type="button" onClick="{{send}}" style="min-height: 3.125rem; padding: 0 1.5rem; border-radius: 0.75rem; border: 0; background: #4C9AFF; color: #04101F; font: inherit; font-weight: 600; cursor: pointer">Send pilot request</button>
+          </form>
+        </sc-if>
+      </div>
+    </section>
+  </main>
+
+  <footer style="border-top: 0.0625rem solid #242D3A; background: #0A0D12">
+    <div style="max-width: 75rem; margin: 0 auto; box-sizing: border-box; padding: 2.5rem clamp(1rem, 4vw, 2rem); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; font-size: 1rem">
+      <div style="display: flex; flex-direction: column; gap: 0.5rem; max-width: 21.25rem"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600">WebForge</span><span style="color: #95A1B0; line-height: 1.6">Cloud dev environments, hosted or on your servers. [LICENSE]. Support: <a href="mailto:support@[DOMAIN]">support@[DOMAIN]</a></span></div>
+      <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; max-width: 35rem"><a href="Docs.dc.html" style="color: #B3BDCA; text-decoration: none">Docs</a><a href="Pricing.dc.html" style="color: #B3BDCA; text-decoration: none">Pricing</a><a href="Changelog.dc.html" style="color: #B3BDCA; text-decoration: none">Changelog</a><a href="UpgradeNotes.dc.html" style="color: #B3BDCA; text-decoration: none">Upgrade notes</a><a href="Help.dc.html" style="color: #B3BDCA; text-decoration: none">Help</a><a href="Contact.dc.html" style="color: #B3BDCA; text-decoration: none">Contact</a><a href="Terms.dc.html" style="color: #B3BDCA; text-decoration: none">Terms</a><a href="Privacy.dc.html" style="color: #B3BDCA; text-decoration: none">Privacy</a><a href="[REPO URL]" style="color: #B3BDCA; text-decoration: none">Source</a></nav>
+    </div>
+  </footer>
+</div>
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><p role="status" style="position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 5; margin: 0; max-width: calc(100vw - 2rem); box-sizing: border-box; padding: 0.75rem 1rem; border-radius: 0.625rem; border: 0.0625rem solid #33404F; background: #151B24; color: #E7ECF2">{{toast}} <button onClick="{{act.close}}" style="margin-left: 0.75rem; min-height: 2.75rem; border: 0; background: transparent; color: #8EC2FF; font: inherit; cursor: pointer">Dismiss</button></p></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2243}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { sent: false }; }
+  renderVals() {
+    const v = this._rv();
+    const st = this.state || {};
+    return { ...v, toast: st.toast || '', act: {
+        reset: () => this.setState({ toast: "All 5 workspaces reset to the Lab 4 template. Submissions are kept." }),
+        stopAll: () => this.setState({ toast: "Stopped 3 running workspaces in CPE 2-1." }),
+        close: () => this.setState({ toast: '' })
+      } };
+  }
+  _rv() {
+    const run = 'font-size:1rem;padding:0.1875rem 0.625rem;border-radius:62.4375rem;background:#0F2A1F;color:#5EE0A0';
+    const idle = 'font-size:1rem;padding:0.1875rem 0.625rem;border-radius:62.4375rem;background:#1C2430;color:#B3BDCA';
+    const sub = 'font-size:1rem;padding:0.1875rem 0.625rem;border-radius:62.4375rem;background:#1C2430;color:#B3BDCA';
+    return {
+      students: [
+        { init: 'A', name: 'Student A', repo: 'cpe21/lab4-a', status: 'Coding', badge: run },
+        { init: 'B', name: 'Student B', repo: 'cpe21/lab4-b', status: 'Submitted', badge: sub },
+        { init: 'C', name: 'Student C', repo: 'cpe21/lab4-c', status: 'Coding', badge: run },
+        { init: 'D', name: 'Student D', repo: 'cpe21/lab4-d', status: 'Not started', badge: idle },
+        { init: 'E', name: 'Student E', repo: 'cpe21/lab4-e', status: 'Coding', badge: run }
+      ],
+      sent: this.state.sent, notSent: !this.state.sent,
+      send: () => this.setState({ sent: true })
+    };
+  }
+}
+</script>
+</body>
+</html>

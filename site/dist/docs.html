@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebForge Docs — Config layering</title>
+<meta name="description" content="WebForge documentation.">
+<meta property="og:title" content="WebForge Docs — Config layering">
+<meta property="og:description" content="WebForge documentation.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="min-h-screen bg-bg font-sans text-base text-text">
+  <header class="border-b border-border">
+    <div class="box-border flex flex-wrap items-center gap-x-5 gap-y-2 px-[clamp(1rem,3vw,1.75rem)] py-3">
+      <a href="index.html" class="flex items-center gap-2.5 text-text no-underline">
+        <svg class="h-[1.375em] w-[1.375em]" viewBox="0 0 24 24" fill="none" stroke="#4C9AFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"></path><path d="M6 18l2-6h8l2 6"></path><path d="M9 12V7h6v5"></path><path d="M12 4v3"></path></svg>
+        <span class="font-display text-lg font-semibold">WebForge</span>
+        <span class="text-base text-text-3">Docs</span>
+      </a>
+      <label class="flex min-h-[2.75rem] max-w-[26.25rem] flex-1 basis-[16.25rem] items-center gap-2 rounded-[0.625rem] border border-border-strong bg-surface px-3 text-text-3">
+        <svg class="h-[1em] w-[1em]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+        <span class="sr-only">Search docs</span>
+        <input type="search" placeholder="Search docs" class="min-w-0 flex-1 border-0 bg-transparent text-text outline-none">
+      </label>
+      <nav aria-label="Site" class="ml-auto flex flex-wrap gap-1 text-base">
+        <a href="selfhost.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Self-host</a>
+        <a href="changelog.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Changelog</a>
+        <a href="/login" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text no-underline">Sign in</a>
+        <a href="/signup" class="ml-1 inline-flex min-h-[2.75rem] items-center rounded-[0.5625rem] bg-accent px-4 font-semibold text-on-accent no-underline">Get started</a>
+      </nav>
+    </div>
+  </header>
+  <div class="flex flex-wrap">
+    <nav aria-label="Docs" class="flex max-w-full flex-none basis-64 flex-col gap-5 border-b border-border px-4 py-6 md:border-b-0 md:border-r">
+      <div class="flex flex-col gap-0.5">
+        <span class="px-3 pb-1.5 text-base text-text-3">Get started</span>
+        <a href="selfhost.html" class="flex min-h-[2.75rem] items-center rounded-lg px-3 text-base text-text-2 no-underline">Quickstart</a>
+        <a href="selfhost.html" class="flex min-h-[2.75rem] items-center rounded-lg px-3 text-base text-text-2 no-underline">Self-host install</a>
+        <a href="docs.html" class="flex min-h-[2.75rem] items-center rounded-lg px-3 text-base text-text-2 no-underline">Open in WebForge links</a>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <span class="px-3 pb-1.5 text-base text-text-3">Configuration</span>
+        <a href="docs.html" aria-current="page" class="flex min-h-[2.75rem] items-center rounded-lg bg-surface-hover px-3 text-base font-medium text-text no-underline">Config layering</a>
+        <a href="docs.html" class="flex min-h-[2.75rem] items-center rounded-lg px-3 text-base text-text-2 no-underline">webforge.yml reference</a>
+        <a href="docs.html" class="flex min-h-[2.75rem] items-center rounded-lg px-3 text-base text-text-2 no-underline">devcontainer support</a>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <span class="px-3 pb-1.5 text-base text-text-3">Using workspaces</span>
+        <a href="docs.html" class="flex min-h-[2.75rem] items-center rounded-lg px-3 text-base text-text-2 no-underline">Ports &amp; visibility</a>
+        <a href="docs.html" class="flex min-h-[2.75rem] items-center rounded-lg px-3 text-base text-text-2 no-underline">Dotfiles &amp; secrets</a>
+        <a href="docs.html" class="flex min-h-[2.75rem] items-center rounded-lg px-3 text-base text-text-2 no-underline">Idle auto-stop</a>
+      </div>
+      <div class="flex flex-col gap-0.5">
+        <span class="px-3 pb-1.5 text-base text-text-3">Admin</span>
+        <a href="selfhost.html" class="flex min-h-[2.75rem] items-center rounded-lg px-3 text-base text-text-2 no-underline">Security guide</a>
+        <a href="docs.html" class="flex min-h-[2.75rem] items-center rounded-lg px-3 text-base text-text-2 no-underline">Backups</a>
+        <a href="upgradenotes.html" class="flex min-h-[2.75rem] items-center rounded-lg px-3 text-base text-text-2 no-underline">Upgrading</a>
+      </div>
+    </nav>
+    <article class="flex min-w-0 max-w-[53.75rem] flex-1 basis-[35rem] flex-col gap-5 px-[clamp(1rem,4vw,3.5rem)] pb-20 pt-10">
+      <h1 class="m-0 font-display text-[2.375rem] font-semibold tracking-[-0.02em]">Config layering</h1>
+      <p class="m-0 leading-[1.7] text-text-2">Every workspace is built from up to three layers. WebForge merges them in a fixed order, so a repo can customize its environment without escaping the limits the admin set.</p>
+
+      <div class="overflow-x-auto rounded-xl border border-border">
+        <table class="w-full min-w-[35rem] border-collapse text-base">
+          <thead><tr class="bg-surface text-left text-base text-text-3"><th class="px-4 py-3 font-medium">Layer</th><th class="px-3 py-3 font-medium">File</th><th class="px-4 py-3 font-medium">Controls</th></tr></thead>
+          <tbody>
+            <tr class="border-t border-border"><td class="px-4 py-3 font-medium">1 · Base</td><td class="px-3 py-3 font-mono">webforge.yml</td><td class="px-4 py-3 text-text-2">Default image and features, plus everything under <code class="font-mono">locked:</code></td></tr>
+            <tr class="border-t border-border"><td class="px-4 py-3 font-medium">2 · Repo</td><td class="px-3 py-3 font-mono">devcontainer.json</td><td class="px-4 py-3 text-text-2">Image, features, hooks, ports, extensions</td></tr>
+            <tr class="border-t border-border"><td class="px-4 py-3 font-medium">3 · User</td><td class="px-3 py-3 font-mono">Settings</td><td class="px-4 py-3 text-text-2">Dotfiles and secrets</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="m-0 mt-4 text-[1.375rem] font-semibold">Merge rules</h2>
+      <ul class="m-0 list-disc pl-5 leading-[1.8] text-text-2">
+        <li>Fields under <code class="font-mono text-text">locked:</code> always win. A repo that asks for more is capped, and the build log says so.</li>
+        <li>Scalar fields in devcontainer.json replace the base value.</li>
+        <li>Lists like <code class="font-mono text-text">features</code> and <code class="font-mono text-text">forwardPorts</code> are merged, repo entries last.</li>
+        <li><code class="font-mono text-text">runArgs</code> and privileged options are ignored unless the admin allows them.</li>
+      </ul>
+
+      <h2 class="m-0 mt-4 text-[1.375rem] font-semibold">Example</h2>
+      <pre class="m-0 overflow-x-auto rounded-[0.625rem] border border-border bg-[#080B10] p-4 font-mono text-base leading-[1.7] text-text-2">// .devcontainer/devcontainer.json
+{
+  "image": "node:20-bookworm",
+  "features": { "ghcr.io/devcontainers/features/go:1": {} },
+  "postCreateCommand": "pnpm install",
+  "forwardPorts": [3000]
+}</pre>
+      <div role="note" class="flex gap-3 rounded-[0.625rem] bg-surface-hover p-3.5 leading-[1.6] text-[#C2DEFF]">
+        <svg class="mt-0.5 h-[1.125em] w-[1.125em] flex-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M12 8h.01M11 12h1v5h1"></path></svg>
+        <span>No devcontainer.json? The workspace boots on the base image, and you can add one later and hit Rebuild.</span>
+      </div>
+
+      <div class="mt-6 flex flex-wrap justify-between gap-3 border-t border-border pt-5">
+        <a href="selfhost.html" class="flex min-h-[2.75rem] flex-col justify-center gap-0.5 no-underline"><span class="text-base text-text-3">Previous</span><span>Self-host install</span></a>
+        <a href="upgradenotes.html" class="flex min-h-[2.75rem] flex-col justify-center gap-0.5 text-right no-underline"><span class="text-base text-text-3">Next</span><span>Upgrading</span></a>
+      </div>
+    </article>
+  </div>
+  <footer class="border-t border-border bg-[#0A0D12]">
+    <div class="mx-auto box-border flex max-w-[75rem] flex-wrap justify-between gap-6 px-[clamp(1rem,4vw,2rem)] py-10 text-base">
+      <div class="flex max-w-[21.25rem] flex-col gap-2">
+        <span class="font-display font-semibold">WebForge</span>
+        <span class="leading-[1.6] text-text-3">Cloud dev environments, hosted or on your servers. [LICENSE]. Support: <a href="mailto:support@[DOMAIN]">support@[DOMAIN]</a></span>
+      </div>
+      <nav aria-label="Footer" class="-mt-3 flex content-start self-start max-w-[35rem] flex-wrap gap-x-6 gap-y-2.5">
+        <a href="docs.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Docs</a>
+        <a href="pricing.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Pricing</a>
+        <a href="changelog.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Changelog</a>
+        <a href="upgradenotes.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Upgrade notes</a>
+        <a href="help.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Help</a>
+        <a href="contact.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Contact</a>
+        <a href="terms.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Terms</a>
+        <a href="privacy.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Privacy</a>
+        <a href="[REPO URL]" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Source</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

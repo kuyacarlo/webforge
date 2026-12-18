@@ -1,0 +1,31 @@
+#!/bin/sh
+# Records devcontainer lifecycle hook status for webforge-agent, one
+# "<hook> <status>" line per change in $WEBFORGE_STATE_DIR/hooks.status.
+#
+# Usage: hook set <hook> pending|running|ok|failed
+#        hook run <hook> '<shell command>'   (records running, then ok/failed)
+set -u
+
+STATE=${WEBFORGE_STATE_DIR:-/tmp/webforge}
+FILE=$STATE/hooks.status
+
+usage() { echo "usage: hook set <hook> <status> | hook run <hook> '<command>'" >&2; exit 2; }
+record() { printf '%s %s\n' "$1" "$2" >> "$FILE"; }
+
+[ $# -eq 3 ] || usage
+case $2 in *[!A-Za-z0-9_.-]*|'') usage ;; esac
+mkdir -p "$STATE"
+
+case $1 in
+  set)
+    case $3 in pending|running|ok|failed) record "$2" "$3" ;; *) usage ;; esac
+    ;;
+  run)
+    record "$2" running
+    /bin/sh -c "$3"
+    rc=$?
+    if [ $rc -eq 0 ]; then record "$2" ok; else record "$2" failed; fi
+    exit $rc
+    ;;
+  *) usage ;;
+esac

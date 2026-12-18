@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WebForge — Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1017}
+h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
+a{color:#B3BDCA}a:hover{color:#C2DEFF}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #0C1017; color: #E7ECF2; font-family: Inter, system-ui, sans-serif; font-size: 1rem">
+  <aside style="flex: 0 0 15rem; max-width: 100%; box-sizing: border-box; padding: 1.25rem 1rem; border-right: 0.0625rem solid #242D3A; background: #10151D; display: flex; flex-direction: column; gap: 1.5rem">
+    <a href="Main.dc.html" style="display: flex; align-items: center; gap: 0.625rem; text-decoration: none; color: #E7ECF2; padding: 0.25rem 0.5rem">
+      <svg width="1.375em" height="1.375em" viewBox="0 0 24 24" fill="none" stroke="#4C9AFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"></path><path d="M6 18l2-6h8l2 6"></path><path d="M9 12V7h6v5"></path><path d="M12 4v3"></path></svg>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.125rem; letter-spacing: -0.01em">WebForge</span>
+    </a>
+    <nav aria-label="Main" style="display: flex; flex-direction: column; gap: 0.125rem">
+      <a href="Main.dc.html" style="display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 0.75rem; border-radius: 0.5rem; text-decoration: none; color: #B3BDCA">
+        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 21h8"></path></svg>Workspaces</a>
+      <a href="NewWorkspace.dc.html" style="display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 0.75rem; border-radius: 0.5rem; text-decoration: none; color: #B3BDCA">
+        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New workspace</a>
+      <a href="Team.dc.html" style="display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 0.75rem; border-radius: 0.5rem; text-decoration: none; color: #B3BDCA">
+        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .6 3.3 2.4 3.8 5.5"></path></svg>Team</a>
+      <a href="Settings.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 0.75rem; border-radius: 0.5rem; text-decoration: none; color: #E7ECF2; background: #1C2430; font-weight: 500">
+        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Settings</a>
+      <a href="Admin.dc.html" style="display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 0.75rem; border-radius: 0.5rem; text-decoration: none; color: #B3BDCA">
+        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"></rect><rect x="3" y="14" width="18" height="7" rx="1.5"></rect><path d="M7 6.5h.01M7 17.5h.01"></path></svg>Admin</a>
+    </nav>
+    <div style="margin-top: auto; display: flex; align-items: center; gap: 0.625rem; padding: 0.25rem 0 0.25rem 0.5rem">
+      <div aria-hidden="true" style="flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: #263040; display: flex; align-items: center; justify-content: center; font-weight: 600">K</div>
+      <div style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 500; white-space: nowrap">kuya-carlo</span><span style="color: #95A1B0">github.com</span></div>
+      <a href="SignedOut.dc.html" aria-label="Sign out" title="Sign out" style="margin-left: auto; display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 0.5rem; color: #95A1B0"><svg width="1.125em" height="1.125em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"></path><path d="M10 16l-4-4 4-4"></path><path d="M6 12h10"></path></svg></a>
+    </div>
+  </aside>
+
+  <main style="flex: 999 1 35rem; min-width: 0; box-sizing: border-box; padding: 2rem clamp(1rem, 4vw, 3rem); display: flex; flex-direction: column; gap: 1.5rem; max-width: 61.25rem">
+    <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 1.875rem; font-weight: 600; letter-spacing: -0.02em">Settings</h1>
+    <nav aria-label="Settings sections" style="display: flex; gap: 0.25rem; border-bottom: 0.0625rem solid #242D3A; overflow-x: auto; font-size: 1rem"><a href="Settings.dc.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; text-decoration: none; white-space: nowrap; margin-bottom: -0.0625rem; border-bottom: 0.125rem solid #4C9AFF; color: #E7ECF2; font-weight: 500">Profile</a><a href="Notifications.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; text-decoration: none; white-space: nowrap; margin-bottom: -0.0625rem; border-bottom: 0.125rem solid transparent; color: #95A1B0">Notifications</a><a href="ApiKeys.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; text-decoration: none; white-space: nowrap; margin-bottom: -0.0625rem; border-bottom: 0.125rem solid transparent; color: #95A1B0">API keys & webhooks</a><a href="Billing.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; text-decoration: none; white-space: nowrap; margin-bottom: -0.0625rem; border-bottom: 0.125rem solid transparent; color: #95A1B0">Billing</a></nav>
+
+    <section aria-labelledby="h-acct" style="padding: 1.25rem; border: 0.0625rem solid #242D3A; border-radius: 0.75rem; background: #151B24; display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-end">
+      <h2 id="h-acct" style="margin: 0; font-size: 1rem; font-weight: 600; flex-basis: 100%">Account</h2>
+      <div style="flex: 2 1 17.5rem; display: flex; flex-direction: column; gap: 0.375rem"><label for="acc-email" style="font-weight: 500; font-size: 1rem">Email</label><input id="acc-email" type="email" value="you@company.com" style="min-height: 2.75rem; box-sizing: border-box; padding: 0 0.75rem; border-radius: 0.625rem; border: 0.0625rem solid #33404F; background: #0C1017; color: #E7ECF2; font: inherit"></div>
+      <button onClick="{{act.email}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 0.625rem; border: 0.0625rem solid #33404F; background: transparent; color: #E7ECF2; font: inherit; text-decoration: none; cursor: pointer">Change email</button>
+      <p style="margin: 0; flex-basis: 100%; font-size: 1rem; color: #95A1B0; line-height: 1.6">We send a code to confirm the new address. Your password lives with your Git provider.</p>
+    </section>
+
+    <section aria-labelledby="h-forge" style="padding: 1.25rem; border: 0.0625rem solid #242D3A; border-radius: 0.75rem; background: #151B24; display: flex; flex-direction: column; gap: 0.875rem">
+      <h2 id="h-forge" style="margin: 0; font-size: 1rem; font-weight: 600">Git connections</h2>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding: 0.875rem; border: 0.0625rem solid #242D3A; border-radius: 0.625rem; background: #0C1017">
+        <div style="flex: 1 1 15rem; display: flex; flex-direction: column; gap: 0.1875rem"><span style="font-weight: 600">github.com</span><span style="color: #95A1B0; font-size: 1rem">Signed in as kuya-carlo · <code style="font-family: 'JetBrains Mono', monospace; font-size: 1rem">read:user write:repository</code></span></div>
+        <span style="font-size: 1rem; padding: 0.1875rem 0.625rem; border-radius: 62.4375rem; background: #0F2A1F; color: #5EE0A0">Connected</span>
+        <button onClick="{{act.reconnect}}" style="min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: transparent; color: #E7ECF2; font: inherit; cursor: pointer">Reconnect</button>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; padding: 0.875rem; border: 0.0625rem dashed #33404F; border-radius: 0.625rem">
+        <div style="flex: 1 1 15rem; display: flex; flex-direction: column; gap: 0.1875rem"><span style="font-weight: 600">git.kuyacarlo.dev</span><span style="color: #95A1B0; font-size: 1rem">Allowed by your admin, not connected yet</span></div>
+        <button onClick="{{act.connect}}" style="min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: transparent; color: #E7ECF2; font: inherit; cursor: pointer">Connect</button>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-dot" style="padding: 1.25rem; border: 0.0625rem solid #242D3A; border-radius: 0.75rem; background: #151B24; display: flex; flex-wrap: wrap; gap: 1rem">
+      <div style="flex-basis: 100%; display: flex; flex-direction: column; gap: 0.25rem">
+        <h2 id="h-dot" style="margin: 0; font-size: 1rem; font-weight: 600">Dotfiles</h2>
+        <span style="color: #95A1B0">Cloned into every new workspace after the devcontainer hooks run.</span>
+      </div>
+      <div style="flex: 2 1 17.5rem; display: flex; flex-direction: column; gap: 0.375rem">
+        <label for="dotrepo" style="font-weight: 500">Repository</label>
+        <input id="dotrepo" value="github.com/kuya-carlo/dotfiles" style="min-height: 2.75rem; box-sizing: border-box; padding: 0 0.75rem; border-radius: 0.625rem; border: 0.0625rem solid #33404F; background: #0C1017; color: #E7ECF2; font-family: 'JetBrains Mono', monospace; font-size: 1rem">
+      </div>
+      <div style="flex: 1 1 12.5rem; display: flex; flex-direction: column; gap: 0.375rem">
+        <label for="dotinstall" style="font-weight: 500">Install command</label>
+        <input id="dotinstall" value="./install.sh" style="min-height: 2.75rem; box-sizing: border-box; padding: 0 0.75rem; border-radius: 0.625rem; border: 0.0625rem solid #33404F; background: #0C1017; color: #E7ECF2; font-family: 'JetBrains Mono', monospace; font-size: 1rem">
+      </div>
+    </section>
+
+    <section aria-labelledby="h-sec" style="padding: 1.25rem; border: 0.0625rem solid #242D3A; border-radius: 0.75rem; background: #151B24; display: flex; flex-direction: column; gap: 0.875rem">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 0.75rem">
+        <div style="display: flex; flex-direction: column; gap: 0.25rem">
+          <h2 id="h-sec" style="margin: 0; font-size: 1rem; font-weight: 600">Secrets</h2>
+          <span style="color: #95A1B0">Injected as environment variables. Encrypted at rest; values are never shown again.</span>
+        </div>
+        <button onClick="{{act.addSecret}}" style="min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0; background: #4C9AFF; color: #04101F; font: inherit; font-weight: 600; cursor: pointer">Add secret</button>
+      </div>
+      <div style="overflow-x: auto; border: 0.0625rem solid #242D3A; border-radius: 0.625rem">
+        <table style="width: 100%; min-width: 35rem; border-collapse: collapse; background: #0C1017">
+          <thead><tr style="text-align: left; color: #95A1B0; font-size: 1rem"><th style="padding: 0.625rem 0.875rem; font-weight: 500">Name</th><th style="padding: 0.625rem; font-weight: 500">Available to</th><th style="padding: 0.625rem; font-weight: 500">Updated</th><th style="padding: 0.625rem 0.875rem; font-weight: 500"><span style="position: absolute; width: 0.0625rem; height: 0.0625rem; overflow: hidden; clip: rect(0 0 0 0)">Actions</span></th></tr></thead>
+          <tbody>
+            <sc-for list="{{secrets}}" as="s" hint-placeholder-count="3">
+              <tr style="border-top: 0.0625rem solid #1C2430">
+                <td style="padding: 0.75rem 0.875rem; font-family: 'JetBrains Mono', monospace; font-size: 1rem">{{s.name}}</td>
+                <td style="padding: 0.75rem 0.625rem; color: #B3BDCA">{{s.scope}}</td>
+                <td style="padding: 0.75rem 0.625rem; color: #95A1B0">{{s.updated}}</td>
+                <td style="padding: 0.75rem 0.875rem; text-align: right"><button onClick="{{act.edit}}" aria-label="Edit {{s.name}}" style="min-height: 2.75rem; padding: 0 0.75rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; background: transparent; color: #E7ECF2; font: inherit; cursor: pointer">Edit</button></td>
+              </tr>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-def" style="padding: 1.25rem; border: 0.0625rem solid #242D3A; border-radius: 0.75rem; background: #151B24; display: flex; flex-wrap: wrap; gap: 1rem">
+      <h2 id="h-def" style="margin: 0; font-size: 1rem; font-weight: 600; flex-basis: 100%">Defaults</h2>
+      <div style="flex: 1 1 12.5rem; display: flex; flex-direction: column; gap: 0.375rem">
+        <label for="dmachine" style="font-weight: 500">Machine size</label>
+        <select id="dmachine" style="min-height: 2.75rem; padding: 0 0.75rem; border-radius: 0.625rem; border: 0.0625rem solid #33404F; background: #0C1017; color: #E7ECF2; font: inherit"><option>Small · 2 vCPU · 4 GB</option><option>Medium · 4 vCPU · 8 GB</option></select>
+      </div>
+      <div style="flex: 1 1 12.5rem; display: flex; flex-direction: column; gap: 0.375rem">
+        <label for="didle" style="font-weight: 500">Auto-stop after idle</label>
+        <select id="didle" style="min-height: 2.75rem; padding: 0 0.75rem; border-radius: 0.625rem; border: 0.0625rem solid #33404F; background: #0C1017; color: #E7ECF2; font: inherit"><option>15 minutes</option><option selected>30 minutes</option><option>60 minutes (instance max)</option></select>
+      </div>
+      <label style="flex-basis: 100%; display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; cursor: pointer"><input type="checkbox" checked style="width: 1.125rem; height: 1.125rem; accent-color: #4C9AFF">Open the browser editor automatically when a build finishes</label>
+    </section>
+
+    <section aria-labelledby="h-danger" style="padding: 1.25rem; border: 0.0625rem solid #5B2A2D; border-radius: 0.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem">
+      <div style="flex: 1 1 20rem; display: flex; flex-direction: column; gap: 0.25rem"><h2 id="h-danger" style="margin: 0; font-size: 1rem; font-weight: 600">Delete account</h2><span style="color: #95A1B0">Removes all your workspaces, volumes and secrets from this instance.</span></div>
+      <a href="DeleteAccount.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; border-radius: 0.5rem; border: 0.0625rem solid #5B2A2D; background: transparent; color: #FCA5A5; font: inherit; cursor: pointer; text-decoration: none">Delete account</a>
+    </section>
+  </main>
+</div>
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><p role="status" style="position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 5; margin: 0; max-width: calc(100vw - 2rem); box-sizing: border-box; padding: 0.75rem 1rem; border-radius: 0.625rem; border: 0.0625rem solid #33404F; background: #151B24; color: #E7ECF2">{{toast}} <button onClick="{{act.close}}" style="margin-left: 0.75rem; min-height: 2.75rem; border: 0; background: transparent; color: #8EC2FF; font: inherit; cursor: pointer">Dismiss</button></p></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1557}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const v = this._rv();
+    const st = this.state || {};
+    return { ...v, toast: st.toast || '', act: {
+        email: () => this.setState({ toast: "Code sent to the new address. Enter it from the email to finish the change." }),
+        reconnect: () => this.setState({ toast: "Reconnected to github.com. Token refreshed." }),
+        connect: () => this.setState({ toast: "Opening git.kuyacarlo.dev to authorize WebForge." }),
+        addSecret: () => this.setState({ toast: "New secret added to the form below. Values are encrypted on save." }),
+        edit: () => this.setState({ toast: "Enter a new value to replace this secret. The old value stays hidden." }),
+        close: () => this.setState({ toast: '' })
+      } };
+  }
+  _rv() {
+    return {
+      secrets: [
+        { name: 'DATABASE_URL', scope: 'kuya-carlo/para-po', updated: '2 days ago' },
+        { name: 'MAPBOX_TOKEN', scope: 'kuya-carlo/para-po', updated: 'Last week' },
+        { name: 'NPM_TOKEN', scope: 'All workspaces', updated: 'Last month' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

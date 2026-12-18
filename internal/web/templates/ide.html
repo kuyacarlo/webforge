@@ -1,0 +1,54 @@
+{{define "body"}}{{$w := .D.W}}
+<div class="h-screen min-h-[40rem] flex flex-col">
+  <header class="flex-none flex flex-wrap items-center gap-3 py-1.5 px-3 border-b border-border bg-bg-raised">
+    <a href="/" aria-label="Back to workspaces" class="flex items-center justify-center size-11 rounded-sm hover:bg-surface-hover"><svg width="1.25em" height="1.25em" viewBox="0 0 24 24" fill="none" stroke="#4C9AFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"></path><path d="M6 18l2-6h8l2 6"></path><path d="M9 12V7h6v5"></path><path d="M12 4v3"></path></svg></a>
+    <a href="/w/{{$w.ID}}" class="text-text font-semibold no-underline hover:underline">{{$w.Name}}</a>
+    <span class="mono text-text-3">{{$w.Branch}}</span>
+    <span class="pill py-0.5 px-2 font-normal {{tone $w.State}}"><span class="pill-dot size-1.5"></span>{{status $w.State}}</span>
+    <div class="ml-auto flex flex-wrap items-center gap-2">
+      <button type="button" class="btn btn-sm font-normal gap-1.5" aria-expanded="false" aria-controls="ports-pop" data-toggle-popover="ports-pop">Ports <span class="font-mono text-text-3">{{len .D.Ports}}</span></button>
+      {{if .D.Running}}<form method="post" action="/w/{{$w.ID}}/stop">{{template "csrf" .CSRF}}<button class="btn btn-sm font-normal">Stop</button></form>{{end}}
+      <div aria-hidden="true" class="size-8 rounded-full bg-avatar flex items-center justify-center font-semibold">{{initials .Login}}</div>
+    </div>
+  </header>
+
+  <div class="flex-1 min-h-0 relative flex">
+    {{if .D.Running}}
+    <iframe src="{{.D.IDEURL}}" title="Editor for {{$w.Name}}" class="flex-1 min-w-0 border-0 bg-bg" allow="clipboard-read; clipboard-write"></iframe>
+    {{else}}
+    <div class="flex-1 flex items-center justify-center p-6">
+      <div class="max-w-[27.5rem] flex flex-col gap-4">
+        <h1 class="title">{{$w.Name}} isn't running</h1>
+        <p class="m-0 text-text-2 leading-[1.65]">Start it to open the editor. Files on the volume were kept.</p>
+        <div class="flex gap-2.5 flex-wrap">
+          {{if or (eq $w.State "stopped") (eq $w.State "failed")}}<form method="post" action="/w/{{$w.ID}}/start">{{template "csrf" .CSRF}}<button class="btn btn-primary">Start</button></form>{{end}}
+          {{if or (eq $w.State "building") (eq $w.State "pending")}}<a href="/w/{{$w.ID}}/build" class="btn btn-primary">View build</a>{{end}}
+          <a href="/w/{{$w.ID}}" class="btn font-normal">Workspace details</a>
+        </div>
+      </div>
+    </div>
+    {{end}}
+
+    <div id="ports-pop" role="dialog" aria-label="Forwarded ports" hidden class="popover top-2 right-3 w-[21.25rem] max-w-[calc(100%-1.5rem)]">
+      {{range .D.Ports}}
+      <div class="flex items-center gap-2.5 p-2 rounded-sm bg-bg">
+        <span class="font-mono w-11">{{.Port.Port}}</span>
+        <span class="flex-1 text-text-2">{{or .Label "Detected"}}</span>
+        <span class="text-text-2 border border-border-strong rounded-[0.25rem] py-px px-1.5">{{if .URL}}{{title (printf "%s" .Visibility)}}{{else}}Internal{{end}}</span>
+        {{if .URL}}<a href="{{.URL}}" target="_blank" rel="noopener" class="text-link min-h-11 inline-flex items-center">Open</a>{{else}}<span class="w-[2.6rem]"></span>{{end}}
+      </div>
+      {{else}}<p class="m-0 p-2 text-text-3">No forwarded ports yet.</p>{{end}}
+      <a href="/w/{{$w.ID}}?tab=ports" class="py-1 px-2 min-h-11 inline-flex items-center">Manage visibility →</a>
+    </div>
+
+    {{if .D.Running}}<div hx-get="/w/{{$w.ID}}/idle" hx-trigger="load, every 30s" hx-swap="innerHTML" class="contents"></div>{{end}}
+  </div>
+</div>
+{{end}}
+
+{{define "idle-banner"}}{{if .D.Idle.Warn}}
+<div role="status" class="absolute left-1/2 bottom-[12.25rem] -translate-x-1/2 flex flex-wrap items-center gap-3 py-2.5 px-3.5 rounded-md border border-idle-border bg-idle-bg text-idle-text max-w-[calc(100%-2rem)]">
+  Idle for {{.D.Idle.IdleMinutes}} min. Stopping in {{.D.Idle.StopInMinutes}} min to free the host.
+  <button class="btn btn-primary btn-sm" hx-post="/w/{{.D.W.ID}}/keep-alive" hx-target="closest .contents" hx-swap="innerHTML">Keep running</button>
+</div>
+{{end}}{{end}}

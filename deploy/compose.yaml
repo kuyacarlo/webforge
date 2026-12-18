@@ -1,0 +1,79 @@
+# WebForge stack: Caddy (TLS only) -> webforge (API + workspace proxy) -> Postgres.
+# Runs with podman-compose, `podman compose` or `docker compose`. install.sh
+# writes .env (app), caddy.env and postgres.env (one per sidecar) next to this file; see webforge.env.example for every variable.
+#
+# Engine socket (WEBFORGE_ENGINE_SOCKET), mounted as /var/run/docker.sock:
+#   rootless Podman  /run/user/<uid>/podman/podman.sock  (systemctl --user enable --now podman.socket)
+#   rootful Podman   /run/podman/podman.sock
+#   Docker           /var/run/docker.sock
+name: webforge
+
+services:
+  postgres:
+    image: docker.io/library/postgres:17-alpine
+    container_name: webforge-postgres
+    restart: unless-stopped
+    # Only POSTGRES_USER, POSTGRES_PASSWORD and POSTGRES_DB; never the app's .env.
+    env_file: postgres.env
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    networks: [webforge]
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "webforge"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+
+  webforge:
+    # TODO(owner): published image name is undecided. Default is a local
+    # `podman build`; override with WEBFORGE_IMAGE.
+    image: ${WEBFORGE_IMAGE:-localhost/webforge:latest}
+    # Fixed name so the engine can attach this container to workspace networks.
+    container_name: webforge
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file: .env
+    environment:
+      WEBFORGE_LISTEN: ":8080"
+      WEBFORGE_DATA_DIR: /var/lib/webforge
+      WEBFORGE_CONFIG: /etc/webforge/webforge.yml
+      DOCKER_HOST: unix:///var/run/docker.sock
+    volumes:
+      - data:/var/lib/webforge
+      # Same path inside and out: the engine bind-mounts it into workspaces by host path.
+      - ${WEBFORGE_RUNTIME_DIR:?set WEBFORGE_RUNTIME_DIR in .env}:${WEBFORGE_RUNTIME_DIR}
+      - ${WEBFORGE_ENGINE_SOCKET:-/run/podman/podman.sock}:/var/run/docker.sock
+      - ./webforge.yml:/etc/webforge/webforge.yml:ro
+    security_opt:
+      # SELinux would block the engine socket otherwise.
+      - label=disable
+    networks: [webforge]
+
+  caddy:
+    image: ${CADDY_IMAGE:-docker.io/library/caddy:2}
+    container_name: webforge-caddy
+    restart: unless-stopped
+    depends_on: [webforge]
+    # Only hostnames, ACME email and the DNS token; never the app's .env secrets.
+    env_file: caddy.env
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro,Z
+      - caddy-data:/data
+      - caddy-config:/config
+    networks: [webforge]
+
+networks:
+  webforge:
+    name: webforge
+
+volumes:
+  data:
+  pgdata:
+  caddy-data:
+  caddy-config:

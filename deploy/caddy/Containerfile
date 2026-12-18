@@ -1,0 +1,12 @@
+# Caddy with one DNS provider plugin, for the *.ws wildcard certificate.
+#   podman build -t localhost/webforge-caddy:latest \
+#     --build-arg DNS_PLUGIN=github.com/caddy-dns/cloudflare deploy/caddy
+# Then set CADDY_IMAGE=localhost/webforge-caddy:latest in .env (compose) or
+# Image= in webforge-caddy.container (Quadlet).
+ARG CADDY_VERSION=2
+FROM docker.io/library/caddy:${CADDY_VERSION}-builder AS build
+ARG DNS_PLUGIN=github.com/caddy-dns/cloudflare
+RUN xcaddy build --with "${DNS_PLUGIN}"
+
+FROM docker.io/library/caddy:${CADDY_VERSION}
+COPY --from=build /usr/bin/caddy /usr/bin/caddy

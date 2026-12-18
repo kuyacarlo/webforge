@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebForge — Self-host</title>
+<meta name="description" content="Install WebForge on your own server.">
+<meta property="og:title" content="WebForge — Self-host">
+<meta property="og:description" content="Install WebForge on your own server.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="min-h-screen bg-bg font-sans text-base text-text">
+  <header class="border-b border-border">
+    <div class="mx-auto box-border flex max-w-[75rem] flex-wrap items-center gap-x-6 gap-y-2 px-[clamp(1rem,4vw,2rem)] py-3">
+      <a href="index.html" class="flex items-center gap-2.5 text-text no-underline">
+        <svg class="h-[1.375em] w-[1.375em]" viewBox="0 0 24 24" fill="none" stroke="#4C9AFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"></path><path d="M6 18l2-6h8l2 6"></path><path d="M9 12V7h6v5"></path><path d="M12 4v3"></path></svg>
+        <span class="font-display text-lg font-semibold">WebForge</span>
+      </a>
+      <nav aria-label="Site" class="flex flex-wrap gap-1 text-base">
+        <a href="pricing.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Pricing</a>
+        <a href="education.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Education</a>
+        <a href="selfhost.html" aria-current="page" class="inline-flex min-h-[2.75rem] items-center px-2.5 font-medium text-text no-underline">Self-host</a>
+        <a href="docs.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Docs</a>
+        <a href="changelog.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Changelog</a>
+      </nav>
+      <div class="ml-auto flex gap-2 text-base">
+        <a href="/login" class="inline-flex min-h-[2.75rem] items-center px-3.5 text-text no-underline">Sign in</a>
+        <a href="/signup" class="inline-flex min-h-[2.75rem] items-center rounded-[0.5625rem] bg-accent px-4 font-semibold text-on-accent no-underline">Get started</a>
+      </div>
+    </div>
+  </header>
+  <main class="mx-auto box-border flex max-w-[62.5rem] flex-col gap-12 px-[clamp(1rem,4vw,2rem)] pb-20 pt-[clamp(3rem,7vw,5.5rem)]">
+    <div class="flex flex-col gap-4">
+      <h1 class="m-0 font-display text-[clamp(2.25rem,5vw,3.5rem)] font-semibold leading-[1.05] tracking-[-0.03em]">Run it on your own server</h1>
+      <p class="m-0 max-w-[40rem] text-[1.125rem] leading-[1.6] text-text-2">You need one Linux server, a domain and an OAuth app on your Git host.</p>
+    </div>
+
+    <section aria-labelledby="req" class="grid grid-cols-[repeat(auto-fit,minmax(12.5rem,1fr))] gap-3">
+      <h2 id="req" class="sr-only">Requirements</h2>
+      <div class="flex flex-col gap-1.5 rounded-xl border border-border bg-surface p-[1.125rem]"><span class="text-base text-text-3">Host</span><span class="font-medium">x86_64 or arm64 Linux</span><span class="text-base text-text-3">Docker 24+ with BuildKit</span></div>
+      <div class="flex flex-col gap-1.5 rounded-xl border border-border bg-surface p-[1.125rem]"><span class="text-base text-text-3">Memory</span><span class="font-medium">8 GB minimum</span><span class="text-base text-text-3">Plus 4–8 GB per running workspace</span></div>
+      <div class="flex flex-col gap-1.5 rounded-xl border border-border bg-surface p-[1.125rem]"><span class="text-base text-text-3">Domain</span><span class="font-medium">Wildcard DNS</span><span class="text-base text-text-3"><code class="font-mono">*.ws.your.host</code> → this server</span></div>
+      <div class="flex flex-col gap-1.5 rounded-xl border border-border bg-surface p-[1.125rem]"><span class="text-base text-text-3">Git host</span><span class="font-medium">GitHub, GitLab, Forgejo or Gitea</span><span class="text-base text-text-3">Permission to register an OAuth app</span></div>
+    </section>
+
+    <ol class="m-0 flex list-none flex-col gap-8 p-0">
+      <li class="flex gap-5">
+        <span class="flex h-[2.75rem] w-[2.75rem] flex-none items-center justify-center rounded-[0.625rem] bg-surface-hover font-mono text-text-2">1</span>
+        <div class="flex min-w-0 flex-1 flex-col gap-3">
+          <h2 class="m-0 mt-1.5 text-xl font-semibold">Register an OAuth app with your Git host</h2>
+          <p class="m-0 leading-[1.6] text-text-2">GitHub: Developer settings → OAuth Apps. GitLab: Applications. Forgejo or Gitea: Settings → Applications. Use this redirect URI, then keep the client ID and secret for step 3.</p>
+          <code class="max-w-full self-start [overflow-wrap:anywhere] rounded-lg border border-border bg-surface px-3.5 py-2.5 font-mono">https://webforge.your.host/auth/callback</code>
+        </div>
+      </li>
+      <li class="flex gap-5">
+        <span class="flex h-[2.75rem] w-[2.75rem] flex-none items-center justify-center rounded-[0.625rem] bg-surface-hover font-mono text-text-2">2</span>
+        <div class="flex min-w-0 flex-1 flex-col gap-3">
+          <h2 class="m-0 mt-1.5 text-xl font-semibold">Point DNS at the server</h2>
+          <p class="m-0 leading-[1.6] text-text-2">Two A records: one for the dashboard, one wildcard for workspaces and their ports. TLS certificates are issued automatically by the bundled Caddy.</p>
+          <pre class="m-0 overflow-x-auto rounded-[0.625rem] border border-border bg-[#080B10] px-4 py-3.5 font-mono text-base leading-[1.7] text-text-2">webforge.your.host   A   203.0.113.10
+*.ws.your.host       A   203.0.113.10</pre>
+        </div>
+      </li>
+      <li class="flex gap-5">
+        <span class="flex h-[2.75rem] w-[2.75rem] flex-none items-center justify-center rounded-[0.625rem] bg-surface-hover font-mono text-text-2">3</span>
+        <div class="flex min-w-0 flex-1 flex-col gap-3">
+          <h2 class="m-0 mt-1.5 text-xl font-semibold">Install</h2>
+          <div role="tablist" aria-label="Install method" class="flex gap-1 border-b border-border">
+            <button role="tab" data-install-tab="script" aria-selected="true" class="min-h-[2.75rem] border-0 border-b-[0.125rem] border-accent bg-transparent px-4 font-medium text-text">Install script</button>
+            <button role="tab" data-install-tab="compose" aria-selected="false" class="min-h-[2.75rem] border-0 border-b-[0.125rem] border-transparent bg-transparent px-4 font-medium text-text-3">Docker Compose</button>
+          </div>
+          <div class="relative rounded-[0.625rem] border border-border bg-[#080B10]">
+            <pre id="install-code" class="m-0 overflow-x-auto p-4 pt-16 sm:pr-24 sm:pt-4 font-mono text-base leading-[1.7] whitespace-pre text-text-2">curl -fsSL [INSTALL URL] | sh
+
+# the installer asks for:
+#   dashboard domain     webforge.your.host
+#   workspace domain     ws.your.host
+#   Git provider         github | gitlab | forgejo | gitea
+#   Git host URL         https://github.com
+#   OAuth client ID / secret</pre>
+            <button type="button" id="install-copy" class="absolute right-2 top-2 min-h-[2.75rem] rounded-lg border border-border-strong bg-surface px-3 text-text">Copy</button>
+          </div>
+        </div>
+      </li>
+      <li class="flex gap-5">
+        <span class="flex h-[2.75rem] w-[2.75rem] flex-none items-center justify-center rounded-[0.625rem] bg-surface-hover font-mono text-text-2">4</span>
+        <div class="flex min-w-0 flex-1 flex-col gap-3">
+          <h2 class="m-0 mt-1.5 text-xl font-semibold">Sign in and open a repo</h2>
+          <p class="m-0 leading-[1.6] text-text-2">The first person to sign in becomes the instance admin. Tune machine sizes and the base config from the Admin page.</p>
+          <a href="/login" class="inline-flex min-h-[2.875rem] items-center self-start rounded-[0.625rem] bg-accent px-5 font-semibold text-on-accent no-underline">Open your dashboard</a>
+        </div>
+      </li>
+    </ol>
+
+    <section aria-labelledby="sec" class="flex flex-col gap-2.5 rounded-xl border border-[#5C4A1C] bg-[#1E180B] p-[1.375rem]">
+      <h2 id="sec" class="m-0 text-[1.0625rem] font-semibold text-[#F5D58A]">Before you open it to others</h2>
+      <p class="m-0 leading-[1.6] text-[#E8DDBF]">Workspaces run code from repos. Keep Docker-in-Docker off unless you trust every user, turn on the gVisor runtime for untrusted repos, and keep public ports disabled. <a href="docs.html" class="text-[#C2DEFF]">Read the security guide</a>.</p>
+    </section>
+  </main>
+  <footer class="border-t border-border bg-[#0A0D12]">
+    <div class="mx-auto box-border flex max-w-[75rem] flex-wrap justify-between gap-6 px-[clamp(1rem,4vw,2rem)] py-10 text-base">
+      <div class="flex max-w-[21.25rem] flex-col gap-2">
+        <span class="font-display font-semibold">WebForge</span>
+        <span class="leading-[1.6] text-text-3">Cloud dev environments, hosted or on your servers. [LICENSE]. Support: <a href="mailto:support@[DOMAIN]">support@[DOMAIN]</a></span>
+      </div>
+      <nav aria-label="Footer" class="-mt-3 flex content-start self-start max-w-[35rem] flex-wrap gap-x-6 gap-y-2.5">
+        <a href="docs.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Docs</a>
+        <a href="pricing.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Pricing</a>
+        <a href="changelog.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Changelog</a>
+        <a href="upgradenotes.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Upgrade notes</a>
+        <a href="help.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Help</a>
+        <a href="contact.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Contact</a>
+        <a href="terms.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Terms</a>
+        <a href="privacy.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Privacy</a>
+        <a href="[REPO URL]" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Source</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>

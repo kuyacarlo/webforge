@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+    line-height: normal;
+  }
+  body {
+    margin: 0;
+    background: #0c1017;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p,
+  li {
+    text-wrap: pretty;
+  }
+  a {
+    color: #b3bdca;
+    text-decoration: underline;
+  }
+  a:hover {
+    color: #c2deff;
+  }
+}
+
+/* Invalid fields must beat the border utility classes. */
+[aria-invalid="true"] {
+  border-color: #fca5a5;
+}

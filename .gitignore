@@ -1,0 +1,10 @@
+/bin/
+/dist/
+node_modules/
+*.test
+coverage.out
+.env
+.env.*
+
+# design handoff archive (contents already tracked under design/ + docs/)
+webforge-design.zip

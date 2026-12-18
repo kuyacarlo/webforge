@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WebForge — Building workspace</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1017}
+h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
+a{color:#B3BDCA}a:hover{color:#C2DEFF}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0C1017; color: #E7ECF2; font-family: Inter, system-ui, sans-serif; font-size: 1rem; display: flex; flex-direction: column">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.875rem clamp(1rem, 4vw, 2.5rem); border-bottom: 0.0625rem solid #242D3A; background: #10151D">
+    <a href="Main.dc.html" style="display: flex; align-items: center; gap: 0.625rem; text-decoration: none; color: #E7ECF2">
+      <svg width="1.375em" height="1.375em" viewBox="0 0 24 24" fill="none" stroke="#4C9AFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"></path><path d="M6 18l2-6h8l2 6"></path><path d="M9 12V7h6v5"></path><path d="M12 4v3"></path></svg>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.125rem">WebForge</span>
+    </a>
+    <a href="Main.dc.html" style="text-decoration: none; font-size: 1rem">Back to workspaces</a>
+  </header>
+
+  <main style="flex: 1; width: 100%; max-width: 75rem; margin: 0 auto; box-sizing: border-box; padding: 2rem clamp(1rem, 4vw, 2.5rem); display: flex; flex-direction: column; gap: 1.5rem">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 1rem">
+      <div style="display: flex; flex-direction: column; gap: 0.5rem">
+        <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap"><h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 1.875rem; font-weight: 600; letter-spacing: -0.02em">para-po</h1><span style="display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.25rem 0.625rem; border-radius: 62.4375rem; background: #2D2410; color: #F5C46B; font-size: 1rem; font-weight: 500"><span style="width: 0.4375rem; height: 0.4375rem; border-radius: 50%; background: #F0B44C"></span>Building</span></div>
+        <span style="font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: #95A1B0">kuya-carlo/para-po · main · 4 vCPU · 8 GB</span>
+      </div>
+      <div style="display: flex; gap: 0.625rem">
+        <button onClick="{{act.cancel}}" style="min-height: 2.75rem; padding: 0 1rem; border-radius: 0.625rem; border: 0.0625rem solid #33404F; background: transparent; color: #E7ECF2; font: inherit; cursor: pointer">Cancel build</button>
+        <a href="IDE.dc.html" aria-disabled="{{notReady}}" style="{{openStyle}}">Open when ready</a>
+      </div>
+    </div>
+
+    <div style="height: 0.375rem; border-radius: 0.1875rem; background: #242D3A" role="progressbar" aria-label="Build progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{pct}}"><div style="{{barStyle}}"></div></div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 1.5rem; align-items: flex-start">
+      <ol aria-label="Build steps" style="flex: 1 1 17.5rem; margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; border: 0.0625rem solid #242D3A; border-radius: 0.75rem; background: #151B24; overflow: hidden">
+        <sc-for list="{{steps}}" as="s" hint-placeholder-count="8">
+          <li style="display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1rem; border-top: 0.0625rem solid #1C2430">
+            <span style="{{s.markStyle}}">{{s.mark}}</span>
+            <span style="flex: 1; display: flex; flex-direction: column; gap: 0.125rem; min-width: 0">
+              <span style="{{s.labelStyle}}">{{s.label}}</span>
+              <span style="font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: #95A1B0">{{s.detail}}</span>
+            </span>
+            <span style="font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: #95A1B0">{{s.time}}</span>
+          </li>
+        </sc-for>
+      </ol>
+
+      <section aria-labelledby="logs" style="flex: 2 1 32.5rem; min-width: 0; border: 0.0625rem solid #242D3A; border-radius: 0.75rem; background: #080B10; display: flex; flex-direction: column; overflow: hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0.625rem 1rem; border-bottom: 0.0625rem solid #242D3A; background: #10151D">
+          <h2 id="logs" style="margin: 0; font-size: 1rem; font-weight: 600">Build log</h2>
+          <label style="display: flex; align-items: center; gap: 0.5rem; font-size: 1rem; color: #B3BDCA; min-height: 2.75rem; cursor: pointer"><input type="checkbox" checked style="accent-color: #4C9AFF">Follow output</label>
+        </div>
+        <pre style="margin: 0; padding: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 1rem; line-height: 1.7; color: #B3BDCA; white-space: pre-wrap; overflow-wrap: anywhere; min-height: 26.25rem">[webforge] cloning github.com/kuya-carlo/para-po@main (scoped token, expires 1h)
+[webforge] resolved config: base webforge.yml + .devcontainer/devcontainer.json
+[webforge]   locked by platform: resources, idleTimeout, portVisibility
+[buildkit] #1 [internal] load .devcontainer/Dockerfile
+[buildkit] #4 FROM docker.io/library/node:20-bookworm   CACHED
+[buildkit] #6 RUN apt-get install -y postgresql-client   CACHED
+[feature] ghcr.io/devcontainers/features/go:1 → installing go 1.23
+[feature] ghcr.io/devcontainers/features/github-cli:1 → done
+[webforge] injecting agent + openvscode-server into /opt/webforge
+<span style="color: #F5C46B">[hook] onCreateCommand: pnpm install --frozen-lockfile</span>
+<span style="color: #E7ECF2">Progress: resolved 812, reused 790, downloaded 22, added 812</span>
+<span style="color: #B3BDCA">▍</span></pre>
+      </section>
+    </div>
+  </main>
+</div>
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><p role="status" style="position: fixed; left: 50%; bottom: 1.5rem; transform: translateX(-50%); z-index: 5; margin: 0; max-width: calc(100vw - 2rem); box-sizing: border-box; padding: 0.75rem 1rem; border-radius: 0.625rem; border: 0.0625rem solid #33404F; background: #151B24; color: #E7ECF2">{{toast}} <button onClick="{{act.close}}" style="margin-left: 0.75rem; min-height: 2.75rem; border: 0; background: transparent; color: #8EC2FF; font: inherit; cursor: pointer">Dismiss</button></p></sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"stage":{"editor":"range","default":6,"min":1,"max":9,"step":1,"section":"Preview"},"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const v = this._rv();
+    const st = this.state || {};
+    return { ...v, toast: st.toast || '', act: {
+        cancel: () => this.setState({ toast: "Build cancelled. The workspace is stopped; start it again to rebuild." }),
+        close: () => this.setState({ toast: '' })
+      } };
+  }
+  _rv() {
+    const stage = this.props.stage ?? 6;
+    const all = [
+      ['Clone repository', 'git clone --depth 1', '2s'],
+      ['Resolve config', 'base + devcontainer overlay', '0s'],
+      ['Build image', 'BuildKit, layer cache hit', '14s'],
+      ['Install features', 'go:1, github-cli:1', '21s'],
+      ['Inject IDE & agent', 'openvscode-server, webforge-agent', '3s'],
+      ['onCreateCommand', 'pnpm install --frozen-lockfile', ''],
+      ['postCreateCommand', 'pnpm db:migrate', ''],
+      ['Apply dotfiles', 'kuya-carlo/dotfiles', ''],
+      ['Ready', 'Starting editor on port 3001', '']
+    ];
+    const steps = all.map(([label, detail, time], i) => {
+      const n = i + 1;
+      const done = n < stage, cur = n === stage;
+      return { label, detail, time: done ? time : (cur ? '…' : ''),
+        mark: done ? '✓' : String(n),
+        markStyle: 'flex:none;width:1.5rem;height:1.5rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;font-family:JetBrains Mono,monospace;' + (done ? 'background:#0F2A1F;color:#5EE0A0' : (cur ? 'background:#2D2410;color:#F5C46B' : 'background:#1C2430;color:#95A1B0')),
+        labelStyle: 'font-weight:' + (cur ? '600' : '500') + ';color:' + (done || cur ? '#E7ECF2' : '#95A1B0') };
+    });
+    const pct = Math.round(((stage - 1) / (all.length - 1)) * 100);
+    const ready = stage >= all.length;
+    return { steps, pct,
+      barStyle: 'height:0.375rem;border-radius:0.1875rem;background:#B3BDCA;width:' + pct + '%',
+      notReady: ready ? 'false' : 'true',
+      openStyle: 'display:inline-flex;align-items:center;min-height:2.75rem;padding:0 1.125rem;border-radius:0.625rem;font-weight:600;text-decoration:none;' + (ready ? 'background:#4C9AFF;color:#04101F' : 'background:#242D3A;color:#95A1B0') };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Built-in webforge.yml, seeded into admin_config on first boot when
+# WEBFORGE_CONFIG is unset. Copy of deploy/webforge.example.yml; keep them in sync.
+# Precedence: locked > repo devcontainer.json > defaults > user layer.
+
+defaults:
+  # TODO(owner): base image name is a placeholder until the image is published.
+  image: webforge/base:bookworm
+  features:
+    - ghcr.io/devcontainers/features/common-utils:2
+    - ghcr.io/devcontainers/features/git:1
+  ide: openvscode-server
+
+locked:
+  # TODO(owner): sizes, maxPerUser and idleTimeout are the spec's example
+  # values, not decided quotas.
+  resources:
+    sizes:
+      small:  { cpu: 2, memory: 4Gi, disk: 10Gi }
+      medium: { cpu: 4, memory: 8Gi, disk: 20Gi }
+    maxPerUser: 2
+  idleTimeout: 30m
+  network: isolated
+  portVisibility: { default: private, max: org }
+  runArgs: deny
+
+overlay:
+  devcontainer: true
+  allowFeatures: ["ghcr.io/devcontainers/*"]

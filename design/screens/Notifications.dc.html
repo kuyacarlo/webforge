@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WebForge — Notifications</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1017}
+h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
+a{color:#B3BDCA}a:hover{color:#C2DEFF}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: #0C1017; color: #E7ECF2; font-family: Inter, system-ui, sans-serif; font-size: 1rem">
+  <aside style="flex: 0 0 15rem; max-width: 100%; box-sizing: border-box; padding: 1.25rem 1rem; border-right: 0.0625rem solid #242D3A; background: #10151D; display: flex; flex-direction: column; gap: 1.5rem">
+    <a href="Main.dc.html" style="display: flex; align-items: center; gap: 0.625rem; text-decoration: none; color: #E7ECF2; padding: 0.25rem 0.5rem">
+      <svg width="1.375em" height="1.375em" viewBox="0 0 24 24" fill="none" stroke="#4C9AFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"></path><path d="M6 18l2-6h8l2 6"></path><path d="M9 12V7h6v5"></path><path d="M12 4v3"></path></svg>
+      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.125rem; letter-spacing: -0.01em">WebForge</span>
+    </a>
+    <nav aria-label="Main" style="display: flex; flex-direction: column; gap: 0.125rem">
+      <a href="Main.dc.html" style="display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 0.75rem; border-radius: 0.5rem; text-decoration: none; color: #B3BDCA">
+        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 21h8"></path></svg>Workspaces</a>
+      <a href="NewWorkspace.dc.html" style="display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 0.75rem; border-radius: 0.5rem; text-decoration: none; color: #B3BDCA">
+        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>New workspace</a>
+      <a href="Team.dc.html" style="display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 0.75rem; border-radius: 0.5rem; text-decoration: none; color: #B3BDCA">
+        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"></circle><path d="M2.5 20c1-3.5 3.5-5.5 6.5-5.5s5.5 2 6.5 5.5"></path><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2 .6 3.3 2.4 3.8 5.5"></path></svg>Team</a>
+      <a href="Settings.dc.html" aria-current="page" style="display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 0.75rem; border-radius: 0.5rem; text-decoration: none; color: #E7ECF2; background: #1C2430; font-weight: 500">
+        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Settings</a>
+      <a href="Admin.dc.html" style="display: flex; align-items: center; gap: 0.625rem; min-height: 2.75rem; padding: 0 0.75rem; border-radius: 0.5rem; text-decoration: none; color: #B3BDCA">
+        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"></rect><rect x="3" y="14" width="18" height="7" rx="1.5"></rect><path d="M7 6.5h.01M7 17.5h.01"></path></svg>Admin</a>
+    </nav>
+    <div style="margin-top: auto; display: flex; align-items: center; gap: 0.625rem; padding: 0.25rem 0 0.25rem 0.5rem">
+      <div aria-hidden="true" style="flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: #263040; display: flex; align-items: center; justify-content: center; font-weight: 600">K</div>
+      <div style="display: flex; flex-direction: column; min-width: 0"><span style="font-weight: 500; white-space: nowrap">kuya-carlo</span><span style="color: #95A1B0">github.com</span></div>
+      <a href="SignedOut.dc.html" aria-label="Sign out" title="Sign out" style="margin-left: auto; display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 0.5rem; color: #95A1B0"><svg width="1.125em" height="1.125em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"></path><path d="M10 16l-4-4 4-4"></path><path d="M6 12h10"></path></svg></a>
+    </div>
+  </aside>
+  <main style="flex: 999 1 35rem; min-width: 0; box-sizing: border-box; padding: 2rem clamp(1rem, 4vw, 3rem); display: flex; flex-direction: column; gap: 1.5rem; max-width: 65rem">
+<header style="display: flex; flex-direction: column; gap: 0.375rem"><h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 1.875rem; font-weight: 600; letter-spacing: -0.02em">Settings</h1></header>
+    <nav aria-label="Settings sections" style="display: flex; gap: 0.25rem; border-bottom: 0.0625rem solid #242D3A; overflow-x: auto; font-size: 1rem"><a href="Settings.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; text-decoration: none; white-space: nowrap; margin-bottom: -0.0625rem; border-bottom: 0.125rem solid transparent; color: #95A1B0">Profile</a><a href="Notifications.dc.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; text-decoration: none; white-space: nowrap; margin-bottom: -0.0625rem; border-bottom: 0.125rem solid #4C9AFF; color: #E7ECF2; font-weight: 500">Notifications</a><a href="ApiKeys.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; text-decoration: none; white-space: nowrap; margin-bottom: -0.0625rem; border-bottom: 0.125rem solid transparent; color: #95A1B0">API keys & webhooks</a><a href="Billing.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; text-decoration: none; white-space: nowrap; margin-bottom: -0.0625rem; border-bottom: 0.125rem solid transparent; color: #95A1B0">Billing</a></nav>
+    <section style="padding: 1.25rem; border: 0.0625rem solid #242D3A; border-radius: 0.75rem; background: #151B24; display: flex; flex-direction: column; gap: 0.875rem"><h2 style="margin: 0; font-size: 1.125rem; font-weight: 600">Email notifications to you@company.com</h2>
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="6">
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3.5rem; border-top: 0.0625rem solid #242D3A">
+          <span><span style="display: block; font-weight: 500">{{r.label}}</span><span style="font-size: 1rem; color: #95A1B0">{{r.hint}}</span></span>
+          <sc-if value="{{r.free}}" hint-placeholder-val="{{ true }}"><button role="switch" aria-checked="{{r.on}}" aria-label="{{r.label}}" aria-disabled="{{r.locked}}" onClick="{{r.toggle}}" style="flex: none; width: 3.25rem; height: 2.75rem; padding: 0; border: 0; background: transparent; display: flex; align-items: center; justify-content: center; cursor: pointer"><span style="{{r.track}}"><span style="{{r.knob}}"></span></span></button></sc-if><sc-if value="{{r.fixed}}" hint-placeholder-val="{{ false }}"><span style="flex: none; color: #95A1B0">Always on</span></sc-if>
+        </div>
+      </sc-for>
+    </section>
+    <div style="display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center; justify-content: space-between"><button onClick="{{offAll}}" style="display: inline-flex; align-items: center; justify-content: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 0.625rem; border: 0.0625rem solid #33404F; background: transparent; color: #E7ECF2; font: inherit; text-decoration: none; cursor: pointer">Turn off all optional emails</button><span style="font-size: 1rem; color: #95A1B0">Every email also has a one-click unsubscribe link.</span></div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { s: { build: true, idle: true, invites: true, news: false } }; }
+  renderVals() {
+    const defs = [
+      ['build', 'Build failed', 'When a workspace build or lifecycle hook fails', false],
+      ['idle', 'Idle stop', 'When a workspace is stopped for being idle', false],
+      ['invites', 'Team invites and role changes', 'When someone adds you or changes your role', false],
+      ['news', 'Product news', 'New features, at most twice a month', false],
+      ['security', 'Security alerts', 'New sign-ins and token changes', true],
+      ['billing', 'Receipts and billing', 'Invoices and failed payments', true]
+    ];
+    const s = this.state.s;
+    const rows = defs.map(([id, label, hint, locked]) => {
+      const on = locked || s[id];
+      return { label, hint, free: !locked, fixed: !!locked, on: on ? 'true' : 'false', locked: locked ? 'true' : 'false',
+        toggle: () => { if (!locked) this.setState({ s: { ...s, [id]: !s[id] } }); },
+        track: 'flex:none;width:2.75rem;height:1.625rem;border-radius:0.8125rem;border:0;padding:0.1875rem;display:flex;cursor:' + (locked ? 'not-allowed;opacity:.6' : 'pointer') + ';justify-content:' + (on ? 'flex-end' : 'flex-start') + ';background:' + (on ? '#4C9AFF' : '#33404F'),
+        knob: 'width:1.25rem;height:1.25rem;border-radius:50%;background:' + (on ? '#04101F' : '#B3BDCA') };
+    });
+    return { rows, offAll: () => this.setState({ s: { build: false, idle: false, invites: false, news: false } }) };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebForge — For schools and bootcamps</title>
+<meta name="description" content="Dev environments for every student in the class.">
+<meta property="og:title" content="WebForge — For schools and bootcamps">
+<meta property="og:description" content="Dev environments for every student in the class.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="min-h-screen bg-bg font-sans text-base text-text">
+  <header class="border-b border-border">
+    <div class="mx-auto box-border flex max-w-[75rem] flex-wrap items-center gap-x-6 gap-y-2 px-[clamp(1rem,4vw,2rem)] py-3">
+      <a href="index.html" class="flex items-center gap-2.5 text-text no-underline">
+        <svg class="h-[1.375em] w-[1.375em]" viewBox="0 0 24 24" fill="none" stroke="#4C9AFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"></path><path d="M6 18l2-6h8l2 6"></path><path d="M9 12V7h6v5"></path><path d="M12 4v3"></path></svg>
+        <span class="font-display text-lg font-semibold">WebForge</span>
+      </a>
+      <nav aria-label="Site" class="flex flex-wrap gap-1 text-base">
+        <a href="pricing.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Pricing</a>
+        <a href="education.html" aria-current="page" class="inline-flex min-h-[2.75rem] items-center px-2.5 font-medium text-text no-underline">Education</a>
+        <a href="selfhost.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Self-host</a>
+        <a href="docs.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Docs</a>
+        <a href="changelog.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Changelog</a>
+      </nav>
+      <div class="ml-auto flex gap-2 text-base">
+        <a href="/login" class="inline-flex min-h-[2.75rem] items-center px-3.5 text-text no-underline">Sign in</a>
+        <a href="#pilot" class="inline-flex min-h-[2.75rem] items-center rounded-[0.5625rem] bg-accent px-4 font-semibold text-on-accent no-underline">Request a pilot</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="mx-auto box-border flex max-w-[75rem] flex-wrap items-center gap-12 px-[clamp(1rem,4vw,2rem)] pb-16 pt-[clamp(3rem,8vw,6.5rem)]">
+      <div class="flex min-w-0 flex-1 basis-[28.75rem] flex-col gap-[1.375rem]">
+        <h1 class="m-0 font-display text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.03em]">Dev environments for every student in the class</h1>
+        <p class="m-0 max-w-[33.75rem] text-[1.125rem] leading-[1.6] text-text-2">Give every student the same working environment from any lab PC or laptop. Teachers set it up once per course on the school's own server.</p>
+        <div class="flex flex-wrap gap-3">
+          <a href="#pilot" class="inline-flex min-h-[3.125rem] items-center rounded-xl bg-accent px-6 font-semibold text-on-accent no-underline">Request a pilot</a>
+          <a href="docs.html" class="inline-flex min-h-[3.125rem] items-center rounded-xl border border-border-strong px-6 text-text no-underline">Read the teacher guide</a>
+        </div>
+      </div>
+      <div class="min-w-0 flex-1 basis-[25rem] overflow-hidden rounded-2xl border border-border-strong bg-surface">
+        <div class="flex items-center justify-between gap-3 border-b border-border px-[1.125rem] py-3.5"><span class="font-semibold">CPE 2-1 · Data Structures</span><span class="text-base text-text-3">Lab 4</span></div>
+        <div class="flex items-center gap-3 border-t border-[#1C2430] px-[1.125rem] py-3">
+          <span class="flex h-[1.875rem] w-[1.875rem] items-center justify-center rounded-full bg-[#263040] text-base font-semibold">A</span>
+          <span class="min-w-0 flex-1"><span class="block">Student A</span><span class="font-mono text-base text-text-3">cpe21/lab4-a</span></span>
+          <span class="rounded-full bg-running-bg px-2.5 py-0.5 text-base text-running">Coding</span>
+        </div>
+        <div class="flex items-center gap-3 border-t border-[#1C2430] px-[1.125rem] py-3">
+          <span class="flex h-[1.875rem] w-[1.875rem] items-center justify-center rounded-full bg-[#263040] text-base font-semibold">B</span>
+          <span class="min-w-0 flex-1"><span class="block">Student B</span><span class="font-mono text-base text-text-3">cpe21/lab4-b</span></span>
+          <span class="rounded-full bg-surface-hover px-2.5 py-0.5 text-base text-text-2">Submitted</span>
+        </div>
+        <div class="flex items-center gap-3 border-t border-[#1C2430] px-[1.125rem] py-3">
+          <span class="flex h-[1.875rem] w-[1.875rem] items-center justify-center rounded-full bg-[#263040] text-base font-semibold">C</span>
+          <span class="min-w-0 flex-1"><span class="block">Student C</span><span class="font-mono text-base text-text-3">cpe21/lab4-c</span></span>
+          <span class="rounded-full bg-running-bg px-2.5 py-0.5 text-base text-running">Coding</span>
+        </div>
+        <div class="flex items-center gap-3 border-t border-[#1C2430] px-[1.125rem] py-3">
+          <span class="flex h-[1.875rem] w-[1.875rem] items-center justify-center rounded-full bg-[#263040] text-base font-semibold">D</span>
+          <span class="min-w-0 flex-1"><span class="block">Student D</span><span class="font-mono text-base text-text-3">cpe21/lab4-d</span></span>
+          <span class="rounded-full bg-surface-hover px-2.5 py-0.5 text-base text-text-2">Not started</span>
+        </div>
+        <div class="flex items-center gap-3 border-t border-[#1C2430] px-[1.125rem] py-3">
+          <span class="flex h-[1.875rem] w-[1.875rem] items-center justify-center rounded-full bg-[#263040] text-base font-semibold">E</span>
+          <span class="min-w-0 flex-1"><span class="block">Student E</span><span class="font-mono text-base text-text-3">cpe21/lab4-e</span></span>
+          <span class="rounded-full bg-running-bg px-2.5 py-0.5 text-base text-running">Coding</span>
+        </div>
+        <div class="flex flex-wrap gap-2 border-t border-border px-[1.125rem] py-3.5">
+          <button type="button" data-toast="All 5 workspaces reset to the Lab 4 template. Submissions are kept." class="min-h-[2.75rem] rounded-lg border border-border-strong bg-transparent px-3.5 text-text">Reset all to template</button>
+          <button type="button" data-toast="Stopped 3 running workspaces in CPE 2-1." class="min-h-[2.75rem] rounded-lg border border-border-strong bg-transparent px-3.5 text-text">Stop class workspaces</button>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="steps" class="border-t border-border bg-raised">
+      <div class="mx-auto box-border flex max-w-[75rem] flex-col gap-9 px-[clamp(1rem,4vw,2rem)] py-20">
+        <h2 id="steps" class="m-0 font-display text-[clamp(1.75rem,3.4vw,2.625rem)] font-semibold tracking-[-0.02em]">How a course runs</h2>
+        <ol class="m-0 grid max-w-[46rem] list-none gap-5 p-0">
+          <li class="grid grid-cols-[2.5rem_1fr] gap-x-3 gap-y-1"><span class="row-span-2 font-mono text-text-3">01</span><span class="font-semibold">Make a template repo</span><span class="text-base leading-[1.6] text-text-3">Starter code plus a devcontainer.json with the compilers and tools the course needs.</span></li>
+          <li class="grid grid-cols-[2.5rem_1fr] gap-x-3 gap-y-1"><span class="row-span-2 font-mono text-text-3">02</span><span class="font-semibold">Link a class org</span><span class="text-base leading-[1.6] text-text-3">Members of the class's GitHub, GitLab or Forgejo org become the roster. No separate accounts to manage.</span></li>
+          <li class="grid grid-cols-[2.5rem_1fr] gap-x-3 gap-y-1"><span class="row-span-2 font-mono text-text-3">03</span><span class="font-semibold">Students click once</span><span class="text-base leading-[1.6] text-text-3">Each gets their own fork and workspace, prebuilt so the lab starts on time.</span></li>
+          <li class="grid grid-cols-[2.5rem_1fr] gap-x-3 gap-y-1"><span class="row-span-2 font-mono text-text-3">04</span><span class="font-semibold">Reset at term end</span><span class="text-base leading-[1.6] text-text-3">Archive submissions, wipe workspaces, reuse the server next semester.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="mx-auto box-border grid max-w-[75rem] grid-cols-[repeat(auto-fit,minmax(16.25rem,1fr))] gap-8 px-[clamp(1rem,4vw,2rem)] py-20">
+      <div class="flex flex-col gap-2"><span class="font-semibold">Works on lab hardware</span><span class="leading-[1.6] text-text-3">Students only need a browser. Old lab PCs and Chromebooks are fine.</span></div>
+      <div class="flex flex-col gap-2"><span class="font-semibold">Your data, your campus</span><span class="leading-[1.6] text-text-3">Student code stays on the school's server, not in a foreign cloud.</span></div>
+      <div class="flex flex-col gap-2"><span class="font-semibold">Fair share of the server</span><span class="leading-[1.6] text-text-3">Per-student limits and idle auto-stop keep one runaway loop from slowing the lab.</span></div>
+    </section>
+
+    <section id="pilot" aria-labelledby="pilot-h" class="border-t border-border bg-raised">
+      <div class="mx-auto box-border flex max-w-[47.5rem] flex-col gap-6 px-[clamp(1rem,4vw,2rem)] py-20">
+        <div class="flex flex-col gap-2.5">
+          <h2 id="pilot-h" class="m-0 font-display text-[clamp(1.75rem,3.4vw,2.5rem)] font-semibold tracking-[-0.02em]">Run a one-class pilot</h2>
+          <p class="m-0 leading-[1.6] text-text-2">Tell us about the class. We'll send a setup guide for your server and help you through the first lab.</p>
+        </div>
+        <div id="pilot-sent" role="status" hidden class="rounded-xl bg-running-bg p-[1.125rem] text-running">Got it. Check your inbox for the setup guide.</div>
+        <form id="pilot-form" novalidate class="flex flex-wrap gap-4">
+          <div class="flex flex-1 basis-[16.25rem] flex-col gap-1.5"><label for="pn" class="text-base font-medium">Your name</label><input id="pn" name="name" required autocomplete="name" class="min-h-[2.875rem] rounded-[0.625rem] border border-border-strong bg-bg px-3 text-text"></div>
+          <div class="flex flex-1 basis-[16.25rem] flex-col gap-1.5"><label for="pe" class="text-base font-medium">School email</label><input id="pe" name="email" required type="email" autocomplete="email" class="min-h-[2.875rem] rounded-[0.625rem] border border-border-strong bg-bg px-3 text-text"></div>
+          <div class="flex flex-1 basis-[16.25rem] flex-col gap-1.5"><label for="ps" class="text-base font-medium">School or organization</label><input id="ps" name="school" required class="min-h-[2.875rem] rounded-[0.625rem] border border-border-strong bg-bg px-3 text-text"></div>
+          <div class="flex flex-1 basis-[16.25rem] flex-col gap-1.5"><label for="pc" class="text-base font-medium">Students in the class</label><select id="pc" name="size" class="min-h-[2.875rem] rounded-[0.625rem] border border-border-strong bg-bg px-3 text-text"><option>Under 20</option><option>20–40</option><option>40–80</option><option>More than 80</option></select></div>
+          <div class="flex flex-1 basis-full flex-col gap-1.5"><label for="pf" class="text-base font-medium">Where does the class keep its code?</label><select id="pf" name="host" class="min-h-[2.875rem] rounded-[0.625rem] border border-border-strong bg-bg px-3 text-text"><option>GitHub</option><option>GitLab</option><option>Self-hosted Forgejo or Gitea</option><option>Not decided yet</option></select></div>
+          <button type="submit" class="min-h-[3.125rem] rounded-xl bg-accent px-6 font-semibold text-on-accent">Send pilot request</button>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="border-t border-border bg-[#0A0D12]">
+    <div class="mx-auto box-border flex max-w-[75rem] flex-wrap justify-between gap-6 px-[clamp(1rem,4vw,2rem)] py-10 text-base">
+      <div class="flex max-w-[21.25rem] flex-col gap-2">
+        <span class="font-display font-semibold">WebForge</span>
+        <span class="leading-[1.6] text-text-3">Cloud dev environments, hosted or on your servers. [LICENSE]. Support: <a href="mailto:support@[DOMAIN]">support@[DOMAIN]</a></span>
+      </div>
+      <nav aria-label="Footer" class="-mt-3 flex content-start self-start max-w-[35rem] flex-wrap gap-x-6 gap-y-2.5">
+        <a href="docs.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Docs</a>
+        <a href="pricing.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Pricing</a>
+        <a href="changelog.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Changelog</a>
+        <a href="upgradenotes.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Upgrade notes</a>
+        <a href="help.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Help</a>
+        <a href="contact.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Contact</a>
+        <a href="terms.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Terms</a>
+        <a href="privacy.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Privacy</a>
+        <a href="[REPO URL]" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Source</a>
+      </nav>
+    </div>
+  </footer>
+  <div id="toast" role="status" hidden class="fixed bottom-6 left-1/2 z-[5] box-border m-0 max-w-[calc(100vw-2rem)] -translate-x-1/2 rounded-[0.625rem] border border-border-strong bg-surface px-4 py-3 text-text">
+    <span id="toast-text"></span>
+    <button type="button" id="toast-close" class="ml-3 min-h-[2.75rem] border-0 bg-transparent text-link">Dismiss</button>
+  </div>
+  <script src="site.js"></script>
+</body>
+</html>

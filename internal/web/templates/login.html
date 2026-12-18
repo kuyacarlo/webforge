@@ -1,0 +1,27 @@
+{{define "body"}}
+<div class="min-h-screen flex flex-col">
+  {{template "plain-header" .}}
+  <main class="flex-1 flex items-center justify-center py-12 px-4">
+    <div class="w-full max-w-[25rem] flex flex-col gap-6">
+      <div class="flex flex-col gap-1.5">
+        <h1 class="title">Sign in to WebForge</h1>
+        <p class="m-0 text-text-3">Use an account on one of this server's Git providers.</p>
+      </div>
+      <div class="flex flex-col gap-2">
+        {{range .D.Providers}}<a href="{{.URL}}" class="flex items-center justify-between gap-2.5 min-h-12 px-4 rounded-sm border border-border-strong bg-surface text-text font-medium no-underline hover:bg-surface-hover hover:text-text"><span>Continue with {{.Kind}}</span><span class="text-text-3 font-normal">{{.Host}}</span></a>
+        {{else}}<p class="banner bg-surface-hover text-text-2">No Git provider is configured yet. Ask your admin to add one.</p>{{end}}
+      </div>
+      {{if .SiteURL}}<span class="text-text-3"><a href="{{.SiteURL}}/help">Can't sign in?</a></span>{{end}}
+      <div class="p-4 rounded-md border border-border bg-surface flex flex-col gap-2.5">
+        <span class="text-text-3">WebForge will request</span>
+        <ul class="m-0 p-0 list-none flex flex-col gap-2">
+          <li class="flex justify-between gap-3"><span>Read your profile</span><code class="mono text-text-2">read:user</code></li>
+          <li class="flex justify-between gap-3"><span>Clone and push your repos</span><code class="mono text-text-2">write:repository</code></li>
+        </ul>
+        <span class="text-text-3 leading-normal">Each workspace gets a short-lived token scoped to its own repo. Nothing is stored in plain text.</span>
+      </div>
+    </div>
+  </main>
+  {{template "footer" .}}
+</div>
+{{end}}

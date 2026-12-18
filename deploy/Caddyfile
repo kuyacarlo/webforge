@@ -1,0 +1,35 @@
+# Caddy only terminates TLS. Every request, dashboard or workspace, goes to the
+# WebForge API, which routes by Host and runs the access checks.
+# Values come from the environment (caddy.env, written by install.sh): WEBFORGE_DOMAIN,
+# WEBFORGE_DASHBOARD_HOST, WEBFORGE_ACME_EMAIL.
+
+{
+	email {$WEBFORGE_ACME_EMAIL}
+}
+
+# Dashboard: a normal certificate via the HTTP-01 challenge.
+{$WEBFORGE_DASHBOARD_HOST} {
+	reverse_proxy webforge:8080
+}
+
+# Workspaces and forwarded ports: <ws>.ws.<domain> and <port>-<ws>.ws.<domain>.
+*.ws.{$WEBFORGE_DOMAIN} {
+	# One wildcard certificate needs the ACME DNS-01 challenge. Build Caddy with
+	# your DNS provider's plugin (deploy/caddy/Containerfile, then set
+	# CADDY_IMAGE), put the API token in caddy.env and uncomment one block:
+	#
+	# tls {
+	# 	dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+	# }
+	#
+	# tls {
+	# 	dns hetzner {env.HETZNER_API_TOKEN}
+	# }
+	#
+	# tls {
+	# 	dns desec {
+	# 		token {env.DESEC_TOKEN}
+	# 	}
+	# }
+	reverse_proxy webforge:8080
+}

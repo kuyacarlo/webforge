@@ -1,0 +1,69 @@
+{{define "body"}}
+<div class="min-h-screen flex flex-wrap">
+  {{template "sidebar" .}}
+  <main class="flex-[1_1_36rem] min-w-0 box-border py-8 px-[clamp(1rem,3vw,2.5rem)] flex flex-col gap-6">
+    <header class="flex items-center gap-4 flex-wrap">
+      <div class="flex flex-col gap-1">
+        <h1 class="m-0 font-display text-[1.75rem] font-semibold tracking-[-0.02em]">Start your first workspace</h1>
+        {{if .D.Provider}}<p class="m-0 text-text-2">Signed in with {{.D.Provider}} as {{.Login}}.</p>{{end}}
+      </div>
+      <a href="/new" class="btn btn-sm ml-auto bg-surface">More options</a>
+    </header>
+    <div class="flex flex-wrap gap-6 items-start">
+      <section aria-labelledby="repos" class="flex-[3_1_34rem] min-w-0 card overflow-hidden">
+        <div class="flex items-center gap-3 flex-wrap py-4 px-5 border-b border-border">
+          <h2 id="repos" class="m-0 text-lg font-semibold">Your repositories</h2>
+          <span class="text-text-3 inline-flex items-center gap-1.5"><svg width="1.25em" height="1.25em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3v12"></path><circle cx="18" cy="6" r="3"></circle><circle cx="6" cy="18" r="3"></circle><path d="M18 9a9 9 0 0 1-9 9"></path></svg>{{.D.Account}}</span>
+          <form method="get" action="/welcome" role="search" class="ml-auto flex items-center gap-2 flex-[0_1_17rem] min-h-11 px-3 box-border border border-border-strong rounded-sm bg-bg text-text-3">
+            {{template "search-icon"}}<label for="repo-q" class="sr-only">Filter repositories</label>
+            <input id="repo-q" type="search" name="q" value="{{.D.Q}}" placeholder="Filter repositories" autocomplete="off"
+              hx-get="/welcome" hx-trigger="input changed delay:200ms, search" hx-target="#repo-rows" hx-select="#repo-rows" hx-swap="outerHTML" hx-replace-url="true"
+              class="flex-1 min-w-0 bg-transparent border-0 outline-none text-text font-[inherit] placeholder:text-text-3">
+          </form>
+        </div>
+        <div id="repo-rows">
+          <ul class="m-0 p-0 list-none">
+            {{range .D.Repos}}
+            <li class="flex items-center gap-4 py-3 px-5 border-b border-border">
+              <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+                <span class="flex items-center gap-2 flex-wrap"><strong class="font-semibold">{{.FullName}}</strong>{{if .Private}}<span class="px-1.5 border border-border-strong rounded-[0.375rem] text-text-3">Private</span>{{end}}</span>
+                <span class="text-text-3 flex gap-3 flex-wrap">{{if .Language}}<span class="inline-flex items-center gap-1.5"><span class="inline-block size-2.5 rounded-full {{langDot .Language}}"></span>{{.Language}}</span>{{end}}<span>{{if .Devcontainer}}devcontainer.json{{else}}No config, uses base image{{end}}</span><span>Updated {{agoInline .UpdatedAt}}</span></span>
+              </div>
+              <form method="post" action="/new">{{template "csrf" $.CSRF}}
+                <input type="hidden" name="repo" value="{{printf "%d:%s" .ProviderID .FullName}}">
+                <input type="hidden" name="branch" value="{{.DefaultBranch}}">
+                <input type="hidden" name="size" value="{{$.D.DefaultSize}}">
+                <button class="btn btn-sm px-3.5 bg-surface">Open</button>
+              </form>
+            </li>
+            {{end}}
+          </ul>
+          {{if not .D.Repos}}<p class="m-0 py-8 px-5 text-text-3 text-center">No repository matches. Paste a clone URL below instead.</p>{{end}}
+        </div>
+        <form method="post" action="/welcome/clone" class="flex gap-2 flex-wrap py-4 px-5 bg-bg-raised">{{template "csrf" .CSRF}}
+          <label for="url" class="sr-only">Clone URL</label>
+          <input id="url" name="url" type="url" required placeholder="https://codeberg.org/owner/repo.git" class="field flex-[1_1_18rem] min-w-0 font-mono">
+          <button class="btn btn-primary btn-sm">Create from URL</button>
+        </form>
+      </section>
+      <aside aria-labelledby="setup" class="flex-[1_1_18rem] min-w-0 flex flex-col gap-4">
+        <section class="card py-4 px-5 flex flex-col gap-3">
+          <div class="flex items-center justify-between"><h2 id="setup" class="m-0 text-lg font-semibold">Setup</h2><span class="text-text-3 tabular-nums">{{.D.StepsDone}} of {{len .D.Steps}}</span></div>
+          <div role="progressbar" aria-valuemin="0" aria-valuemax="{{len .D.Steps}}" aria-valuenow="{{.D.StepsDone}}" aria-label="Setup progress" class="progress"><div class="bg-running" style="width: {{.D.StepsPct}}%"></div></div>
+          <ol class="m-0 p-0 list-none flex flex-col">
+            {{range $i, $s := .D.Steps}}
+            <li class="flex items-center gap-3 min-h-11">
+              {{if .Done}}<span class="inline-flex items-center justify-center size-6 rounded-full bg-running-bg text-running"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+              <span class="flex-1 text-text-3 line-through">{{.Label}}</span>
+              {{else}}<span class="inline-flex items-center justify-center size-6 rounded-full border border-border-strong text-text-2 tabular-nums">{{add $i 1}}</span>
+              <span class="flex-1">{{.Label}}{{if .Optional}} <span class="text-text-3">(optional)</span>{{end}}</span>
+              {{if .Href}}<a href="{{.Href}}" class="text-link min-h-11 inline-flex items-center">Add</a>{{end}}{{end}}
+            </li>
+            {{end}}
+          </ol>
+        </section>
+      </aside>
+    </div>
+  </main>
+</div>
+{{end}}

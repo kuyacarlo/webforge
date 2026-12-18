@@ -1,0 +1,13 @@
+{{define "body"}}
+<div class="min-h-screen flex flex-col">
+  {{template "plain-header" .}}
+  <main class="flex-1 flex items-center justify-center py-12 px-4">
+    <div class="w-full max-w-[27.5rem] flex flex-col gap-5">
+      <div class="flex flex-col gap-2"><h1 class="title">You're signed out</h1><p class="m-0 text-text-2 leading-[1.65]">Your workspaces keep their files. Running ones stop on their own after the idle timeout.</p></div>
+      <a href="/login" class="btn btn-primary">Sign in again</a>
+      <p class="m-0 text-text-2 leading-[1.65]">On a shared computer? Also sign out of your Git provider, since WebForge signs you in through it.</p>
+    </div>
+  </main>
+  {{template "footer" .}}
+</div>
+{{end}}

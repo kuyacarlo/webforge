@@ -1,0 +1,114 @@
+{{define "body"}}
+<div class="min-h-screen flex flex-wrap">
+  {{template "sidebar" .}}
+  <main class="{{template "app-main-class"}} max-w-[61.25rem]">
+    <h1 class="title">Settings</h1>
+
+    <section aria-labelledby="h-forge" class="p-5 card flex flex-col gap-3.5">
+      <h2 id="h-forge" class="m-0 text-base font-semibold">Git connections</h2>
+      {{range .D.Conns}}
+      {{if .Connected}}
+      <div class="flex flex-wrap items-center gap-3 p-3.5 border border-border rounded-md bg-bg">
+        <div class="flex-[1_1_15rem] flex flex-col gap-0.5"><span class="font-semibold">{{.Host}}</span><span class="text-text-3">Signed in as {{.Login}}{{if .Scopes}} · <code class="mono">{{.Scopes}}</code>{{end}}</span></div>
+        <span class="tag bg-running-bg text-running">Connected</span>
+        <a href="{{.URL}}" class="btn btn-sm font-normal">Reconnect</a>
+      </div>
+      {{else}}
+      <div class="flex flex-wrap items-center gap-3 p-3.5 border border-dashed border-border-strong rounded-md">
+        <div class="flex-[1_1_15rem] flex flex-col gap-0.5"><span class="font-semibold">{{.Host}}</span><span class="text-text-3">Allowed by your admin, not connected yet</span></div>
+        <a href="{{.URL}}" class="btn btn-sm font-normal">Connect</a>
+      </div>
+      {{end}}
+      {{end}}
+    </section>
+
+    <section id="dotfiles" aria-labelledby="h-dot" class="p-5 card">
+      <form method="post" action="/settings/dotfiles" hx-post="/settings/dotfiles" hx-trigger="change" hx-swap="none" class="flex flex-wrap gap-4">{{template "csrf" .CSRF}}
+        <div class="basis-full flex flex-col gap-1">
+          <h2 id="h-dot" class="m-0 text-base font-semibold">Dotfiles</h2>
+          <span class="text-text-3">Cloned into every new workspace after the devcontainer hooks run.</span>
+        </div>
+        <div class="flex-[2_1_17.5rem] flex flex-col gap-1.5">
+          <label for="dotrepo" class="label">Repository</label>
+          <input id="dotrepo" name="dotfiles_repo" value="{{.D.Settings.DotfilesRepo}}" placeholder="github.com/you/dotfiles" class="field font-mono">
+        </div>
+        <div class="flex-[1_1_12.5rem] flex flex-col gap-1.5">
+          <label for="dotinstall" class="label">Install command</label>
+          <input id="dotinstall" name="dotfiles_install" value="{{.D.Settings.DotfilesInstall}}" placeholder="./install.sh" class="field font-mono">
+        </div>
+      </form>
+    </section>
+
+    <section id="secrets" aria-labelledby="h-sec" class="p-5 card flex flex-col gap-3.5">
+      <div class="flex flex-wrap justify-between items-end gap-3">
+        <div class="flex flex-col gap-1">
+          <h2 id="h-sec" class="m-0 text-base font-semibold">Secrets</h2>
+          <span class="text-text-3">Injected as environment variables. Encrypted at rest; values are never shown again.</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" data-open-dialog="secret-new">Add secret</button>
+      </div>
+      <div class="relative overflow-x-auto border border-border rounded-md">
+        <table class="stack w-full min-[50rem]:min-w-[30rem] border-collapse bg-bg">
+          <thead><tr class="text-left text-text-3"><th class="py-2.5 px-3.5 font-medium">Name</th><th class="p-2.5 font-medium">Available to</th><th class="py-2.5 px-3.5 font-medium"><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody>
+          {{range .D.Secrets}}
+            <tr class="border-t border-surface-hover">
+              <td class="st-main py-3 px-3.5 mono">{{.Name}}</td>
+              <td class="st-meta py-3 px-2.5 text-text-2">{{.Scope}}</td>
+              <td class="st-act py-3 px-3.5 text-right"><button type="button" class="btn btn-sm font-normal" aria-label="Edit {{.Name}}" data-open-dialog="secret-{{.ID}}">Edit</button></td>
+            </tr>
+          {{else}}
+            <tr class="border-t border-surface-hover"><td colspan="3" class="py-6 px-3.5 text-center text-text-3">No secrets yet.</td></tr>
+          {{end}}
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="h-def" class="p-5 card">
+      <form method="post" action="/settings/defaults" hx-post="/settings/defaults" hx-trigger="change" hx-swap="none" class="flex flex-wrap gap-4">{{template "csrf" .CSRF}}
+        <h2 id="h-def" class="m-0 text-base font-semibold basis-full">Defaults</h2>
+        <div class="flex-[1_1_12.5rem] flex flex-col gap-1.5">
+          <label for="dmachine" class="label">Machine size</label>
+          <select id="dmachine" name="default_size" class="field">
+            {{range .D.Sizes}}<option value="{{.Key}}" {{if .Checked}}selected{{end}}>{{.Label}} · {{.Spec}}</option>{{end}}
+          </select>
+        </div>
+        <div class="flex-[1_1_12.5rem] flex flex-col gap-1.5">
+          <label for="didle" class="label">Auto-stop after idle</label>
+          <select id="didle" name="idle_minutes" class="field">
+            {{range .D.Idle}}<option value="{{.}}" {{if eq . $.D.Settings.IdleMinutes}}selected{{end}}>{{.}} minutes{{if eq . $.D.IdleMax}} (instance max){{end}}</option>{{end}}
+          </select>
+        </div>
+        <label class="basis-full flex items-center gap-2.5 min-h-11 cursor-pointer"><input type="checkbox" checked data-pref="auto-open" class="size-[1.125rem] accent-accent">Open the browser editor automatically when a build finishes</label>
+      </form>
+    </section>
+  </main>
+</div>
+
+<dialog id="secret-new" aria-labelledby="secret-new-title" class="m-auto w-[min(30rem,calc(100vw-2rem))] p-0 rounded-lg border border-border-strong bg-surface text-text backdrop:bg-bg/80">
+  <form method="post" action="/settings/secrets" class="p-5 flex flex-col gap-4">{{template "csrf" .CSRF}}
+    <h2 id="secret-new-title" class="m-0 text-lg font-semibold">Add secret</h2>
+    <label class="flex flex-col gap-1.5"><span class="label">Name</span><input name="name" required pattern="[A-Za-z_][A-Za-z0-9_]*" placeholder="NPM_TOKEN" autocomplete="off" class="field font-mono"></label>
+    <label class="flex flex-col gap-1.5"><span class="label">Value</span><input name="value" type="password" required autocomplete="off" class="field font-mono"></label>
+    <label class="flex flex-col gap-1.5"><span class="label">Available to</span><input name="scope" placeholder="All workspaces, or owner/repo" class="field font-mono"></label>
+    <div class="flex gap-2 justify-end flex-wrap">
+      <button type="button" class="btn font-normal" data-close-dialog>Cancel</button>
+      <button class="btn btn-primary">Save secret</button>
+    </div>
+  </form>
+</dialog>
+{{range .D.Secrets}}
+<dialog id="secret-{{.ID}}" aria-labelledby="secret-{{.ID}}-title" class="m-auto w-[min(30rem,calc(100vw-2rem))] p-0 rounded-lg border border-border-strong bg-surface text-text backdrop:bg-bg/80">
+  <form method="post" action="/settings/secrets/{{.ID}}" class="p-5 flex flex-col gap-4">{{template "csrf" $.CSRF}}
+    <h2 id="secret-{{.ID}}-title" class="m-0 text-lg font-semibold">Replace <code class="font-mono">{{.Name}}</code></h2>
+    <p class="m-0 text-text-2">Enter a new value. The old value stays hidden.</p>
+    <label class="flex flex-col gap-1.5"><span class="label">New value</span><input name="value" type="password" required autocomplete="off" class="field font-mono"></label>
+    <div class="flex gap-2 justify-between flex-wrap">
+      <button class="btn btn-danger font-normal" formaction="/settings/secrets/{{.ID}}/delete" formnovalidate>Delete secret</button>
+      <span class="flex gap-2"><button type="button" class="btn font-normal" data-close-dialog>Cancel</button><button class="btn btn-primary">Replace</button></span>
+    </div>
+  </form>
+</dialog>
+{{end}}
+{{end}}

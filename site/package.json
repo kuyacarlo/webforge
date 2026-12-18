@@ -1,0 +1,11 @@
+{
+  "name": "webforge-site",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "build": "tailwindcss -i src/input.css -o dist/assets/site.css --minify && node scripts/copy.mjs"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

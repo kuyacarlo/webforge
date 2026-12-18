@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WebForge — Upgrade notes</title>
+<meta name="description" content="Upgrade notes for self-hosted WebForge.">
+<meta property="og:title" content="WebForge — Upgrade notes">
+<meta property="og:description" content="Upgrade notes for self-hosted WebForge.">
+<meta property="og:type" content="website">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1017}
+h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
+a{color:#B3BDCA}a:hover{color:#C2DEFF}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0C1017; color: #E7ECF2; font-family: Inter, system-ui, sans-serif; font-size: 1rem">
+  <header style="border-bottom: 0.0625rem solid #242D3A">
+    <div style="max-width: 75rem; margin: 0 auto; box-sizing: border-box; padding: 0.75rem clamp(1rem, 4vw, 2rem); display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem">
+      <a href="Home.dc.html" style="display: flex; align-items: center; gap: 0.625rem; text-decoration: none; color: #E7ECF2"><svg width="1.375em" height="1.375em" viewBox="0 0 24 24" fill="none" stroke="#4C9AFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"></path><path d="M6 18l2-6h8l2 6"></path><path d="M9 12V7h6v5"></path><path d="M12 4v3"></path></svg><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.125rem">WebForge</span></a>
+      <nav aria-label="Site" style="display: flex; flex-wrap: wrap; gap: 0.25rem; font-size: 1rem"><a href="Pricing.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #B3BDCA; text-decoration: none">Pricing</a><a href="Education.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #B3BDCA; text-decoration: none">Education</a><a href="SelfHost.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #B3BDCA; text-decoration: none">Self-host</a><a href="Docs.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #B3BDCA; text-decoration: none">Docs</a><a href="Changelog.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #B3BDCA; text-decoration: none">Changelog</a></nav>
+      <div style="margin-left: auto; display: flex; gap: 0.5rem; font-size: 1rem">
+        <a href="Login.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; color: #E7ECF2; text-decoration: none">Sign in</a>
+        <a href="Signup.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 0.5625rem; background: #4C9AFF; color: #04101F; font-weight: 600; text-decoration: none">Get started</a>
+      </div>
+    </div>
+  </header>
+  <main style="max-width: 53.75rem; margin: 0 auto; box-sizing: border-box; padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2rem) 5rem; display: flex; flex-direction: column; gap: 1.75rem">
+    <header style="display: flex; flex-direction: column; gap: 0.625rem"><h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.875rem, 4vw, 2.75rem); line-height: 1.08; letter-spacing: -0.025em; font-weight: 600">Upgrade notes</h1><p style="margin: 0; color: #B3BDCA; line-height: 1.65; font-size: 1.0625rem">For self-hosted instances. Read the notes for every version between yours and the target before upgrading.</p></header>
+    <section style="padding: 1.25rem; border: 0.0625rem solid #242D3A; border-radius: 0.75rem; background: #151B24; display: flex; flex-direction: column; gap: 0.875rem"><h2 style="margin: 0; font-size: 1.125rem; font-weight: 600">How to upgrade</h2>
+      <ol style="margin: 0; padding-left: 1.25rem; color: #B3BDCA; line-height: 1.9"><li>Back up the database: <code style="font-family: \'JetBrains Mono\', monospace">docker compose exec db pg_dump -U webforge webforge &gt; backup.sql</code></li><li>Pull the new version: <code style="font-family: \'JetBrains Mono\', monospace">docker compose pull &amp;&amp; docker compose up -d</code></li><li>Check Admin → Host: the version and a green health check.</li></ol>
+      <p style="margin: 0; color: #B3BDCA; line-height: 1.65; font-size: 1rem">Running workspaces keep running during an upgrade; new builds wait until it finishes. To roll back, set the previous image tag in compose.yaml, restore <code style="font-family: 'JetBrains Mono', monospace">backup.sql</code>, and run <code style="font-family: 'JetBrains Mono', monospace">docker compose up -d</code>.</p></section>
+    <section style="display: flex; flex-direction: column; gap: 0.625rem; padding-top: 1.25rem; border-top: 0.0625rem solid #242D3A"><div style="display: flex; align-items: center; gap: 0.625rem; flex-wrap: wrap"><h2 style="margin: 0; font-size: 1.125rem; font-weight: 600; font-family: 'JetBrains Mono', monospace">v0.3.0</h2><span style="display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.1875rem 0.625rem; border-radius: 62.4375rem; font-size: 1rem; font-weight: 500; background: #2E1517; color: #FCA5A5">Breaking</span><span style="font-size: 1rem; color: #95A1B0">[DATE]</span></div><p style="margin: 0; color: #B3BDCA; line-height: 1.65">Config key <code style="font-family: 'JetBrains Mono', monospace">ports.public</code> renamed to <code style="font-family: 'JetBrains Mono', monospace">portVisibility.max</code>. The upgrade migrates webforge.yml automatically and keeps a backup.</p></section><section style="display: flex; flex-direction: column; gap: 0.625rem; padding-top: 1.25rem; border-top: 0.0625rem solid #242D3A"><div style="display: flex; align-items: center; gap: 0.625rem; flex-wrap: wrap"><h2 style="margin: 0; font-size: 1.125rem; font-weight: 600; font-family: 'JetBrains Mono', monospace">v0.2.0</h2><span style="display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.1875rem 0.625rem; border-radius: 62.4375rem; font-size: 1rem; font-weight: 500; background: #2D2410; color: #F5C46B">Migration</span><span style="font-size: 1rem; color: #95A1B0">[DATE]</span></div><p style="margin: 0; color: #B3BDCA; line-height: 1.65">Adds the ports table. Takes under a minute; workspaces keep running.</p></section><section style="display: flex; flex-direction: column; gap: 0.625rem; padding-top: 1.25rem; border-top: 0.0625rem solid #242D3A"><div style="display: flex; align-items: center; gap: 0.625rem; flex-wrap: wrap"><h2 style="margin: 0; font-size: 1.125rem; font-weight: 600; font-family: 'JetBrains Mono', monospace">v0.1.1</h2><span style="display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.1875rem 0.625rem; border-radius: 62.4375rem; font-size: 1rem; font-weight: 500; background: #0F2A1F; color: #5EE0A0">Safe</span><span style="font-size: 1rem; color: #95A1B0">[DATE]</span></div><p style="margin: 0; color: #B3BDCA; line-height: 1.65">Bug fixes only.</p></section>
+  </main>
+  <footer style="border-top: 0.0625rem solid #242D3A; background: #0A0D12">
+    <div style="max-width: 75rem; margin: 0 auto; box-sizing: border-box; padding: 2.5rem clamp(1rem, 4vw, 2rem); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; font-size: 1rem">
+      <div style="display: flex; flex-direction: column; gap: 0.5rem; max-width: 21.25rem"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600">WebForge</span><span style="color: #95A1B0; line-height: 1.6">Cloud dev environments, hosted or on your servers. [LICENSE]. Support: <a href="mailto:support@[DOMAIN]">support@[DOMAIN]</a></span></div>
+      <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; max-width: 35rem"><a href="Docs.dc.html" style="color: #B3BDCA; text-decoration: none">Docs</a><a href="Pricing.dc.html" style="color: #B3BDCA; text-decoration: none">Pricing</a><a href="Changelog.dc.html" style="color: #B3BDCA; text-decoration: none">Changelog</a><a href="UpgradeNotes.dc.html" style="color: #B3BDCA; text-decoration: none">Upgrade notes</a><a href="Help.dc.html" style="color: #B3BDCA; text-decoration: none">Help</a><a href="Contact.dc.html" style="color: #B3BDCA; text-decoration: none">Contact</a><a href="Terms.dc.html" style="color: #B3BDCA; text-decoration: none">Terms</a><a href="Privacy.dc.html" style="color: #B3BDCA; text-decoration: none">Privacy</a><a href="[REPO URL]" style="color: #B3BDCA; text-decoration: none">Source</a></nav>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1205}}'>
+class Component extends DCLogic {
+  
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

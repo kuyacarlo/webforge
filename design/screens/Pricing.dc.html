@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WebForge — Pricing</title>
+<meta name="description" content="WebForge pricing for Cloud and self-hosted plans.">
+<meta property="og:title" content="WebForge — Pricing">
+<meta property="og:description" content="WebForge pricing for Cloud and self-hosted plans.">
+<meta property="og:type" content="website">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1017}
+h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
+a{color:#B3BDCA}a:hover{color:#C2DEFF}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0C1017; color: #E7ECF2; font-family: Inter, system-ui, sans-serif; font-size: 1rem">
+  <header style="border-bottom: 0.0625rem solid #242D3A">
+    <div style="max-width: 75rem; margin: 0 auto; box-sizing: border-box; padding: 0.75rem clamp(1rem, 4vw, 2rem); display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem">
+      <a href="Home.dc.html" style="display: flex; align-items: center; gap: 0.625rem; text-decoration: none; color: #E7ECF2">
+        <svg width="1.375em" height="1.375em" viewBox="0 0 24 24" fill="none" stroke="#4C9AFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"></path><path d="M6 18l2-6h8l2 6"></path><path d="M9 12V7h6v5"></path><path d="M12 4v3"></path></svg>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.125rem">WebForge</span>
+      </a>
+      <nav aria-label="Site" style="display: flex; flex-wrap: wrap; gap: 0.25rem; font-size: 1rem">
+        <a href="Pricing.dc.html" aria-current="page" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #E7ECF2; text-decoration: none; font-weight: 500">Pricing</a>
+        <a href="Education.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #B3BDCA; text-decoration: none">Education</a>
+        <a href="SelfHost.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #B3BDCA; text-decoration: none">Self-host</a>
+        <a href="Docs.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #B3BDCA; text-decoration: none">Docs</a>
+        <a href="Changelog.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #B3BDCA; text-decoration: none">Changelog</a>
+      </nav>
+      <div style="margin-left: auto; display: flex; gap: 0.5rem; font-size: 1rem">
+        <a href="Login.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; color: #E7ECF2; text-decoration: none">Sign in</a>
+        <a href="Signup.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 0.5625rem; background: #4C9AFF; color: #04101F; font-weight: 600; text-decoration: none">Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <main style="max-width: 75rem; margin: 0 auto; box-sizing: border-box; padding: clamp(3rem, 7vw, 5.5rem) clamp(1rem, 4vw, 2rem) 5rem; display: flex; flex-direction: column; gap: 3.5rem">
+    <div style="display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1rem">
+      <h1 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.25rem, 5vw, 3.75rem); letter-spacing: -0.03em; font-weight: 600; line-height: 1.05">Pricing</h1>
+      <p style="margin: 0; max-width: 35rem; color: #B3BDCA; font-size: 1.125rem; line-height: 1.6">Free for public repos; paid plans are priced per seat, on our cloud or your own servers.</p>
+      <div role="tablist" aria-label="Deployment" style="display: flex; gap: 0.25rem; padding: 0.25rem; border-radius: 0.75rem; border: 0.0625rem solid #33404F; background: #10151D">
+        <sc-for list="{{modes}}" as="m" hint-placeholder-count="2">
+          <button role="tab" aria-selected="{{m.selected}}" onClick="{{m.pick}}" style="{{m.style}}">{{m.label}}</button>
+        </sc-for>
+      </div>
+      <p style="margin: 0; color: #95A1B0; font-size: 1rem">{{modeNote}}</p>
+      <div role="radiogroup" aria-label="Billing period" style="display: flex; align-items: center; gap: 0.25rem; padding: 0.25rem; border-radius: 0.625rem; border: 0.0625rem solid #242D3A; background: #151B24">
+        <sc-for list="{{periods}}" as="p" hint-placeholder-count="2">
+          <button role="radio" aria-checked="{{p.checked}}" onClick="{{p.pick}}" style="{{p.style}}">{{p.label}}</button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(15.625rem, 1fr)); gap: 0.875rem; align-items: stretch">
+      <sc-for list="{{plans}}" as="pl" hint-placeholder-count="4">
+        <section style="{{pl.card}}">
+          <div style="display: flex; flex-direction: column; gap: 0.375rem">
+            <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap"><h2 style="margin: 0; font-size: 1.25rem; font-weight: 600">{{pl.name}}</h2><sc-if value="{{pl.tag}}" hint-placeholder-val="{{ false }}"><span style="font-size: 1rem; padding: 0.125rem 0.5rem; border-radius: 62.4375rem; background: #1C2430; color: #B3BDCA">{{pl.tag}}</span></sc-if></div>
+            <span style="color: #95A1B0; font-size: 1rem; line-height: 1.5">{{pl.who}}</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.125rem; min-height: 4rem">
+            <div style="display: flex; align-items: baseline; gap: 0.375rem"><span style="font-family: 'Space Grotesk', sans-serif; font-size: 2.5rem; font-weight: 600">{{pl.price}}</span><span style="color: #95A1B0; font-size: 1rem">{{pl.unit}}</span></div>
+            <span style="color: #95A1B0; font-size: 1rem">{{pl.note}}</span>
+          </div>
+          <a href="{{pl.href}}" style="{{pl.btn}}">{{pl.cta}}</a>
+          <div style="display: flex; flex-direction: column; gap: 0.625rem; flex: 1">
+            <span style="font-size: 1rem; font-weight: 500; color: #E7ECF2">{{pl.lead}}</span>
+            <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.625rem">
+              <sc-for list="{{pl.items}}" as="it" hint-placeholder-count="5">
+                <li style="display: flex; gap: 0.625rem; color: #B3BDCA; font-size: 1rem; line-height: 1.5"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="#4C9AFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none; margin-top: 0.1875rem"><path d="M5 12l5 5L20 7"></path></svg>{{it}}</li>
+              </sc-for>
+            </ul>
+          </div>
+        </section>
+      </sc-for>
+    </div>
+
+    <a href="Education.dc.html" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; padding: 1.25rem 1.5rem; border-radius: 0.875rem; border: 0.0625rem solid #242D3A; background: #10151D; text-decoration: none; color: #E7ECF2">
+      <span style="display: flex; flex-direction: column; gap: 0.25rem"><span style="font-weight: 600">Schools, bootcamps and student orgs</span><span style="color: #95A1B0; font-size: 1rem">Discounts for schools, bootcamps and student organizations.</span></span>
+      <span style="color: #B3BDCA; font-weight: 500">See the education program →</span>
+    </a>
+
+    <section aria-labelledby="cmp" style="display: flex; flex-direction: column; gap: 1rem">
+      <h2 id="cmp" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 1.875rem; font-weight: 600">{{cmpTitle}}</h2>
+      <div style="overflow-x: auto; min-height: 50rem; border: 0.0625rem solid #242D3A; border-radius: 0.875rem; background: #151B24">
+        <table style="width: 100%; min-width: 51.25rem; border-collapse: collapse; font-size: 1rem">
+          <thead>
+            <tr style="text-align: left">
+              <th style="padding: 0.875rem 1.25rem; font-weight: 500; color: #95A1B0; width: 32%"><span style="position: absolute; width: 0.0625rem; height: 0.0625rem; overflow: hidden; clip: rect(0 0 0 0)">Feature</span></th>
+              <th style="padding: 0.875rem; font-weight: 600">{{h1}}</th>
+              <th style="padding: 0.875rem; font-weight: 600">{{h2}}</th>
+              <th style="padding: 0.875rem; font-weight: 600">{{h3}}</th>
+              <sc-if value="{{isCloud}}" hint-placeholder-val="{{ true }}"><th style="padding: 0.875rem; font-weight: 600">{{h4}}</th></sc-if>
+            </tr>
+          </thead>
+          <tbody>
+            <sc-for list="{{rows}}" as="r" hint-placeholder-count="12">
+              <sc-if value="{{r.isGroup}}" hint-placeholder-val="{{ false }}">
+                <tr style="border-top: 0.0625rem solid #242D3A; background: #10151D"><th colspan="5" style="padding: 0.75rem 1.25rem; text-align: left; font-size: 1rem; font-weight: 500; color: #95A1B0">{{r.label}}</th></tr>
+              </sc-if>
+              <sc-if value="{{r.isRow}}" hint-placeholder-val="{{ true }}">
+                <tr style="border-top: 0.0625rem solid #1C2430">
+                  <td style="padding: 0.75rem 1.25rem">{{r.label}}</td>
+                  <td style="{{r.s1}}">{{r.c1}}</td>
+                  <td style="{{r.s2}}">{{r.c2}}</td>
+                  <td style="{{r.s3}}">{{r.c3}}</td>
+                  <sc-if value="{{isCloud}}" hint-placeholder-val="{{ true }}"><td style="{{r.s4}}">{{r.c4}}</td></sc-if>
+                </tr>
+              </sc-if>
+            </sc-for>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="faq" style="display: flex; flex-direction: column; gap: 1rem; max-width: 51.25rem; width: 100%; margin: 0 auto">
+      <h2 id="faq" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 1.875rem; font-weight: 600">Questions</h2>
+      <sc-for list="{{faqs}}" as="q" hint-placeholder-count="5">
+        <div style="border: 0.0625rem solid #242D3A; border-radius: 0.75rem; background: #151B24">
+          <button aria-expanded="{{q.open}}" onClick="{{q.toggle}}" style="width: 100%; min-height: 3.5rem; display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; padding: 0 1.25rem; border: 0; background: transparent; color: #E7ECF2; font: inherit; font-weight: 500; text-align: left; cursor: pointer">{{q.q}}<span aria-hidden="true" style="color: #95A1B0; font-size: 1.25rem">{{q.sign}}</span></button>
+          <sc-if value="{{q.isOpen}}" hint-placeholder-val="{{ false }}"><p style="margin: 0; padding: 0 1.25rem 1.125rem; color: #B3BDCA; line-height: 1.6">{{q.a}}</p></sc-if>
+        </div>
+      </sc-for>
+    </section>
+  </main>
+
+  <footer style="border-top: 0.0625rem solid #242D3A; background: #0A0D12">
+    <div style="max-width: 75rem; margin: 0 auto; box-sizing: border-box; padding: 2.5rem clamp(1rem, 4vw, 2rem); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; font-size: 1rem">
+      <div style="display: flex; flex-direction: column; gap: 0.5rem; max-width: 21.25rem"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600">WebForge</span><span style="color: #95A1B0; line-height: 1.6">Cloud dev environments, hosted or on your servers. [LICENSE]. Support: <a href="mailto:support@[DOMAIN]">support@[DOMAIN]</a></span></div>
+      <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; max-width: 35rem"><a href="Docs.dc.html" style="color: #B3BDCA; text-decoration: none">Docs</a><a href="Pricing.dc.html" style="color: #B3BDCA; text-decoration: none">Pricing</a><a href="Changelog.dc.html" style="color: #B3BDCA; text-decoration: none">Changelog</a><a href="UpgradeNotes.dc.html" style="color: #B3BDCA; text-decoration: none">Upgrade notes</a><a href="Help.dc.html" style="color: #B3BDCA; text-decoration: none">Help</a><a href="Contact.dc.html" style="color: #B3BDCA; text-decoration: none">Contact</a><a href="Terms.dc.html" style="color: #B3BDCA; text-decoration: none">Terms</a><a href="Privacy.dc.html" style="color: #B3BDCA; text-decoration: none">Privacy</a><a href="[REPO URL]" style="color: #B3BDCA; text-decoration: none">Source</a></nav>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3024}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { yearly: true, open: 0, mode: 'cloud' }; }
+  renderVals() {
+    const y = this.state.yearly;
+    const periods = [['Monthly', false], ['Yearly', true]].map(([label, v]) => ({
+      label, checked: y === v ? 'true' : 'false', pick: () => this.setState({ yearly: v }),
+      style: 'min-height:2.75rem;padding:0 1rem;border-radius:0.4375rem;border:0;cursor:pointer;font:inherit;font-size:1rem;font-weight:500;' + (y === v ? 'background:#242D3A;color:#E7ECF2' : 'background:transparent;color:#B3BDCA')
+    }));
+    const cloud = this.state.mode === 'cloud';
+    const raw = cloud ? [
+      { name: 'Community', who: 'For open-source projects and kicking the tires.', price: 'Free', unit: '', note: 'Public repositories only', cta: 'Sign up free', href: 'Signup.dc.html', lead: 'Includes:',
+        items: ['[HOURS] core-hours / month', 'Small machines (2 vCPU · 4 GB)', 'devcontainer.json support', 'Browser editor and port forwarding', 'Idle auto-stop'] },
+      { name: 'Maker', who: 'For one developer who lives in their workspaces.', price: '[PRICE]', unit: '/ month', note: y ? '1 user · billed yearly' : '1 user · billed monthly', cta: 'Get Maker', href: 'Signup.dc.html', lead: 'Everything in Community, plus:',
+        items: ['Private repositories', '[HOURS] core-hours / month', 'Up to 8 vCPU · 16 GB', 'Prebuilds on push', 'Public share links for demos'] },
+      { name: 'Team', who: 'For small teams working on the same code.', price: '[PRICE]', unit: '/ user / month', note: y ? 'Billed yearly · usage above quota billed hourly' : 'Billed monthly · usage above quota billed hourly', cta: 'Start 30-day trial', href: 'Signup.dc.html', hi: true, lead: 'Everything in Maker, plus:',
+        items: ['Live PR twins for reviewers', 'Org-wide port sharing', 'Per-group spend limits', 'Admin dashboard'] },
+      { name: 'Business', who: 'For companies with security and compliance needs.', price: 'Custom', unit: '', note: 'Annual contract', cta: 'Contact sales', href: '#', lead: 'Everything in Team, plus:',
+        items: ['SSO (SAML, OIDC) and SCIM', 'Audit log export', 'Bring your own runners', 'Data residency options', 'Priority support and SLA'] }
+    ] : [
+      { name: 'Self-hosted', who: 'Run WebForge on your own server. Open source.', price: 'Free', unit: '', note: 'No user limit', cta: 'Install now', href: 'SelfHost.dc.html', lead: 'Includes:',
+        items: ['Public and private repositories', 'Unlimited users and workspaces', 'One host with Docker', 'Base config + devcontainer.json', 'Community forum'] },
+      { name: 'Self-hosted Business', who: 'For teams that run it in production.', price: '[PRICE]', unit: '/ user / year', note: 'License key, billed yearly', cta: 'Start 30-day trial', href: 'SelfHost.dc.html', hi: true, lead: 'Everything in Self-hosted, plus:',
+        items: ['Prebuilds and live PR twins', 'SSO (SAML, OIDC) and SCIM', 'Audit log export', 'Multi-host and Kubernetes', 'Email support and LTS releases'] },
+      { name: 'Self-hosted Enterprise', who: 'For regulated and air-gapped environments.', price: 'Custom', unit: '', note: 'Annual contract', cta: 'Contact sales', href: '#', lead: 'Everything in Business, plus:',
+        items: ['Air-gapped install bundle', 'gVisor sandboxing', 'Dedicated support engineer', 'SLA', 'Custom terms'] }
+    ];
+    const modes = [['cloud', 'WebForge Cloud'], ['self', 'Self-hosted']].map(([id, label]) => ({
+      label, selected: this.state.mode === id ? 'true' : 'false', pick: () => this.setState({ mode: id }),
+      style: 'min-height:2.75rem;padding:0 1.25rem;border-radius:0.5625rem;border:0;cursor:pointer;font:inherit;font-size:1rem;font-weight:600;' + (this.state.mode === id ? 'background:#4C9AFF;color:#04101F' : 'background:transparent;color:#B3BDCA')
+    }));
+    const plans = raw.map(p => ({ ...p, tag: p.tag || '',
+      card: 'display:flex;flex-direction:column;gap:1.25rem;padding:1.75rem;border-radius:1rem;background:' + (p.hi ? '#0F1A2B' : '#151B24') + ';border:0.0625rem solid ' + (p.hi ? '#4C9AFF' : '#242D3A'),
+      btn: 'display:flex;align-items:center;justify-content:center;min-height:2.875rem;border-radius:0.625rem;font-weight:600;text-decoration:none;' + (p.hi ? 'background:#4C9AFF;color:#04101F' : 'border:0.0625rem solid #33404F;color:#E7ECF2') }));
+    const Y = '✓', N = '—';
+    const selfSpec = [
+      ['g', 'Workspaces'],
+      ['Repositories', 'Public + private', 'Public + private', 'Public + private'],
+      ['Users', 'Unlimited', 'Per seat', 'Per seat'],
+      ['Hosts', '1', 'Multi-host, Kubernetes', 'Multi-host, Kubernetes'],
+      ['Prebuilds and live PR twins', N, Y, Y],
+      ['g', 'Security'],
+      ['SSO (SAML, OIDC) and SCIM', N, Y, Y],
+      ['Audit log export', N, Y, Y],
+      ['gVisor sandboxing', N, N, Y],
+      ['Air-gapped install bundle', N, N, Y],
+      ['g', 'Support'],
+      ['Support', 'Community', 'Email + LTS releases', 'Dedicated engineer + SLA']
+    ];
+    const cloudSpec = [
+      ['g', 'Workspaces'],
+      ['Repositories', 'Public only', 'Public + private', 'Public + private', 'Public + private'],
+      ['Included compute', '[HOURS] core-h', '[HOURS] core-h', '[HOURS] core-h / user', 'Custom'],
+      ['Largest machine', '2 vCPU · 4 GB', '8 vCPU · 16 GB', '16 vCPU · 32 GB', 'Custom'],
+      ['devcontainer.json and Features', Y, Y, Y, Y],
+      ['Idle auto-stop', Y, Y, Y, Y],
+      ['Prebuilds on push', N, Y, Y, Y],
+      ['Live PR twins', N, N, Y, Y],
+      ['g', 'Collaboration'],
+      ['Users', '1', '1', 'Per seat', 'Per seat'],
+      ['Port sharing', 'Private', 'Private, public link', 'Private, org, public', 'Private, org, public'],
+      ['Spend limits', N, N, Y, Y],
+      ['g', 'Security'],
+      ['SSO (SAML, OIDC) and SCIM', N, N, N, Y],
+      ['Audit log export', N, N, N, Y],
+      ['Bring your own runners', N, N, N, Y],
+      ['g', 'Support'],
+      ['Support', 'Community', 'Email', 'Email', 'Priority + SLA']
+    ];
+    const cell = (v, hi) => 'padding:0.75rem 0.875rem;' + (v === N ? 'color:#8A929E' : (v === Y ? 'color:#E7ECF2;font-weight:600' : 'color:#E7ECF2')) + (hi ? ';background:#0F1A2B' : '');
+    const spec = cloud ? cloudSpec : selfSpec;
+    const rows = spec.map(r => r[0] === 'g'
+      ? { isGroup: true, isRow: false, label: r[1] }
+      : { isGroup: false, isRow: true, label: r[0], c1: r[1], c2: r[2], c3: r[3], c4: r[4], s1: cell(r[1]), s2: cell(r[2]), s3: cell(r[3], true), s4: cell(r[4]) });
+    const qs = [
+      ['What is the difference between Cloud and Self-hosted?', 'Cloud runs on our servers, so you pay for seats and compute. Self-hosted runs on your hardware; the core is free and paid licenses add team and security features.'],
+      ['Why is Cloud Community public repos only?', 'Open-source work should never have to pay. Private code usually means you are building something for yourself or a company, so that is where paid plans start.'],
+      ['What is a core-hour?', 'One vCPU running for one hour. A 2 vCPU workspace open for 3 hours uses 6 core-hours. Stopped workspaces use none.'],
+      ['Which Git hosts work?', 'GitHub, GitLab, Forgejo and Gitea, on their cloud services or self-hosted.'],
+      ['Can I move from Cloud to Self-hosted later?', 'Yes. Both read the same config files, so your repos and devcontainer.json work unchanged.']
+    ];
+    const faqs = qs.map(([q, a], i) => {
+      const o = this.state.open === i;
+      return { q, a, isOpen: o, open: o ? 'true' : 'false', sign: o ? '−' : '+', toggle: () => this.setState({ open: o ? -1 : i }) };
+    });
+    return { periods, plans, rows, faqs, modes, isCloud: cloud,
+      cmpTitle: cloud ? 'Compare Cloud plans' : 'Compare self-hosted plans',
+      h1: cloud ? 'Community' : 'Self-hosted', h2: cloud ? 'Maker' : 'Self-hosted Business', h3: cloud ? 'Team' : 'Self-hosted Enterprise', h4: 'Business',
+      modeNote: cloud ? 'We run it. Pay for seats and compute.' : 'You run it on your hardware. Pay only for licenses and support.' };
+  }
+}
+</script>
+</body>
+</html>

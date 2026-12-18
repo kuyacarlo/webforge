@@ -1,0 +1,64 @@
+{{/* Shared layout and components. Each page file defines "body". */}}
+{{define "base"}}<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebForge — {{.Title}}</title>
+<link rel="stylesheet" href="/static/app.css">
+<link rel="icon" href="/static/favicon.svg" type="image/svg+xml">
+<script src="/static/vendor/htmx.min.js" defer></script>
+<script src="/static/vendor/htmx-ext-sse.js" defer></script>
+<script src="/static/app.js" defer></script>
+</head>
+<body hx-headers='{"X-CSRF-Token": "{{.CSRF}}"}'>
+{{template "body" .}}
+<div id="toast">{{template "toast" .Flash}}</div>
+</body>
+</html>{{end}}
+
+{{define "toast"}}{{if .}}<p role="status" class="toast">{{.}} <button type="button" class="min-h-11 border-0 bg-transparent text-link font-[inherit] cursor-pointer" data-dismiss>Dismiss</button></p>{{end}}{{end}}
+
+{{define "csrf"}}<input type="hidden" name="csrf_token" value="{{.}}">{{end}}
+
+{{define "logo-icon"}}<svg width="1.375em" height="1.375em" viewBox="0 0 24 24" fill="none" stroke="#4C9AFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"></path><path d="M6 18l2-6h8l2 6"></path><path d="M9 12V7h6v5"></path><path d="M12 4v3"></path></svg>{{end}}
+
+{{define "search-icon"}}<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>{{end}}
+
+{{define "plus-icon"}}<svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>{{end}}
+
+{{define "pill"}}<span class="pill {{tone .}}"><span class="pill-dot"></span>{{status .}}</span>{{end}}
+
+{{/* App shell: fixed 15rem rail that stacks above main on narrow screens. */}}
+{{define "sidebar"}}
+<aside class="flex-[0_0_15rem] max-[50rem]:basis-full max-[50rem]:border-r-0 max-[50rem]:border-b max-w-full box-border py-5 px-4 border-r border-border bg-bg-raised flex flex-col gap-6">
+  <a href="/" class="flex items-center gap-2.5 no-underline text-text py-1 px-2 hover:text-text">
+    {{template "logo-icon"}}<span class="font-display font-semibold text-lg tracking-[-0.01em]">WebForge</span>
+  </a>
+  <nav aria-label="Main" class="flex flex-col gap-0.5">
+    <a href="/" class="nav-item" {{if eq .Nav "workspaces"}}aria-current="page"{{end}}>
+      <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 21h8"></path></svg>Workspaces</a>
+    <a href="/new" class="nav-item" {{if eq .Nav "new"}}aria-current="page"{{end}}>{{template "plus-icon"}}New workspace</a>
+    <a href="/settings" class="nav-item" {{if eq .Nav "settings"}}aria-current="page"{{end}}>
+      <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"></path></svg>Settings</a>
+    {{if .User.IsAdmin}}<a href="/admin" class="nav-item" {{if eq .Nav "admin"}}aria-current="page"{{end}}>
+      <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="1.5"></rect><rect x="3" y="14" width="18" height="7" rx="1.5"></rect><path d="M7 6.5h.01M7 17.5h.01"></path></svg>Admin</a>{{end}}
+  </nav>
+  <div class="mt-auto flex items-center gap-2.5 py-1 pl-2">
+    <div aria-hidden="true" class="flex-none size-8 rounded-full bg-avatar flex items-center justify-center font-semibold">{{slice (initials .Login) 0 1}}</div>
+    <div class="flex flex-col min-w-0"><span class="font-medium whitespace-nowrap overflow-hidden text-ellipsis">{{.Login}}</span><span class="text-text-3">{{.ProviderHost}}</span></div>
+    <form method="post" action="/auth/logout" class="ml-auto">{{template "csrf" .CSRF}}
+      <button type="submit" aria-label="Sign out" title="Sign out" class="inline-flex items-center justify-center size-11 rounded-sm border-0 bg-transparent text-text-3 cursor-pointer hover:bg-surface-hover hover:text-text"><svg width="1.125em" height="1.125em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"></path><path d="M10 16l-4-4 4-4"></path><path d="M6 12h10"></path></svg></button>
+    </form>
+  </div>
+</aside>
+{{end}}
+
+{{define "app-main-class"}}flex-[999_1_35rem] min-w-0 box-border py-8 px-[clamp(1rem,4vw,3rem)] flex flex-col gap-6{{end}}
+
+{{/* Plain pages: logo header, centered card, footer. */}}
+{{define "plain-header"}}<header class="py-4 px-[clamp(1rem,4vw,2rem)] border-b border-border"><a href="{{if .SiteURL}}{{.SiteURL}}{{else}}/{{end}}" class="inline-flex items-center gap-2.5 no-underline text-text hover:text-text">{{template "logo-icon"}}<span class="font-display font-semibold text-lg">WebForge</span></a></header>{{end}}
+
+{{define "footer"}}{{if or .SiteURL .SupportEmail}}<footer class="p-4 text-center text-text-3">{{if .SiteURL}}<a href="{{.SiteURL}}/terms">Terms</a> · <a href="{{.SiteURL}}/privacy">Privacy</a> · <a href="{{.SiteURL}}/help">Help</a>{{end}}{{if and .SiteURL .SupportEmail}} · {{end}}{{if .SupportEmail}}<a href="mailto:{{.SupportEmail}}">{{.SupportEmail}}</a>{{end}}</footer>{{end}}{{end}}
+
+{{define "status-card"}}<div class="p-4 card flex flex-col gap-1.5"><span class="text-text-3">{{.label}}</span><span {{if .mono}}class="font-mono"{{end}}>{{.value}}</span></div>{{end}}

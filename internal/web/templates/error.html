@@ -1,0 +1,13 @@
+{{define "body"}}
+<div class="min-h-screen flex flex-col">
+  {{template "plain-header" .}}
+  <main class="flex-1 flex items-center justify-center py-12 px-4">
+    <div class="w-full max-w-[27.5rem] flex flex-col gap-5">
+      <div class="flex flex-col gap-2"><h1 class="title">Something broke on our side</h1><p class="m-0 text-text-2 leading-[1.65]">Error 500. Your workspaces and files are safe. Try again in a minute; if it keeps happening, send us the error ID below.</p></div>
+      <div class="flex items-center justify-between gap-3 py-3 px-3.5 rounded-md border border-border bg-surface"><span class="text-text-3">Error ID</span><code class="mono">{{.D}}</code></div>
+      <div class="flex gap-2.5 flex-wrap"><a href="/" class="btn btn-primary">Try again</a>{{if .SupportEmail}}<a href="mailto:{{.SupportEmail}}?subject=Error%20{{.D}}" class="btn font-normal">Email support</a>{{end}}</div>
+    </div>
+  </main>
+  {{template "footer" .}}
+</div>
+{{end}}

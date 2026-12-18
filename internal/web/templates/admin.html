@@ -1,0 +1,120 @@
+{{define "body"}}
+<div class="min-h-screen flex flex-wrap">
+  {{template "sidebar" .}}
+  <main class="{{template "app-main-class"}}">
+    <header class="flex flex-col gap-1.5">
+      <h1 class="title">Instance admin</h1>
+      <p class="m-0 text-text-3">Changes to the base config apply on each workspace's next rebuild.</p>
+    </header>
+
+    {{if .D.Meters}}
+    <section aria-labelledby="h-host" class="grid grid-cols-[repeat(auto-fit,minmax(12.5rem,1fr))] gap-3">
+      <h2 id="h-host" class="sr-only">Host resources</h2>
+      {{range .D.Meters}}
+      <div class="p-4 card flex flex-col gap-2.5">
+        <div class="flex justify-between gap-2"><span class="text-text-3">{{.Label}}</span><span class="mono">{{.Value}}</span></div>
+        <div class="progress" role="meter" aria-label="{{.Label}}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="{{.Pct}}"><div class="{{.Bar}}" style="width: {{.Pct}}%"></div></div>
+      </div>
+      {{end}}
+    </section>
+    {{end}}
+
+    <div class="flex flex-wrap gap-6 items-start">
+      <form method="post" action="/admin/config" hx-post="/admin/config" hx-swap="none" aria-labelledby="h-base" class="flex-[3_1_30rem] min-w-0 card overflow-hidden flex flex-col">{{template "csrf" .CSRF}}
+        <div class="flex flex-wrap justify-between items-center gap-3 py-3.5 px-4 border-b border-border">
+          <div class="flex flex-col gap-0.5"><h2 id="h-base" class="m-0 text-base font-semibold">Base config</h2><span class="mono text-text-3">webforge.yml</span></div>
+          <div class="flex gap-2">
+            <button type="submit" formaction="/admin/config/validate" hx-post="/admin/config/validate" hx-include="closest form" hx-swap="none" class="btn btn-sm font-normal">Validate</button>
+            <button type="submit" class="btn btn-primary btn-sm">Save</button>
+          </div>
+        </div>
+        <label for="basecfg" class="sr-only">Base config YAML</label>
+        <textarea id="basecfg" name="yaml" spellcheck="false" class="min-h-[25rem] resize-y m-0 p-4 border-0 bg-log text-text-2 font-mono text-base leading-[1.7] outline-none focus-visible:outline-2 focus-visible:-outline-offset-2">{{.D.YAML}}</textarea>
+        <div id="config-errors"></div>
+      </form>
+
+      <div class="flex-[2_1_20rem] min-w-0 flex flex-col gap-4">
+        <section id="policies" aria-labelledby="h-pol" class="p-4 card flex flex-col gap-1">
+          <h2 id="h-pol" class="m-0 mb-1.5 text-base font-semibold">Policies</h2>
+          {{range .D.Policies}}
+          <form method="post" action="/admin/policies/{{.Key}}" hx-post="/admin/policies/{{.Key}}" hx-target="#policies" hx-select="#policies" hx-swap="outerHTML"
+            class="flex items-center justify-between gap-3 min-h-13 border-t border-surface-hover">{{template "csrf" $.CSRF}}
+            <input type="hidden" name="on" value="{{not .On}}">
+            <span class="flex flex-col gap-0.5"><span>{{.Label}}</span><span class="text-text-3">{{.Hint}}</span></span>
+            <button role="switch" aria-checked="{{.On}}" aria-label="{{.Label}}" class="switch"><span class="switch-track"><span class="switch-knob"></span></span></button>
+          </form>
+          {{end}}
+        </section>
+        <section aria-labelledby="h-forges" class="p-4 card flex flex-col gap-2.5">
+          <h2 id="h-forges" class="m-0 text-base font-semibold">Git providers</h2>
+          {{range .D.Providers}}<div class="flex justify-between items-center gap-2 py-2.5 px-3 rounded-sm bg-bg"><span>{{.Host}}</span><span class="text-text-3">OAuth app · {{.Kind}}</span></div>{{end}}
+          <button type="button" class="btn btn-sm font-normal self-start whitespace-normal text-left" data-open-dialog="provider-new">Add GitHub, GitLab, Forgejo or Gitea</button>
+        </section>
+      </div>
+    </div>
+
+    <section id="users" aria-labelledby="h-users" class="p-5 card flex flex-col gap-3.5">
+      <h2 id="h-users" class="m-0 text-base font-semibold">Users</h2>
+      <form method="get" action="/admin" role="search" class="flex items-center gap-2 min-h-11 px-3 border border-border-strong rounded-md bg-bg text-text-3">
+        <label for="uq" class="sr-only">Find a user</label>
+        <input id="uq" type="search" name="uq" value="{{.D.UQ}}" placeholder="Find by username or email" autocomplete="off"
+          hx-get="/admin" hx-trigger="input changed delay:200ms, search" hx-target="#user-rows" hx-select="#user-rows" hx-swap="outerHTML"
+          class="flex-1 min-w-0 bg-transparent border-0 outline-none text-text font-[inherit] placeholder:text-text-3">
+      </form>
+      <div id="user-rows">
+        {{range .D.Users}}
+        <div class="flex items-center gap-3 flex-wrap py-2.5 border-t border-border">
+          <span class="flex-[1_1_12.5rem]"><strong>{{.Login}}</strong><br><span class="text-text-3">{{.Meta}}</span></span>
+          {{if .Disabled}}<span class="tag bg-surface-hover text-text-2">Disabled</span>{{else}}<span class="tag bg-running-bg text-running">Active</span>{{end}}
+          {{if ne .User.ID $.User.ID}}
+          <form method="post" action="/admin/users/{{.User.ID}}/{{if .Disabled}}enable{{else}}disable{{end}}" hx-post="/admin/users/{{.User.ID}}/{{if .Disabled}}enable{{else}}disable{{end}}" hx-target="#user-rows" hx-select="#user-rows" hx-swap="outerHTML">{{template "csrf" $.CSRF}}
+            <button class="btn font-normal">{{if .Disabled}}Enable{{else}}Disable{{end}}</button>
+          </form>
+          {{else}}<span class="min-w-[5.5rem] text-text-3 text-center">You</span>{{end}}
+        </div>
+        {{else}}<p class="m-0 py-4 text-text-3 border-t border-border">No user matches.</p>{{end}}
+      </div>
+    </section>
+
+    <section id="all-ws" aria-labelledby="h-all" class="flex flex-col gap-3">
+      <h2 id="h-all" class="m-0 text-base font-semibold">All workspaces</h2>
+      <div class="table-box">
+        <table class="stack min-[50rem]:min-w-[47.5rem]">
+          <thead><tr><th class="py-3 px-4">Owner</th><th class="p-3">Workspace</th><th class="p-3">Status</th><th class="p-3">Memory</th><th class="p-3">Disk</th><th class="py-3 px-4 text-right"><span class="sr-only">Actions</span></th></tr></thead>
+          <tbody>
+          {{range .D.Workspaces}}
+            <tr>
+              <td class="st-full py-3 px-4 text-text-3 min-[50rem]:text-text">{{.Owner}}</td>
+              <td class="st-main p-3 mono">{{.W.Name}}</td>
+              <td class="st-pill p-3">{{template "pill" .W.State}}</td>
+              <td class="st-meta p-3 mono text-text-2" data-label="Memory">{{.Mem}}</td>
+              <td class="st-meta p-3 mono text-text-2" data-label="Disk">{{.Disk}}</td>
+              <td class="st-act py-3 px-4 text-right">{{if .Running}}
+                <form method="post" action="/admin/workspaces/{{.W.ID}}/stop" hx-post="/admin/workspaces/{{.W.ID}}/stop" hx-target="#all-ws" hx-select="#all-ws" hx-swap="outerHTML">{{template "csrf" $.CSRF}}
+                  <button class="btn btn-sm font-normal" aria-label="Force stop {{.W.Name}}">Force stop</button>
+                </form>{{end}}</td>
+            </tr>
+          {{end}}
+          </tbody>
+        </table>
+        {{if not .D.Workspaces}}<div class="py-10 px-5 text-center text-text-3 border-t border-border">No workspaces on this instance yet.</div>{{end}}
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="provider-new" aria-labelledby="provider-new-title" class="m-auto w-[min(32rem,calc(100vw-2rem))] p-0 rounded-lg border border-border-strong bg-surface text-text backdrop:bg-bg/80">
+  <form method="post" action="/admin/providers" class="p-5 flex flex-col gap-4">{{template "csrf" .CSRF}}
+    <h2 id="provider-new-title" class="m-0 text-lg font-semibold">Add a Git provider</h2>
+    <label class="flex flex-col gap-1.5"><span class="label">Type</span>
+      <select name="kind" class="field">{{range .D.Kinds}}<option value="{{.}}">{{kind .}}</option>{{end}}</select></label>
+    <label class="flex flex-col gap-1.5"><span class="label">Base URL</span><input name="base_url" type="url" required placeholder="https://git.example.com" class="field font-mono"></label>
+    <label class="flex flex-col gap-1.5"><span class="label">OAuth client ID</span><input name="client_id" required autocomplete="off" class="field font-mono"></label>
+    <label class="flex flex-col gap-1.5"><span class="label">OAuth client secret</span><input name="client_secret" type="password" required autocomplete="off" class="field font-mono"></label>
+    <div class="flex gap-2 justify-end flex-wrap">
+      <button type="button" class="btn font-normal" data-close-dialog>Cancel</button>
+      <button class="btn btn-primary">Add provider</button>
+    </div>
+  </form>
+</dialog>
+{{end}}

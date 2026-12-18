@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>WebForge — Self-hosted cloud dev environments</title>
+<meta name="description" content="Ready-to-code dev environments in the browser, on our cloud or your own servers.">
+<meta property="og:title" content="WebForge — Self-hosted cloud dev environments">
+<meta property="og:description" content="Ready-to-code dev environments in the browser, on our cloud or your own servers.">
+<meta property="og:type" content="website">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0C1017}
+h1,h2,h3{text-wrap:balance}p,li{text-wrap:pretty}
+a{color:#B3BDCA}a:hover{color:#C2DEFF}
+</style>
+</helmet>
+<div style="min-height: 100vh; background: #0C1017; color: #E7ECF2; font-family: Inter, system-ui, sans-serif; font-size: 1rem">
+  <header style="position: sticky; top: 0; z-index: 2; border-bottom: 0.0625rem solid #242D3A; background: #0C1017">
+    <div style="max-width: 75rem; margin: 0 auto; box-sizing: border-box; padding: 0.75rem clamp(1rem, 4vw, 2rem); display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.5rem">
+      <a href="Home.dc.html" style="display: flex; align-items: center; gap: 0.625rem; text-decoration: none; color: #E7ECF2">
+        <svg width="1.375em" height="1.375em" viewBox="0 0 24 24" fill="none" stroke="#4C9AFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"></path><path d="M6 18l2-6h8l2 6"></path><path d="M9 12V7h6v5"></path><path d="M12 4v3"></path></svg>
+        <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 1.125rem">WebForge</span>
+      </a>
+      <nav aria-label="Site" style="display: flex; flex-wrap: wrap; gap: 0.25rem; font-size: 1rem">
+        <a href="Pricing.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #B3BDCA; text-decoration: none">Pricing</a>
+        <a href="Education.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #B3BDCA; text-decoration: none">Education</a>
+        <a href="SelfHost.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #B3BDCA; text-decoration: none">Self-host</a>
+        <a href="Docs.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #B3BDCA; text-decoration: none">Docs</a>
+        <a href="Changelog.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.625rem; color: #B3BDCA; text-decoration: none">Changelog</a>
+      </nav>
+      <div style="margin-left: auto; display: flex; gap: 0.5rem; font-size: 1rem">
+        <a href="Login.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 0.875rem; color: #E7ECF2; text-decoration: none">Sign in</a>
+        <a href="Signup.dc.html" style="display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1rem; border-radius: 0.5625rem; background: #4C9AFF; color: #04101F; font-weight: 600; text-decoration: none">Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section style="max-width: 75rem; margin: 0 auto; box-sizing: border-box; padding: clamp(3.5rem, 9vw, 7rem) clamp(1rem, 4vw, 2rem) 3.5rem; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.5rem">
+      <h1 style="margin: 0; max-width: 66rem; font-family: 'Space Grotesk', sans-serif; font-size: clamp(2.5rem, 5vw, 3.75rem); line-height: 1.02; letter-spacing: -0.035em; font-weight: 600">Ready-to-code dev environments,<br><span>on our cloud or your servers.</span></h1>
+      <p style="margin: 0; max-width: 40rem; color: #B3BDCA; font-size: clamp(1.0625rem, 1.6vw, 1.25rem); line-height: 1.6">Open any repo from GitHub, GitLab, Forgejo or Gitea in a container with an editor in the browser. Bring your devcontainer.json, or don't.</p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem">
+        <a href="Signup.dc.html" style="display: inline-flex; align-items: center; min-height: 3.125rem; padding: 0 1.5rem; border-radius: 0.75rem; background: #4C9AFF; color: #04101F; font-weight: 600; text-decoration: none">Get started free</a>
+        <div onMouseEnter="{{showInstall}}" onMouseLeave="{{hideInstall}}" onFocus="{{showInstall}}" onBlur="{{hideInstall}}" style="position: relative; display: inline-flex">
+          <a href="SelfHost.dc.html" aria-describedby="install-cmd" style="display: inline-flex; align-items: center; gap: 0.625rem; min-height: 3.125rem; padding: 0 1.5rem; border-radius: 0.75rem; border: 0.0625rem solid #33404F; color: #E7ECF2; text-decoration: none">Install on your server<svg width="0.875em" height="0.875em" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
+          <div id="install-cmd" role="tooltip" style="{{installPop}}">
+            <span style="font-size: 1rem; color: #95A1B0; text-align: left">Run on your server</span>
+            <div style="display: flex; align-items: center; gap: 0.625rem">
+              <code style="flex: 1; font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: #E7ECF2; white-space: nowrap; text-align: left">curl -fsSL [INSTALL URL] | sh</code>
+              <button onClick="{{copyInstall}}" style="flex: none; min-height: 2.75rem; padding: 0 0.625rem; border-radius: 0.4375rem; border: 0.0625rem solid #33404F; background: #0C1017; color: #E7ECF2; font: inherit; font-size: 1rem; cursor: pointer">{{copyLabel}}</button>
+            </div>
+            <a href="SelfHost.dc.html" style="font-size: 1rem; text-align: left; text-decoration: none">Or use Docker Compose →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Product demo" style="max-width: 75rem; margin: 0 auto; box-sizing: border-box; padding: 0 clamp(1rem, 4vw, 2rem) 5rem; display: flex; flex-direction: column; gap: 1rem">
+      <div style="display: flex; gap: 0.75rem; align-items: stretch">
+        <div role="tablist" aria-label="Demo chapters" style="flex: 1 1 auto; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13.75rem, 1fr)); gap: 0.75rem">
+          <sc-for list="{{chapters}}" as="c" hint-placeholder-count="3">
+            <button role="tab" aria-selected="{{c.selected}}" onClick="{{c.pick}}" style="{{c.style}}">
+              <span style="font-weight: 600; font-size: 1rem; color: #E7ECF2">{{c.title}}</span>
+              <span style="font-size: 1rem; color: #95A1B0; line-height: 1.5">{{c.blurb}}</span>
+              <span style="display: block; height: 0.1875rem; margin-top: auto; border-radius: 0.125rem; background: #242D3A; overflow: hidden"><span style="{{c.bar}}"></span></span>
+            </button>
+          </sc-for>
+        </div>
+        <button onClick="{{togglePlay}}" aria-label="{{playLabel}}" style="flex: none; align-self: flex-start; width: 2.75rem; height: 2.75rem; border-radius: 0.75rem; border: 0.0625rem solid #33404F; background: #151B24; color: #E7ECF2; cursor: pointer; display: flex; align-items: center; justify-content: center">
+          <sc-if value="{{playing}}" hint-placeholder-val="{{ true }}"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg></sc-if>
+          <sc-if value="{{paused}}" hint-placeholder-val="{{ false }}"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg></sc-if>
+        </button>
+      </div>
+
+      <div style="border: 0.0625rem solid #33404F; border-radius: 1rem; overflow: hidden; background: #10151D">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.75rem; padding: 0.625rem 0.875rem; border-bottom: 0.0625rem solid #242D3A; font-size: 1rem">
+          <span style="display: flex; gap: 0.375rem" aria-hidden="true"><span style="width: 0.625rem; height: 0.625rem; border-radius: 50%; background: #33404F"></span><span style="width: 0.625rem; height: 0.625rem; border-radius: 50%; background: #33404F"></span><span style="width: 0.625rem; height: 0.625rem; border-radius: 50%; background: #33404F"></span></span>
+          <span style="font-weight: 600">{{wsName}}</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: #95A1B0">{{branch}}</span>
+          <span style="display: inline-flex; align-items: center; gap: 0.375rem; padding: 0.125rem 0.5rem; border-radius: 62.4375rem; background: #0F2A1F; color: #5EE0A0; font-size: 1rem"><span style="width: 0.375rem; height: 0.375rem; border-radius: 50%; background: #34C98A"></span>{{status}}</span>
+          <span style="margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: #95A1B0; overflow-wrap: anywhere">{{url}}</span>
+        </div>
+
+        <div style="height: 32rem; overflow: hidden; display: flex; flex-direction: column">
+          <sc-if value="{{isCode}}" hint-placeholder-val="{{ true }}">
+            <div style="flex: 1; min-height: 0; display: flex; flex-direction: column">
+              <div style="flex: 1; display: flex; min-height: 0">
+                <div style="flex: none; width: 2.75rem; border-right: 0.0625rem solid #1C2430; background: #0A0D12; display: flex; flex-direction: column; align-items: center; gap: 0.375rem; padding-top: 0.625rem" aria-hidden="true">
+                  <span style="width: 2rem; height: 2rem; border-radius: 0.4375rem; background: #1C2430; display: flex; align-items: center; justify-content: center"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="#E7ECF2" stroke-width="1.5"><path d="M4 4h10l6 6v10H4z"></path></svg></span>
+                  <span style="width: 2rem; height: 2rem; display: flex; align-items: center; justify-content: center"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="#95A1B0" stroke-width="1.5"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg></span>
+                  <span style="position: relative; width: 2rem; height: 2rem; display: flex; align-items: center; justify-content: center"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="#95A1B0" stroke-width="1.5"><circle cx="6" cy="5" r="2"></circle><circle cx="6" cy="19" r="2"></circle><circle cx="18" cy="8" r="2"></circle><path d="M6 7v10M18 10c0 4-6 3-12 7"></path></svg><span style="position: absolute; right: 0.125rem; bottom: 0.125rem; min-width: 0.875rem; height: 0.875rem; border-radius: 0.4375rem; background: #4C9AFF; color: #04101F; font-size: 1rem; font-weight: 700; display: flex; align-items: center; justify-content: center">{{changed}}</span></span>
+                  <span style="width: 2rem; height: 2rem; display: flex; align-items: center; justify-content: center"><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="#95A1B0" stroke-width="1.5"><rect x="3" y="4" width="18" height="14" rx="2"></rect><path d="M8 21h8"></path></svg></span>
+                </div>
+                <div style="flex: 0 0 12.25rem; border-right: 0.0625rem solid #1C2430; background: #0E131A; padding: 0.5rem 0; font-size: 1rem; color: #B3BDCA; display: flex; flex-direction: column; overflow: hidden">
+                  <span style="padding: 0.25rem 0.875rem 0.5rem; font-size: 1rem; color: #95A1B0">Explorer · para-po</span>
+                  <sc-for list="{{tree}}" as="f" hint-placeholder-count="10">
+                    <div style="{{f.row}}"><span style="min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{f.name}}</span><span style="{{f.badgeStyle}}">{{f.badge}}</span></div>
+                  </sc-for>
+                </div>
+                <div style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column">
+                  <div style="display: flex; border-bottom: 0.0625rem solid #1C2430; background: #0A0D12; font-size: 1rem">
+                    <span style="padding: 0.5rem 0.875rem; background: #10151D; color: #E7ECF2; border-top: 0.125rem solid #4C9AFF; display: flex; gap: 0.5rem; align-items: center"><span style="color: #F5C46B; font-family: 'JetBrains Mono', monospace; font-size: 1rem">GO</span>main.go<span style="color: #B3BDCA">M</span></span>
+                    <span style="padding: 0.5rem 0.875rem; color: #95A1B0; display: flex; gap: 0.5rem; align-items: center"><span style="color: #F5C46B; font-family: 'JetBrains Mono', monospace; font-size: 1rem">GO</span>tracker.go</span>
+                  </div>
+                  <div style="padding: 0.3125rem 1rem; font-size: 1rem; color: #95A1B0; border-bottom: 0.0625rem solid #1C2430">cmd › server › main.go › <span style="color: #B3BDCA">{{crumb}}</span></div>
+                  <div style="flex: 1; padding: 0.5rem 0; font-family: 'JetBrains Mono', monospace; font-size: 1rem; line-height: 1.75; overflow: hidden">
+                    <sc-for list="{{codeLines}}" as="ln" hint-placeholder-count="14">
+                      <div style="{{ln.row}}"><span style="{{ln.gutter}}"></span><span style="flex: none; width: 1.375rem; text-align: right; color: #6B7380" aria-hidden="true">{{ln.n}}</span><span><sc-for list="{{ln.segs}}" as="sg" hint-placeholder-count="2"><span style="{{sg.style}}">{{sg.t}}</span></sc-for><sc-if value="{{ln.caret}}" hint-placeholder-val="{{ false }}"><span style="display: inline-block; width: 0.125rem; height: 0.9375rem; vertical-align: -0.1875rem; background: #4C9AFF"></span></sc-if></span></div>
+                    </sc-for>
+                  </div>
+                </div>
+                <div style="flex: 0 0 21.25rem; min-width: 0; border-left: 0.0625rem solid #242D3A; background: #0C1117; display: flex; flex-direction: column">
+                  <div style="display: flex; align-items: center; border-bottom: 0.0625rem solid #1C2430; font-size: 1rem">
+                    <span style="padding: 0.5625rem 0.75rem; color: #E7ECF2; border-bottom: 0.125rem solid #4C9AFF; display: flex; gap: 0.375rem; align-items: center"><span style="{{agentDot}}"></span>Claude Code · {{agentWord}}</span>
+                    <span style="padding: 0.5625rem 0.75rem; color: #95A1B0; display: flex; gap: 0.375rem; align-items: center"><span style="width: 0.375rem; height: 0.375rem; border-radius: 50%; background: #6B7380"></span>Codex · idle</span>
+                    <span style="margin-left: auto; padding: 0 0.75rem; color: #95A1B0; font-size: 1rem" aria-hidden="true">+</span>
+                  </div>
+                  <div style="flex: 1; padding: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; overflow: hidden; font-size: 1rem">
+                    <sc-for list="{{agentLog}}" as="m" hint-placeholder-count="5">
+                      <sc-if value="{{m.isUser}}" hint-placeholder-val="{{ false }}">
+                        <div style="align-self: flex-end; max-width: 88%; padding: 0.5rem 0.625rem; border-radius: 0.625rem 0.625rem 0.125rem 0.625rem; background: #1C2430; color: #E7ECF2; line-height: 1.5">{{m.text}}</div>
+                      </sc-if>
+                      <sc-if value="{{m.isTool}}" hint-placeholder-val="{{ true }}">
+                        <div style="display: flex; flex-direction: column; gap: 0.1875rem; padding: 0.4375rem 0.625rem; border-radius: 0.5rem; border: 0.0625rem solid #1C2430; background: #10151D; font-family: 'JetBrains Mono', monospace; font-size: 1rem">
+                          <span style="display: flex; gap: 0.5rem; align-items: baseline"><span style="{{m.dot}}">●</span><span style="color: #E7ECF2">{{m.tool}}</span><span style="color: #95A1B0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{m.arg}}</span></span>
+                          <span style="{{m.outStyle}}">{{m.out}}</span>
+                        </div>
+                      </sc-if>
+                      <sc-if value="{{m.isAgent}}" hint-placeholder-val="{{ false }}">
+                        <div style="color: #B3BDCA; line-height: 1.55">{{m.text}}</div>
+                      </sc-if>
+                    </sc-for>
+                  </div>
+                  <div style="margin: 0 0.75rem 0.75rem; padding: 0.5625rem 0.625rem; border-radius: 0.5rem; border: 0.0625rem solid #33404F; color: #95A1B0; font-size: 1rem; display: flex; justify-content: space-between; gap: 0.5rem"><span>Ask the agent…</span><span style="font-family: 'JetBrains Mono', monospace; font-size: 1rem">runs in this workspace</span></div>
+                </div>
+              </div>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.25rem 1rem; padding: 0.25rem 0.75rem; background: #0F1A2B; border-top: 0.0625rem solid #242D3A; font-size: 1rem; color: #C9DBF2; font-family: 'JetBrains Mono', monospace">
+                <span style="color: #B3BDCA">⎇ feat/eta</span><span>WebForge: para-po · 4 vCPU · 8 GB</span><span>{{diffStat}}</span><span style="margin-left: auto">Ln {{lnNum}}, Col 4</span><span>Go 1.23.4</span><span>gopls ✓</span>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{isRun}}" hint-placeholder-val="{{ false }}">
+            <div style="flex: 1; display: flex; flex-wrap: wrap">
+              <div style="flex: 1 1 23.75rem; min-width: 0; background: #080B10; border-right: 0.0625rem solid #1C2430; display: flex; flex-direction: column">
+                <div style="padding: 0.5rem 1rem; border-bottom: 0.0625rem solid #1C2430; font-size: 1rem; color: #B3BDCA">Terminal</div>
+                <div style="padding: 0.875rem 1rem; font-family: 'JetBrains Mono', monospace; font-size: 1rem; line-height: 1.9; display: flex; flex-direction: column">
+                  <sc-for list="{{termLines}}" as="tl" hint-placeholder-count="4"><span style="{{tl.style}}">{{tl.t}}</span></sc-for>
+                  <span style="color: #B3BDCA">▍</span>
+                </div>
+              </div>
+              <div style="flex: 1 1 26.25rem; min-width: 0; display: flex; flex-direction: column; background: #151B24">
+                <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0.75rem; border-bottom: 0.0625rem solid #242D3A">
+                  <svg width="0.875em" height="0.875em" viewBox="0 0 24 24" fill="none" stroke="#5EE0A0" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+                  <span style="flex: 1; min-width: 0; padding: 0.3125rem 0.625rem; border-radius: 0.375rem; background: #0C1017; font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: #B3BDCA; overflow: hidden; white-space: nowrap; text-overflow: ellipsis">3000-para-po.ws.your.host/stop/bulakan</span>
+                  <span style="font-size: 1rem; color: #B3BDCA; border: 0.0625rem solid #33404F; border-radius: 0.25rem; padding: 0.0625rem 0.375rem">Private</span>
+                </div>
+                <sc-if value="{{waiting}}" hint-placeholder-val="{{ false }}">
+                  <div style="flex: 1; display: flex; align-items: center; justify-content: center; color: #95A1B0; font-size: 1rem">Waiting for port 3000…</div>
+                </sc-if>
+                <sc-if value="{{appUp}}" hint-placeholder-val="{{ true }}">
+                  <div style="flex: 1; min-height: 0; display: flex; flex-direction: column; background: #FFFFFF; color: #1C1F24; font-size: 1rem">
+                    <div style="display: flex; align-items: center; gap: 0.75rem; padding: 0.5rem 0.875rem; border-bottom: 0.0625rem solid #E4DFD3">
+                      <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600">Para Po!</span>
+                      <span style="flex: 1; min-width: 0; padding: 0.375rem 0.625rem; border-radius: 0.5rem; background: #F2F0EA; color: #5A606B; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Malolos Crossing → Bulakan</span>
+                      <span style="color: #5A606B">Routes</span><span style="color: #5A606B">Report</span>
+                    </div>
+                    <div style="flex: 1; min-height: 0; display: flex">
+                      <svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" style="flex: 1; min-width: 0; height: 100%; display: block; background: #F2F0EA" role="img" aria-label="Map of the Malolos to Bulakan route with two jeeps">
+                        <g stroke="#FFFFFF" stroke-width="10" fill="none" stroke-linecap="round"><path d="M0 70H400"></path><path d="M0 180H400"></path><path d="M90 0V300"></path><path d="M240 0V300"></path><path d="M330 0L400 120"></path></g>
+                        <g stroke="#E4DFD3" stroke-width="2" fill="none"><path d="M0 130H400"></path><path d="M0 250H400"></path><path d="M160 0V300"></path><path d="M310 0V300"></path></g>
+                        <path d="M30 250 L120 205 L200 190 L280 120 L370 60" fill="none" stroke="#C2410C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"></path>
+                        <circle cx="30" cy="250" r="7" fill="#FFFFFF" stroke="#1C1F24" stroke-width="3"></circle>
+                        <circle cx="200" cy="190" r="7" fill="#FFFFFF" stroke="#1C1F24" stroke-width="3"></circle>
+                        <circle cx="370" cy="60" r="9" fill="#C2410C" stroke="#FFFFFF" stroke-width="3"></circle>
+                        <text x="44" y="268" font-size="13" fill="#1C1F24" font-family="Inter, sans-serif">Malolos Crossing</text>
+                        <text x="210" y="212" font-size="13" fill="#1C1F24" font-family="Inter, sans-serif">Capitol</text>
+                        <text x="300" y="42" font-size="13" fill="#1C1F24" font-family="Inter, sans-serif" font-weight="600">Bulakan</text>
+                        <g><rect x="{{j1x}}" y="{{j1y}}" width="22" height="16" rx="4" fill="#1C1F24"></rect><text x="{{j1tx}}" y="{{j1ty}}" font-size="10" fill="#FFFFFF" font-family="Inter, sans-serif" text-anchor="middle">J1</text></g>
+                        <g><rect x="{{j2x}}" y="{{j2y}}" width="22" height="16" rx="4" fill="#1C1F24"></rect><text x="{{j2tx}}" y="{{j2ty}}" font-size="10" fill="#FFFFFF" font-family="Inter, sans-serif" text-anchor="middle">J2</text></g>
+                      </svg>
+                      <div style="flex: 0 0 13rem; border-left: 0.0625rem solid #E4DFD3; padding: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; overflow: hidden">
+                        <div style="display: flex; flex-direction: column; gap: 0.125rem"><strong>Bulakan stop</strong><span style="color: #5A606B">Arriving from Malolos · updated {{ago}}</span></div>
+                        <sc-for list="{{etas}}" as="e" hint-placeholder-count="3">
+                          <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem 0; border-top: 0.0625rem solid #EEEAE0">
+                            <span style="flex: 1; min-width: 0"><span style="display: block; font-weight: 600">{{e.route}}</span><span style="color: #5A606B">{{e.seats}}</span></span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #9A3412">{{e.min}}</span>
+                          </div>
+                        </sc-for>
+                        <span style="margin-top: auto; color: #5A606B">Positions shared by riders on board.</span>
+                      </div>
+                    </div>
+                  </div>
+                </sc-if>
+              </div>
+            </div>
+          </sc-if>
+
+          <sc-if value="{{isReview}}" hint-placeholder-val="{{ false }}">
+            <div style="flex: 1; display: flex; flex-wrap: wrap; overflow: hidden">
+              <div style="flex: 1 1 27.5rem; min-width: 0; position: relative; padding: 1.375rem; display: flex; flex-direction: column; gap: 0.875rem">
+                <span style="font-size: 1rem; color: #95A1B0">kuya-carlo / para-po · Pull requests</span>
+                <div style="display: flex; align-items: center; gap: 0.625rem; flex-wrap: wrap"><span style="font-size: 1.25rem; font-weight: 600">Add live ETA endpoint</span><span style="color: #95A1B0">#42</span></div>
+                <div style="display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; font-size: 1rem; color: #B3BDCA"><span style="padding: 0.1875rem 0.625rem; border-radius: 62.4375rem; background: #0F2A1F; color: #5EE0A0; font-weight: 500">Open</span><span><span style="color: #E7ECF2; font-weight: 500">kuya-carlo</span> wants to merge 1 commit into <code style="font-family: 'JetBrains Mono', monospace; padding: 0.0625rem 0.375rem; border-radius: 0.25rem; background: #1C2430">main</code> from <code style="font-family: 'JetBrains Mono', monospace; padding: 0.0625rem 0.375rem; border-radius: 0.25rem; background: #1C2430">feat/eta</code></span></div>
+                <div style="display: flex; gap: 0.125rem; border-bottom: 0.0625rem solid #242D3A; font-size: 1rem; overflow-x: auto"><span style="padding: 0.5rem 0.75rem; color: #E7ECF2; border-bottom: 0.125rem solid #4C9AFF; white-space: nowrap">Conversation <span style="color: #95A1B0">2</span></span><span style="padding: 0.5rem 0.75rem; color: #95A1B0; white-space: nowrap">Commits 1</span><span style="padding: 0.5rem 0.75rem; color: #95A1B0; white-space: nowrap">Checks 2</span><span style="padding: 0.5rem 0.75rem; color: #95A1B0; white-space: nowrap">Files changed 1 <span style="color: #5EE0A0">+9</span></span></div>
+                <div style="border: 0.0625rem solid #242D3A; border-radius: 0.75rem; background: #151B24; overflow: hidden">
+                  <div style="padding: 0.625rem 0.875rem; border-bottom: 0.0625rem solid #242D3A; font-size: 1rem; font-weight: 600">Checks</div>
+                  <sc-for list="{{checks}}" as="ck" hint-placeholder-count="2">
+                    <div style="display: flex; align-items: center; gap: 0.625rem; padding: 0.75rem 0.875rem; border-top: 0.0625rem solid #1C2430; font-size: 1rem">
+                      <span style="{{ck.dot}}">{{ck.mark}}</span>
+                      <span style="font-family: 'JetBrains Mono', monospace; flex: 1; min-width: 0">{{ck.name}}</span>
+                      <span style="color: #95A1B0">{{ck.note}}</span>
+                    </div>
+                  </sc-for>
+                  <sc-if value="{{showTwinBtn}}" hint-placeholder-val="{{ true }}">
+                    <div style="padding: 0.75rem 0.875rem; border-top: 0.0625rem solid #1C2430; display: flex; justify-content: flex-end"><span style="{{twinBtn}}">Open live twin</span></div>
+                  </sc-if>
+                </div>
+                <svg style="{{cursorStyle}}" width="1.375em" height="1.375em" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 8-6 2-2 6z" fill="#E7ECF2" stroke="#0C1017" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+              </div>
+              <div style="{{twinStyle}}">
+                <div style="display: flex; flex-direction: column; gap: 0.25rem"><span style="font-weight: 600">Live twin · pr-42</span><span style="font-size: 1rem; color: #95A1B0">Same image, same config, started from the prebuild.</span></div>
+                <div style="border: 0.0625rem solid #242D3A; border-radius: 0.625rem; overflow: hidden">
+                  <div style="padding: 0.375rem 0.625rem; border-bottom: 0.0625rem solid #242D3A; background: #0C1017; font-family: 'JetBrains Mono', monospace; font-size: 1rem; color: #B3BDCA">3000-pr-42.ws.your.host</div>
+                  <div style="padding: 0.875rem; background: #F7F5F0; color: #1C1F24; display: flex; flex-direction: column; gap: 0.5rem">
+                    <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600">Para Po!</span>
+                    <div style="display: flex; justify-content: space-between; padding: 0.5rem 0.625rem; border-radius: 0.5rem; background: #FFFFFF; border: 0.0625rem solid #E4DFD3; font-size: 1rem"><span>Malolos – Bulakan</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #9A3412">4 min</span></div>
+                    <div style="display: flex; justify-content: space-between; padding: 0.5rem 0.625rem; border-radius: 0.5rem; background: #FFFFFF; border: 0.0625rem solid #E4DFD3; font-size: 1rem"><span>Malolos – Hagonoy</span><span style="font-family: 'JetBrains Mono', monospace; font-weight: 600; color: #9A3412">9 min</span></div>
+                  </div>
+                </div>
+                <sc-if value="{{joined}}" hint-placeholder-val="{{ false }}">
+                  <div style="display: flex; align-items: center; gap: 0.625rem; font-size: 1rem; color: #B3BDCA"><span style="width: 1.75rem; height: 1.75rem; border-radius: 50%; background: #2D2410; color: #F5C46B; display: flex; align-items: center; justify-content: center; font-weight: 600; font-size: 1rem">SG</span>Reviewer opened the twin. Approve when ready.</div>
+                </sc-if>
+              </div>
+            </div>
+          </sc-if>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="how" style="border-top: 0.0625rem solid #242D3A; background: #10151D">
+      <div style="max-width: 75rem; margin: 0 auto; box-sizing: border-box; padding: 5rem clamp(1rem, 4vw, 2rem); display: flex; flex-wrap: wrap; gap: 2.5rem; align-items: flex-start">
+        <div style="flex: 1 1 22.5rem; display: flex; flex-direction: column; gap: 1.5rem">
+          <h2 id="how" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.75rem, 3.4vw, 2.625rem); letter-spacing: -0.02em; font-weight: 600; line-height: 1.1">How a workspace is configured</h2>
+          <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 1.25rem">
+            <li style="display: flex; flex-direction: column; gap: 0.375rem; padding-left: 1rem; border-left: 0.125rem solid #33404F"><strong>Base config, set by the admin</strong><span style="color: #B3BDCA; line-height: 1.6">Default image, machine sizes, idle timeout and network rules in <code style="font-family: 'JetBrains Mono', monospace">webforge.yml</code>. The limits stay locked.</span></li>
+            <li style="display: flex; flex-direction: column; gap: 0.375rem; padding-left: 1rem; border-left: 0.125rem solid #33404F"><strong>Your repo's devcontainer.json</strong><span style="color: #B3BDCA; line-height: 1.6">Image, features, lifecycle hooks, ports and extensions layer on top. Without one, the base image still boots.</span></li>
+            <li style="display: flex; flex-direction: column; gap: 0.375rem; padding-left: 1rem; border-left: 0.125rem solid #33404F"><strong>Your dotfiles and secrets</strong><span style="color: #B3BDCA; line-height: 1.6">Set once in Settings; every new workspace gets them.</span></li>
+          </ol>
+        </div>
+        <figure style="flex: 1 1 26.25rem; min-width: 0; margin: 0; border: 0.0625rem solid #242D3A; border-radius: 0.75rem; background: #080B10; overflow: hidden">
+          <figcaption style="padding: 0.625rem 1rem; border-bottom: 0.0625rem solid #242D3A; background: #10151D; font-size: 1rem; font-weight: 600">Resolved config for para-po</figcaption>
+          <pre style="margin: 0; padding: 1rem; font-family: 'JetBrains Mono', monospace; font-size: 1rem; line-height: 1.75; color: #B3BDCA; white-space: pre-wrap; overflow-wrap: anywhere">image: node:20-bookworm          <span style="color: #B3BDCA"># devcontainer.json</span>
+features: [go:1, github-cli:1]   <span style="color: #B3BDCA"># devcontainer.json</span>
+forwardPorts: [3000]             <span style="color: #B3BDCA"># devcontainer.json</span>
+resources: {cpu: 4, mem: 8Gi}    <span style="color: #95A1B0"># webforge.yml, locked</span>
+idleTimeout: 30m                 <span style="color: #95A1B0"># webforge.yml, locked</span>
+dotfiles: you/dotfiles           <span style="color: #F5C46B"># your settings</span></pre>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="feat" style="max-width: 75rem; margin: 0 auto; box-sizing: border-box; padding: 5rem clamp(1rem, 4vw, 2rem); display: flex; flex-direction: column; gap: 2.5rem">
+      <h2 id="feat" style="margin: 0; max-width: 40rem; font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.75rem, 3.4vw, 2.625rem); letter-spacing: -0.02em; font-weight: 600; line-height: 1.1">What every workspace gets</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.75rem 2rem">
+        <div style="display: flex; flex-direction: column; gap: 0.5rem"><span style="font-weight: 600">Works with your Git host</span><span style="color: #95A1B0; line-height: 1.6">Sign in with GitHub, GitLab, Forgejo or Gitea, cloud or self-hosted. Each workspace gets a token scoped to its own repo.</span></div>
+        <div style="display: flex; flex-direction: column; gap: 0.5rem"><span style="font-weight: 600">Real devcontainer support</span><span style="color: #95A1B0; line-height: 1.6">Built on the devcontainer spec: features, lifecycle hooks, forwarded ports, VS Code extensions.</span></div>
+        <div style="display: flex; flex-direction: column; gap: 0.5rem"><span style="font-weight: 600">Private ports by default</span><span style="color: #95A1B0; line-height: 1.6">Every port gets its own subdomain behind your login. Share with your org in one click.</span></div>
+        <div style="display: flex; flex-direction: column; gap: 0.5rem"><span style="font-weight: 600">Idle auto-stop</span><span style="color: #95A1B0; line-height: 1.6">Forgotten workspaces stop on their own, so a small home server can host a whole team.</span></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="cmp" style="border-top: 0.0625rem solid #242D3A; background: #10151D">
+      <div style="max-width: 75rem; margin: 0 auto; box-sizing: border-box; padding: 5rem clamp(1rem, 4vw, 2rem); display: flex; flex-direction: column; gap: 1.75rem">
+        <h2 id="cmp" style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.75rem, 3.4vw, 2.625rem); letter-spacing: -0.02em; font-weight: 600">Where WebForge fits</h2>
+        <div style="overflow-x: auto; border: 0.0625rem solid #242D3A; border-radius: 0.875rem; background: #151B24">
+          <table style="width: 100%; min-width: 40rem; border-collapse: collapse; font-size: 1rem">
+            <thead><tr style="text-align: left; color: #95A1B0; font-size: 1rem"><th style="padding: 0.875rem 1.25rem; font-weight: 500"><span style="position: absolute; width: 0.0625rem; height: 0.0625rem; overflow: hidden; clip: rect(0 0 0 0)">Need</span></th><th style="padding: 0.875rem; font-weight: 600; color: #B3BDCA">WebForge</th><th style="padding: 0.875rem; font-weight: 500">Hosted CDEs</th><th style="padding: 0.875rem; font-weight: 500">Local devcontainers</th></tr></thead>
+            <tbody>
+              <tr style="border-top: 0.0625rem solid #242D3A"><td style="padding: 0.875rem 1.25rem">Works with any Git host</td><td style="padding: 0.875rem">Yes</td><td style="padding: 0.875rem; color: #95A1B0">Usually one</td><td style="padding: 0.875rem; color: #95A1B0">Yes</td></tr>
+              <tr style="border-top: 0.0625rem solid #242D3A"><td style="padding: 0.875rem 1.25rem">Runs on hardware you own</td><td style="padding: 0.875rem">Yes</td><td style="padding: 0.875rem; color: #95A1B0">No</td><td style="padding: 0.875rem; color: #95A1B0">Yes, per laptop</td></tr>
+              <tr style="border-top: 0.0625rem solid #242D3A"><td style="padding: 0.875rem 1.25rem">Works from a Chromebook or lab PC</td><td style="padding: 0.875rem">Yes</td><td style="padding: 0.875rem; color: #95A1B0">Yes</td><td style="padding: 0.875rem; color: #95A1B0">No</td></tr>
+              <tr style="border-top: 0.0625rem solid #242D3A"><td style="padding: 0.875rem 1.25rem">Central limits and auto-stop</td><td style="padding: 0.875rem">Yes</td><td style="padding: 0.875rem; color: #95A1B0">Yes</td><td style="padding: 0.875rem; color: #95A1B0">No</td></tr>
+              <tr style="border-top: 0.0625rem solid #242D3A"><td style="padding: 0.875rem 1.25rem">What you pay for compute</td><td style="padding: 0.875rem">Per plan, or your own hardware</td><td style="padding: 0.875rem; color: #95A1B0">Per core-hour</td><td style="padding: 0.875rem; color: #95A1B0">Each laptop</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section style="max-width: 75rem; margin: 0 auto; box-sizing: border-box; padding: 6rem clamp(1rem, 4vw, 2rem); display: flex; flex-direction: column; align-items: center; text-align: center; gap: 1.25rem">
+      <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: clamp(1.875rem, 4vw, 3rem); letter-spacing: -0.025em; font-weight: 600">Give every developer the same environment.</h2>
+      <p style="margin: 0; color: #B3BDCA; max-width: 32.5rem; line-height: 1.6">Install WebForge on one server and give everyone the same environment in one click.</p>
+      <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem">
+        <a href="SelfHost.dc.html" style="display: inline-flex; align-items: center; min-height: 3.125rem; padding: 0 1.5rem; border-radius: 0.75rem; background: #4C9AFF; color: #04101F; font-weight: 600; text-decoration: none">Self-host it</a>
+        <a href="Education.dc.html" style="display: inline-flex; align-items: center; min-height: 3.125rem; padding: 0 1.5rem; border-radius: 0.75rem; border: 0.0625rem solid #33404F; color: #E7ECF2; text-decoration: none">For schools &amp; bootcamps</a>
+      </div>
+    </section>
+  </main>
+
+  <footer style="border-top: 0.0625rem solid #242D3A; background: #0A0D12">
+    <div style="max-width: 75rem; margin: 0 auto; box-sizing: border-box; padding: 2.5rem clamp(1rem, 4vw, 2rem); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem; font-size: 1rem">
+      <div style="display: flex; flex-direction: column; gap: 0.5rem; max-width: 21.25rem"><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 600">WebForge</span><span style="color: #95A1B0; line-height: 1.6">Cloud dev environments, hosted or on your servers. [LICENSE]. Support: <a href="mailto:support@[DOMAIN]">support@[DOMAIN]</a></span></div>
+      <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; max-width: 35rem"><a href="Docs.dc.html" style="color: #B3BDCA; text-decoration: none">Docs</a><a href="Pricing.dc.html" style="color: #B3BDCA; text-decoration: none">Pricing</a><a href="Changelog.dc.html" style="color: #B3BDCA; text-decoration: none">Changelog</a><a href="UpgradeNotes.dc.html" style="color: #B3BDCA; text-decoration: none">Upgrade notes</a><a href="Help.dc.html" style="color: #B3BDCA; text-decoration: none">Help</a><a href="Contact.dc.html" style="color: #B3BDCA; text-decoration: none">Contact</a><a href="Terms.dc.html" style="color: #B3BDCA; text-decoration: none">Terms</a><a href="Privacy.dc.html" style="color: #B3BDCA; text-decoration: none">Privacy</a><a href="[REPO URL]" style="color: #B3BDCA; text-decoration: none">Source</a></nav>
+    </div>
+  </footer>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":3348}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { t: 0, playing: true, install: false, copied: false }; }
+  componentDidMount() {
+    try {
+      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) this.setState({ playing: false, t: 85 });
+    } catch (e) {}
+    this.timer = setInterval(() => {
+      if (this.state.playing) this.setState({ t: (this.state.t + 1) % 300 });
+    }, 80);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const L = 100;
+    const t = this.state.t;
+    const ch = Math.floor(t / L);
+    const p = (t % L) / L;
+    const clamp = (x) => Math.max(0, Math.min(1, x));
+    const meta = [
+      { num: '01', title: 'Code', blurb: 'Open any repo. Toolchain and extensions come from devcontainer.json.' },
+      { num: '02', title: 'Run', blurb: 'Start the server. The port gets a private URL, previewed beside your code.' },
+      { num: '03', title: 'Review', blurb: 'Open a PR. On Team plans, reviewers get a live twin of your workspace in one click.' }
+    ];
+    const chapters = meta.map((m, i) => ({ ...m,
+      selected: i === ch ? 'true' : 'false',
+      pick: () => this.setState({ t: i * L }),
+      style: 'display:flex;flex-direction:column;gap:0.375rem;min-height:8.25rem;padding:1rem;border-radius:0.875rem;text-align:left;font:inherit;cursor:pointer;transition:background .3s,border-color .3s;background:' + (i === ch ? '#151B24' : 'transparent') + ';border:0.0625rem solid ' + (i === ch ? '#4C9AFF' : '#242D3A'),
+      numStyle: 'font-family:JetBrains Mono,monospace;font-size:1rem;color:' + (i === ch ? '#8EC2FF' : '#95A1B0'),
+      bar: 'display:block;height:0.1875rem;background:#B3BDCA;width:' + (i === ch ? Math.round(p * 100) : (i < ch ? 100 : 0)) + '%'
+    }));
+
+    const C = { kw: 'color:#E39B7B', fn: 'color:#F5C46B', str: 'color:#5EE0A0', tx: 'color:#B3BDCA', cm: 'color:#95A1B0', ty: 'color:#C4B5FD' };
+    const fixed = [
+      [['package', 'kw'], [' main', 'tx']],
+      [['', 'tx']],
+      [['func', 'kw'], [' ', 'tx'], ['main', 'fn'], ['() {', 'tx']],
+      [['\ttr := tracker.', 'tx'], ['Load', 'fn'], ['(', 'tx'], ['"data/routes.geojson"', 'str'], [')', 'tx']],
+      [['\tmux := http.', 'tx'], ['NewServeMux', 'fn'], ['()', 'tx']],
+      [['\tmux.', 'tx'], ['HandleFunc', 'fn'], ['(', 'tx'], ['"GET /api/jeeps"', 'str'], [', listJeeps(tr))', 'tx']]
+    ];
+    const typed = [
+      [['\tmux.', 'tx'], ['HandleFunc', 'fn'], ['(', 'tx'], ['"GET /api/eta"', 'str'], [', etaForStop(tr))', 'tx']],
+      [['', 'tx']],
+      [['func', 'kw'], [' ', 'tx'], ['etaForStop', 'fn'], ['(tr *tracker.', 'tx'], ['Tracker', 'ty'], [') http.', 'tx'], ['HandlerFunc', 'ty'], [' {', 'tx']],
+      [['\t', 'tx'], ['return', 'kw'], [' ', 'tx'], ['func', 'kw'], ['(w http.', 'tx'], ['ResponseWriter', 'ty'], [', r *http.', 'tx'], ['Request', 'ty'], [') {', 'tx']],
+      [['\t\tstop := r.URL.', 'tx'], ['Query', 'fn'], ['().', 'tx'], ['Get', 'fn'], ['(', 'tx'], ['"stop"', 'str'], [')', 'tx']],
+      [['\t\tjeeps := tr.', 'tx'], ['Near', 'fn'], ['(stop, ', 'tx'], ['2000', 'str'], [') ', 'tx'], ['// meters', 'cm']],
+      [['\t\tjson.', 'tx'], ['NewEncoder', 'fn'], ['(w).', 'tx'], ['Encode', 'fn'], ['(eta.', 'tx'], ['Rank', 'fn'], ['(jeeps, stop))', 'tx']],
+      [['\t}', 'tx']],
+      [['}', 'tx']]
+    ];
+    const expand = (x) => x.replace(/\t/g, '    ');
+    const total = typed.reduce((a, l) => a + l.reduce((b, s) => b + expand(s[0]).length, 0), 0);
+    const codeP = ch === 0 ? clamp((p - 0.28) / 0.42) : 1;
+    let budget = Math.floor(codeP * total);
+    const rowBase = 'display:flex;gap:0.75rem;white-space:pre;padding-right:0.75rem;';
+    const codeLines = fixed.map((l, i) => ({ n: i + 1, caret: false, row: rowBase, gutter: 'flex:none;width:0.1875rem', segs: l.map(([tx, k]) => ({ t: expand(tx), style: C[k] })) }));
+    let caretSet = false, caretLine = 6;
+    typed.forEach((l, i) => {
+      if (budget <= 0 && caretSet) return;
+      if (codeP <= 0) return;
+      const segs = [];
+      for (const [tx0, k] of l) {
+        const tx = expand(tx0);
+        if (budget <= 0) break;
+        const cut = tx.slice(0, budget);
+        budget -= cut.length;
+        segs.push({ t: cut, style: C[k] });
+      }
+      const len = l.reduce((b, s) => b + expand(s[0]).length, 0);
+      const shown = segs.reduce((b, s) => b + s.t.length, 0);
+      const caret = !caretSet && (shown < len || budget <= 0) && codeP < 1;
+      if (caret) { caretSet = true; caretLine = fixed.length + i + 1; }
+      codeLines.push({ n: fixed.length + i + 1, caret, segs, row: rowBase + 'background:rgba(61,214,140,0.08)', gutter: 'flex:none;width:0.1875rem;background:#34C98A' });
+    });
+    const addedNow = codeLines.length - fixed.length;
+    const tree = [
+      ['▾ .devcontainer', 0, ''], ['devcontainer.json', 1, ''], ['▾ cmd/server', 0, ''], ['main.go', 1, addedNow > 0 ? 'M' : '', true],
+      ['▾ internal', 0, ''], ['eta/rank.go', 1, ''], ['eta/rank_test.go', 1, ''], ['tracker/tracker.go', 1, ''], ['▸ data', 0, ''], ['go.mod', 0, ''], ['README.md', 0, '']
+    ].map(([name, d, badge, act]) => ({ name, badge,
+      row: 'display:flex;justify-content:space-between;gap:0.375rem;padding:0.1875rem 0.75rem 0.1875rem ' + ((14 + d * 14) / 16) + 'rem;' + (act ? 'background:#1C2430;color:#E7ECF2' : ''),
+      badgeStyle: 'flex:none;font-size:1rem;font-weight:600;color:#B3BDCA' }));
+    const agentAll = [
+      [0.02, { kind: 'user', text: 'Add GET /api/eta that ranks jeeps heading to a stop. Reuse tracker.Near.' }],
+      [0.1, { kind: 'tool', tool: 'Read', arg: 'cmd/server/main.go', out: '24 lines', ok: true }],
+      [0.17, { kind: 'tool', tool: 'Read', arg: 'internal/eta/rank.go', out: 'func Rank(js []Jeep, stop string) []ETA', ok: true }],
+      [0.26, { kind: 'tool', tool: 'Edit', arg: 'cmd/server/main.go', out: codeP >= 1 ? '+9 −0' : 'writing…', ok: codeP >= 1 }],
+      [0.74, { kind: 'tool', tool: 'Bash', arg: 'go test ./...', out: p >= 0.8 ? 'ok  para-po/internal/eta  0.41s' : 'running…', ok: p >= 0.8 }],
+      [0.86, { kind: 'agent', text: 'Added etaForStop and routed GET /api/eta. Tests pass. Start the server to try it.' }]
+    ];
+    const agentLog = agentAll.filter(x => ch !== 0 || p >= x[0]).map(([, m]) => ({ ...m,
+      isUser: m.kind === 'user', isTool: m.kind === 'tool', isAgent: m.kind === 'agent',
+      dot: 'flex:none;color:' + (m.ok ? '#34C98A' : '#8EC2FF'),
+      outStyle: 'padding-left:1rem;color:' + (m.ok ? '#95A1B0' : '#8EC2FF') }));
+    const working = ch === 0 && p < 0.86;
+    const termAll = [
+      [0.02, '$ go run ./cmd/server', 'color:#E7ECF2'],
+      [0.1, '2026/11/18 09:41:02 tracker: loaded routes.geojson', 'color:#B3BDCA'],
+      [0.14, '2026/11/18 09:41:02 listening on :3000', 'color:#B3BDCA'],
+      [0.22, '[webforge] port 3000 → https://3000-para-po.ws.your.host (private)', 'color:#B3BDCA'],
+      [0.42, '09:41:05 GET /api/eta?stop=bulakan 200 4.1ms', 'color:#95A1B0'],
+      [0.62, '09:41:09 GET /api/jeeps 200 2.7ms', 'color:#95A1B0'],
+      [0.82, '09:41:13 GET /api/eta?stop=bulakan 200 3.8ms', 'color:#95A1B0']
+    ];
+    const termLines = termAll.filter(x => p >= x[0]).map(x => ({ t: x[1], style: x[2] }));
+    const up = p >= 0.3;
+    const tick = Math.floor(p * 4);
+    const etas = [
+      { route: 'J2 · via Capitol', seats: '2 seats free', min: Math.max(1, 4 - tick) + ' min' },
+      { route: 'J1 · via Capitol', seats: '6 seats free', min: Math.max(1, 9 - tick) + ' min' },
+      { route: 'J3 · at terminal', seats: 'Full', min: Math.max(1, 17 - tick) + ' min' }
+    ];
+    const jx = 6 + clamp((p - 0.3) / 0.7) * 80;
+    const route = [[30, 250], [120, 205], [200, 190], [280, 120], [370, 60]];
+    const along = (u) => { const segs = route.slice(1).map((q, i) => [route.at(i), q]); const lens = segs.map(([a, b]) => Math.hypot(b[0] - a[0], b[1] - a[1])); let d = clamp(u) * lens.reduce((x, y) => x + y, 0); for (let i = 0; i < segs.length; i++) { const L = lens.at(i); const sg = segs.at(i); if (d <= L || i === segs.length - 1) { const k = L ? Math.min(1, d / L) : 0; return [sg[0][0] + (sg[1][0] - sg[0][0]) * k, sg[0][1] + (sg[1][1] - sg[0][1]) * k]; } d -= L; } return route.at(-1); };
+    const pj1 = along(0.15 + clamp((p - 0.3) / 0.7) * 0.5), pj2 = along(0.55 + clamp((p - 0.3) / 0.7) * 0.35);
+
+    const c1 = p >= 0.1, c2 = p >= 0.25;
+    const checks = [];
+    if (c1) checks.push({ mark: '✓', name: 'webforge / prebuild', note: 'Image cached', dot: 'flex:none;width:1.25rem;height:1.25rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;background:#0F2A1F;color:#5EE0A0' });
+    if (c2) checks.push({ mark: '✓', name: 'webforge / preview', note: 'Twin ready', dot: 'flex:none;width:1.25rem;height:1.25rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1rem;background:#0F2A1F;color:#5EE0A0' });
+    const clicked = p >= 0.45;
+    const mv = clamp((p - 0.25) / 0.2);
+    const k = clamp((p - 0.5) / 0.15);
+
+    const titles = [
+      { wsName: 'para-po', branch: 'feat/eta', status: 'Running', url: 'webforge.your.host/ws/para-po' },
+      { wsName: 'para-po', branch: 'feat/eta', status: 'Running', url: '3000-para-po.ws.your.host' },
+      { wsName: 'para-po', branch: 'pull/42', status: 'Twin running', url: 'git.your.host/kuya-carlo/para-po/pulls/42' }
+    ][ch];
+
+    const pop = this.state.install;
+    return { ...titles, chapters,
+      showInstall: () => this.setState({ install: true }),
+      hideInstall: () => this.setState({ install: false, copied: false }),
+      copyInstall: () => this.setState({ copied: true }),
+      copyLabel: this.state.copied ? 'Copied' : 'Copy',
+      installPop: 'position:absolute;top:100%;left:50%;z-index:3;width:max-content;max-width:min(23.75rem,90vw);padding:0.75rem 0.875rem;border-radius:0.75rem;border:0.0625rem solid #33404F;border-top:0.625rem solid transparent;background-clip:padding-box;background:#151B24;display:flex;flex-direction:column;gap:0.5rem;transform:translate(-50%,0);' + (pop ? '' : 'display:none'),
+      playing: this.state.playing, paused: !this.state.playing,
+      playLabel: this.state.playing ? 'Pause demo' : 'Play demo',
+      togglePlay: () => this.setState({ playing: !this.state.playing }),
+      isCode: ch === 0, isRun: ch === 1, isReview: ch === 2,
+      codeLines, tree, agentLog, changed: addedNow > 0 ? 1 : 0, lnNum: caretLine, crumb: codeP > 0 ? 'etaForStop' : 'main',
+      diffStat: addedNow > 0 ? '+' + addedNow + ' −0' : 'no changes',
+      agentWord: working ? 'working' : 'done',
+      agentDot: 'width:0.375rem;height:0.375rem;border-radius:50%;background:' + (working ? '#8EC2FF' : '#34C98A'),
+      termLines, waiting: !up, appUp: up, etas,
+      j1x: (pj1[0] - 11).toFixed(1), j1y: (pj1[1] - 8).toFixed(1), j1tx: pj1[0].toFixed(1), j1ty: (pj1[1] + 3.5).toFixed(1),
+      j2x: (pj2[0] - 11).toFixed(1), j2y: (pj2[1] - 8).toFixed(1), j2tx: pj2[0].toFixed(1), j2ty: (pj2[1] + 3.5).toFixed(1),
+      ago: (2 + (tick % 4)) + ' s ago',
+      jeepStyle: 'position:absolute;top:0.5rem;width:1.5rem;height:1.5rem;border-radius:0.375rem;background:#4C9AFF;border:0.1875rem solid #F7F5F0;box-sizing:border-box;transition:left .08s linear;left:calc(' + jx.toFixed(1) + '% - 0.75rem)',
+      checks, showTwinBtn: c2,
+      twinBtn: 'display:inline-flex;align-items:center;min-height:2.75rem;padding:0 0.875rem;border-radius:0.5rem;font-weight:600;font-size:1rem;transition:all .2s;' + (clicked ? 'background:#2F7FE8;color:#04101F;transform:scale(.96)' : 'background:#4C9AFF;color:#04101F'),
+      cursorStyle: 'position:absolute;pointer-events:none;transition:left .08s linear,top .08s linear;left:' + (78 - mv * 14).toFixed(1) + '%;top:' + (92 - mv * 17).toFixed(1) + '%;opacity:' + (p < 0.08 || k >= 1 ? 0 : 1),
+      twinStyle: 'flex:1 1 20rem;min-width:0;padding:1.375rem;border-left:0.0625rem solid #242D3A;background:#151B24;display:flex;flex-direction:column;gap:0.875rem;transition:none;opacity:' + k.toFixed(2) + ';transform:translateX(' + ((1 - k) * 2.5).toFixed(2) + 'rem)',
+      joined: p >= 0.75
+    };
+  }
+}
+</script>
+</body>
+</html>

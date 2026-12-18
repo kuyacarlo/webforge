@@ -1,0 +1,7 @@
+onCreateCommand running
+onCreateCommand ok
+postCreateCommand running
+postCreateCommand failed
+
+postStartCommand pending
+postStartCommand running

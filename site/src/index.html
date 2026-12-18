@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WebForge — Self-hosted cloud dev environments</title>
+<meta name="description" content="Ready-to-code dev environments in the browser, on our cloud or your own servers.">
+<meta property="og:title" content="WebForge — Self-hosted cloud dev environments">
+<meta property="og:description" content="Ready-to-code dev environments in the browser, on our cloud or your own servers.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body class="min-h-screen bg-bg font-sans text-base text-text">
+  <header class="sticky top-0 z-[2] border-b border-border bg-bg">
+    <div class="mx-auto box-border flex max-w-[75rem] flex-wrap items-center gap-x-6 gap-y-2 px-[clamp(1rem,4vw,2rem)] py-3">
+      <a href="index.html" class="flex items-center gap-2.5 text-text no-underline">
+        <svg class="h-[1.375em] w-[1.375em]" viewBox="0 0 24 24" fill="none" stroke="#4C9AFF" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 18h16"></path><path d="M6 18l2-6h8l2 6"></path><path d="M9 12V7h6v5"></path><path d="M12 4v3"></path></svg>
+        <span class="font-display text-lg font-semibold">WebForge</span>
+      </a>
+      <nav aria-label="Site" class="flex flex-wrap gap-1 text-base">
+        <a href="pricing.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Pricing</a>
+        <a href="education.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Education</a>
+        <a href="selfhost.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Self-host</a>
+        <a href="docs.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Docs</a>
+        <a href="changelog.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Changelog</a>
+      </nav>
+      <div class="ml-auto flex gap-2 text-base">
+        <a href="/login" class="inline-flex min-h-[2.75rem] items-center px-3.5 text-text no-underline">Sign in</a>
+        <a href="/signup" class="inline-flex min-h-[2.75rem] items-center rounded-[0.5625rem] bg-accent px-4 font-semibold text-on-accent no-underline">Get started</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="mx-auto box-border flex max-w-[75rem] flex-col items-center gap-6 px-[clamp(1rem,4vw,2rem)] pb-14 pt-[clamp(3.5rem,9vw,7rem)] text-center">
+      <h1 class="m-0 max-w-[66rem] font-display text-[clamp(2.5rem,5vw,3.75rem)] font-semibold leading-[1.02] tracking-[-0.035em]">Ready-to-code dev environments,<br><span>on our cloud or your servers.</span></h1>
+      <p class="m-0 max-w-[40rem] text-[clamp(1.0625rem,1.6vw,1.25rem)] leading-[1.6] text-text-2">Open any repo from GitHub, GitLab, Forgejo or Gitea in a container with an editor in the browser. Bring your devcontainer.json, or don't.</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="/signup" class="inline-flex min-h-[3.125rem] items-center rounded-xl bg-accent px-6 font-semibold text-on-accent no-underline">Get started free</a>
+        <div class="group relative inline-flex">
+          <a href="selfhost.html" aria-describedby="install-cmd" class="inline-flex min-h-[3.125rem] items-center gap-2.5 rounded-xl border border-border-strong px-6 text-text no-underline">Install on your server<svg class="h-[0.875em] w-[0.875em]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
+          <div id="install-cmd" role="tooltip" class="absolute left-1/2 top-full z-[3] hidden w-max max-w-[min(26rem,90vw)] -translate-x-1/2 flex-col gap-2 rounded-xl border border-border-strong border-t-[0.625rem] border-t-transparent bg-surface px-3.5 py-3 [background-clip:padding-box] group-hover:flex group-focus-within:flex">
+            <span class="text-left text-base text-text-3">Run on your server</span>
+            <div class="flex items-center gap-2.5">
+              <code class="min-w-0 flex-1 text-left font-mono text-base text-text [overflow-wrap:anywhere]">curl -fsSL [INSTALL URL] | sh</code>
+              <button type="button" id="install-copy" class="min-h-[2.75rem] flex-none rounded-[0.4375rem] border border-border-strong bg-bg px-2.5 text-base text-text">Copy</button>
+            </div>
+            <a href="selfhost.html" class="text-left text-base no-underline">Or use Docker Compose →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-label="Product demo" class="mx-auto box-border flex max-w-[75rem] flex-col gap-4 px-[clamp(1rem,4vw,2rem)] pb-20">
+      <div class="flex items-stretch gap-3">
+        <div id="demo-tabs" role="tablist" aria-label="Demo chapters" class="grid min-w-0 flex-1 gap-3" style="grid-template-columns:repeat(auto-fit,minmax(13.75rem,1fr))"></div>
+        <button id="demo-play" aria-label="Pause demo" class="flex h-[2.75rem] w-[2.75rem] flex-none cursor-pointer items-center justify-center self-start rounded-xl border border-border-strong bg-surface text-text"></button>
+      </div>
+
+      <div class="overflow-hidden rounded-2xl border border-border-strong bg-raised">
+        <div id="demo-bar" class="flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-border px-3.5 py-2.5 text-base"></div>
+        <div id="demo-stage" class="flex h-[32rem] flex-col overflow-hidden"></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="how" class="border-t border-border bg-raised">
+      <div class="mx-auto box-border flex max-w-[75rem] flex-wrap items-start gap-10 px-[clamp(1rem,4vw,2rem)] py-20">
+        <div class="flex min-w-0 flex-[1_1_22.5rem] flex-col gap-6">
+          <h2 id="how" class="m-0 font-display text-[clamp(1.75rem,3.4vw,2.625rem)] font-semibold leading-[1.1] tracking-[-0.02em]">How a workspace is configured</h2>
+          <ol class="m-0 flex list-none flex-col gap-5 p-0">
+            <li class="flex flex-col gap-1.5 border-l-2 border-border-strong pl-4"><strong>Base config, set by the admin</strong><span class="leading-[1.6] text-text-2">Default image, machine sizes, idle timeout and network rules in <code class="font-mono">webforge.yml</code>. The limits stay locked.</span></li>
+            <li class="flex flex-col gap-1.5 border-l-2 border-border-strong pl-4"><strong>Your repo's devcontainer.json</strong><span class="leading-[1.6] text-text-2">Image, features, lifecycle hooks, ports and extensions layer on top. Without one, the base image still boots.</span></li>
+            <li class="flex flex-col gap-1.5 border-l-2 border-border-strong pl-4"><strong>Your dotfiles and secrets</strong><span class="leading-[1.6] text-text-2">Set once in Settings; every new workspace gets them.</span></li>
+          </ol>
+        </div>
+        <figure class="m-0 min-w-0 flex-[1_1_28rem] overflow-hidden rounded-xl border border-border bg-[#080B10]">
+          <figcaption class="border-b border-border bg-raised px-4 py-2.5 text-base font-semibold">Resolved config for para-po</figcaption>
+          <pre class="m-0 p-4 font-mono text-base leading-[1.75] text-text-2 [white-space:pre-wrap] [overflow-wrap:anywhere]">image: node:20-bookworm          <span class="text-text-2"># devcontainer.json</span>
+features: [go:1, github-cli:1]   <span class="text-text-2"># devcontainer.json</span>
+forwardPorts: [3000]             <span class="text-text-2"># devcontainer.json</span>
+resources: {cpu: 4, mem: 8Gi}    <span class="text-text-3"># webforge.yml, locked</span>
+idleTimeout: 30m                 <span class="text-text-3"># webforge.yml, locked</span>
+dotfiles: you/dotfiles           <span class="text-building"># your settings</span></pre>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="feat" class="mx-auto box-border flex max-w-[75rem] flex-col gap-10 px-[clamp(1rem,4vw,2rem)] py-20">
+      <h2 id="feat" class="m-0 max-w-[40rem] font-display text-[clamp(1.75rem,3.4vw,2.625rem)] font-semibold leading-[1.1] tracking-[-0.02em]">What every workspace gets</h2>
+      <div class="grid grid-cols-[repeat(auto-fit,minmax(15rem,1fr))] gap-x-8 gap-y-7">
+        <div class="flex flex-col gap-2"><span class="font-semibold">Works with your Git host</span><span class="leading-[1.6] text-text-3">Sign in with GitHub, GitLab, Forgejo or Gitea, cloud or self-hosted. Each workspace gets a token scoped to its own repo.</span></div>
+        <div class="flex flex-col gap-2"><span class="font-semibold">Real devcontainer support</span><span class="leading-[1.6] text-text-3">Built on the devcontainer spec: features, lifecycle hooks, forwarded ports, VS Code extensions.</span></div>
+        <div class="flex flex-col gap-2"><span class="font-semibold">Private ports by default</span><span class="leading-[1.6] text-text-3">Every port gets its own subdomain behind your login. Share with your org in one click.</span></div>
+        <div class="flex flex-col gap-2"><span class="font-semibold">Idle auto-stop</span><span class="leading-[1.6] text-text-3">Forgotten workspaces stop on their own, so a small home server can host a whole team.</span></div>
+      </div>
+    </section>
+
+    <section aria-labelledby="cmp" class="border-t border-border bg-raised">
+      <div class="mx-auto box-border flex max-w-[75rem] flex-col gap-7 px-[clamp(1rem,4vw,2rem)] py-20">
+        <h2 id="cmp" class="m-0 font-display text-[clamp(1.75rem,3.4vw,2.625rem)] font-semibold tracking-[-0.02em]">Where WebForge fits</h2>
+        <div class="overflow-x-auto rounded-[0.875rem] border border-border bg-surface">
+          <table class="w-full min-w-[40rem] border-collapse text-base">
+            <thead><tr class="text-left text-base text-text-3"><th class="px-5 py-3.5 font-medium"><span class="sr-only">Need</span></th><th class="px-3.5 py-3.5 font-semibold text-text-2">WebForge</th><th class="px-3.5 py-3.5 font-medium">Hosted CDEs</th><th class="px-3.5 py-3.5 font-medium">Local devcontainers</th></tr></thead>
+            <tbody>
+              <tr class="border-t border-border"><td class="px-5 py-3.5">Works with any Git host</td><td class="px-3.5 py-3.5">Yes</td><td class="px-3.5 py-3.5 text-text-3">Usually one</td><td class="px-3.5 py-3.5 text-text-3">Yes</td></tr>
+              <tr class="border-t border-border"><td class="px-5 py-3.5">Runs on hardware you own</td><td class="px-3.5 py-3.5">Yes</td><td class="px-3.5 py-3.5 text-text-3">No</td><td class="px-3.5 py-3.5 text-text-3">Yes, per laptop</td></tr>
+              <tr class="border-t border-border"><td class="px-5 py-3.5">Works from a Chromebook or lab PC</td><td class="px-3.5 py-3.5">Yes</td><td class="px-3.5 py-3.5 text-text-3">Yes</td><td class="px-3.5 py-3.5 text-text-3">No</td></tr>
+              <tr class="border-t border-border"><td class="px-5 py-3.5">Central limits and auto-stop</td><td class="px-3.5 py-3.5">Yes</td><td class="px-3.5 py-3.5 text-text-3">Yes</td><td class="px-3.5 py-3.5 text-text-3">No</td></tr>
+              <tr class="border-t border-border"><td class="px-5 py-3.5">What you pay for compute</td><td class="px-3.5 py-3.5">Per plan, or your own hardware</td><td class="px-3.5 py-3.5 text-text-3">Per core-hour</td><td class="px-3.5 py-3.5 text-text-3">Each laptop</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="mx-auto box-border flex max-w-[75rem] flex-col items-center gap-5 px-[clamp(1rem,4vw,2rem)] py-24 text-center">
+      <h2 class="m-0 font-display text-[clamp(1.875rem,4vw,3rem)] font-semibold leading-[1.1] tracking-[-0.025em]">Give every developer the same environment.</h2>
+      <p class="m-0 max-w-[32.5rem] leading-[1.6] text-text-2">Install WebForge on one server and give everyone the same environment in one click.</p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href="selfhost.html" class="inline-flex min-h-[3.125rem] items-center rounded-xl bg-accent px-6 font-semibold text-on-accent no-underline">Self-host it</a>
+        <a href="education.html" class="inline-flex min-h-[3.125rem] items-center rounded-xl border border-border-strong px-6 text-text no-underline">For schools &amp; bootcamps</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t border-border bg-[#0A0D12]">
+    <div class="mx-auto box-border flex max-w-[75rem] flex-wrap justify-between gap-6 px-[clamp(1rem,4vw,2rem)] py-10 text-base">
+      <div class="flex max-w-[21.25rem] flex-col gap-2">
+        <span class="font-display font-semibold">WebForge</span>
+        <span class="leading-[1.6] text-text-3">Cloud dev environments, hosted or on your servers. [LICENSE]. Support: <a href="mailto:support@[DOMAIN]">support@[DOMAIN]</a></span>
+      </div>
+      <nav aria-label="Footer" class="-mt-3 flex content-start self-start max-w-[35rem] flex-wrap gap-x-6 gap-y-2.5">
+        <a href="docs.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Docs</a>
+        <a href="pricing.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Pricing</a>
+        <a href="changelog.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Changelog</a>
+        <a href="upgradenotes.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Upgrade notes</a>
+        <a href="help.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Help</a>
+        <a href="contact.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Contact</a>
+        <a href="terms.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Terms</a>
+        <a href="privacy.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Privacy</a>
+        <a href="[REPO URL]" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Source</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="site.js"></script>
+</body>
+</html>

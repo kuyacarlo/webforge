@@ -1,0 +1,30 @@
+# WebForge API + workspace proxy. %E = config dir, %S = state dir
+# (~/.local/state or /var/lib), %t = runtime dir (/run/user/<uid> or /run),
+# so %t/podman/podman.sock is the matching Podman socket either way.
+[Unit]
+Description=WebForge control plane
+Requires=webforge-postgres.service podman.socket
+After=webforge-postgres.service podman.socket
+
+[Container]
+ContainerName=webforge
+# TODO(owner): published image name is undecided. Default is a local
+# `podman build`; edit Image= or override it in a drop-in.
+Image=localhost/webforge:latest
+Network=webforge.network
+NetworkAlias=webforge
+EnvironmentFile=%E/webforge/.env
+Environment=WEBFORGE_LISTEN=:8080 WEBFORGE_DATA_DIR=/var/lib/webforge WEBFORGE_CONFIG=/etc/webforge/webforge.yml DOCKER_HOST=unix:///var/run/docker.sock
+Volume=webforge-data.volume:/var/lib/webforge
+Volume=%E/webforge/webforge.yml:/etc/webforge/webforge.yml:ro
+# Same path inside and out: the engine bind-mounts it into workspaces by host path.
+Volume=%S/webforge/runtime:%S/webforge/runtime
+Volume=%t/podman/podman.sock:/var/run/docker.sock
+# SELinux would block the engine socket otherwise.
+SecurityLabelDisable=true
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target
