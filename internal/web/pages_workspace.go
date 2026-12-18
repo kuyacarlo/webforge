@@ -127,16 +127,30 @@ func (h *Handler) workspace(w http.ResponseWriter, r *http.Request) {
 }
 
 // configLines turns the stored resolved config into "key: value  # layer" rows.
-// It accepts either a []core.ResolvedField or an object plus a field->layer map.
+// resolved_json is a storedConfig object; the display rows live in its fields
+// array. A bare []core.ResolvedField and a flat object + field->layer map are
+// also accepted for older rows and tests.
 func configLines(resolved, sources []byte) []configLine {
 	var fields []core.ResolvedField
-	if json.Unmarshal(resolved, &fields) == nil && len(fields) > 0 {
-		out := make([]configLine, 0, len(fields))
-		for _, f := range fields {
-			out = append(out, configLine{Key: f.Path, Value: f.Value, Layer: string(f.Layer), Locked: isLocked(f)})
-		}
-		return out
+	var wrapped struct {
+		Fields []core.ResolvedField `json:"fields"`
 	}
+	switch {
+	case json.Unmarshal(resolved, &fields) == nil && len(fields) > 0:
+	case json.Unmarshal(resolved, &wrapped) == nil && len(wrapped.Fields) > 0:
+		fields = wrapped.Fields
+	default:
+		return configLinesFlat(resolved, sources)
+	}
+	out := make([]configLine, 0, len(fields))
+	for _, f := range fields {
+		out = append(out, configLine{Key: f.Path, Value: f.Value, Layer: string(f.Layer), Locked: isLocked(f)})
+	}
+	return out
+}
+
+// configLinesFlat handles a flat {key: value} object plus a sources layer map.
+func configLinesFlat(resolved, sources []byte) []configLine {
 	var obj map[string]any
 	var src map[string]string
 	if json.Unmarshal(resolved, &obj) != nil {
