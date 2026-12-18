@@ -353,6 +353,22 @@ esac
 run "$ENGINE" pull docker.io/library/postgres:17-alpine
 run "$ENGINE" pull docker.io/library/caddy:2
 
+# Workspace base image: webforge.yml's defaults.image is built FROM locally.
+# Build it from images/base when missing; a published name is pulled instead.
+BASE_IMAGE=$(sed -n 's/^  image: *//p' "$CONFIG_DIR/webforge.yml" 2>/dev/null | head -1)
+BASE_IMAGE=${BASE_IMAGE:-webforge/base:bookworm}
+case "$BASE_IMAGE" in
+localhost/* | webforge/*)
+	if [ "$DRY_RUN" = 0 ] && ! "$ENGINE" image inspect "$BASE_IMAGE" >/dev/null 2>&1; then
+		if [ -f "$SRC/images/base/Containerfile" ]; then
+			run "$ENGINE" build -t "$BASE_IMAGE" -f "$SRC/images/base/Containerfile" "$SRC/images/base"
+		else
+			warn "workspace base image $BASE_IMAGE not found and no images/base/Containerfile in $SRC; workspaces will fail to build"
+		fi
+	fi
+	;;
+esac
+
 # Start the stack: Quadlet units under systemd, or compose.
 if [ "$MODE" = quadlet ]; then
 	run mkdir -p "$UNIT_DIR"

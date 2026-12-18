@@ -1,0 +1,28 @@
+# syntax=docker/dockerfile:1
+# WebForge workspace base image: the defaults.image in webforge.yml. Every
+# workspace builds FROM this via @devcontainers/cli, so it must be glibc
+# (openvscode-server's node-pty segfaults on musl) and carry the `dev` user
+# the engine runs containers as.
+#
+#   podman build -t webforge/base:bookworm images/base
+#
+# TODO(owner): published image name is undecided; localhost/webforge/base is
+# the local default until then.
+
+FROM docker.io/library/debian:bookworm-slim
+
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends \
+        ca-certificates curl git less procps sudo && \
+    rm -rf /var/lib/apt/lists/* && \
+    useradd --create-home --shell /bin/bash --uid 1000 dev && \
+    mkdir -p /workspaces && chown dev:dev /workspaces
+
+# The devcontainers CLI and features expect a conventional user home.
+ENV HOME=/home/dev
+USER dev
+WORKDIR /workspaces
+
+# Marker so install.sh and docs can identify the image.
+LABEL org.opencontainers.image.title="WebForge workspace base" \
+      org.opencontainers.image.description="Bookworm slim + dev user for WebForge workspaces"
