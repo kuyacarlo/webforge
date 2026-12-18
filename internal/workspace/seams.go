@@ -60,6 +60,9 @@ type Resolved struct {
 type DevcontainerRunner interface {
 	Build(ctx context.Context, req BuildRequest, log func(line string)) (image string, err error)
 	Up(ctx context.Context, spec core.ContainerSpec, log func(line string)) (containerID string, err error)
+	// PrebuildTag returns the shared image ref for a prebuild key and whether
+	// the engine already has it. The key is opaque to the runner.
+	PrebuildTag(ctx context.Context, key string) (tag string, exists bool, err error)
 }
 
 // BuildRequest is one image build. The repo is already cloned into Volume at
@@ -71,4 +74,7 @@ type BuildRequest struct {
 	RepoDir          string
 	BaseImage        string
 	DevcontainerJSON []byte
+	// PrebuildKey, when set, makes the build land on the shared prebuild tag
+	// for that key instead of a per-workspace image.
+	PrebuildKey string
 }

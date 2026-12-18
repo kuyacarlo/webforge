@@ -19,6 +19,8 @@ import (
 	"time"
 
 	"webforge/internal/core"
+
+	"golang.org/x/sync/singleflight"
 )
 
 var (
@@ -57,9 +59,10 @@ type Config struct {
 type Service struct {
 	cfg Config
 
-	mu     sync.Mutex
-	builds map[int64]*runningBuild
-	wg     sync.WaitGroup
+	mu        sync.Mutex
+	builds    map[int64]*runningBuild
+	wg        sync.WaitGroup
+	prebuilds singleflight.Group
 }
 
 type runningBuild struct {
@@ -179,7 +182,7 @@ func (s *Service) Create(ctx context.Context, user core.User, req core.CreateReq
 		return core.Workspace{}, err
 	}
 	s.event(ctx, ws.ID, &user.ID, "created", req.RepoFullName+"@"+req.Branch)
-	if err := s.startBuild(ctx, ws, core.StatePending); err != nil {
+	if err := s.startBuild(ctx, ws, core.StatePending, false); err != nil {
 		return core.Workspace{}, err
 	}
 	ws.State = core.StateBuilding
@@ -259,7 +262,7 @@ func (s *Service) Rebuild(ctx context.Context, user core.User, id int64) error {
 		return err
 	}
 	s.event(ctx, ws.ID, &user.ID, "rebuild", "")
-	return s.startBuild(ctx, ws, ws.State)
+	return s.startBuild(ctx, ws, ws.State, true)
 }
 
 // CancelBuild stops a running build; the workspace ends up failed.

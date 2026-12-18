@@ -193,12 +193,37 @@ type runnerAdapter struct {
 	cli cliBuilder
 	// run starts the container with these container ports published on
 	// loopback (rootless engines keep container IPs unreachable).
-	run    func(ctx context.Context, spec core.ContainerSpec, publish []int) (string, error)
-	ports  func(ctx context.Context, workspaceID int64) ([]core.Port, error)
-	tmpDir string // parent of the per-build temp folders ("" = os.TempDir)
-	prefix string // engine object prefix ("" = webforge-)
-	key    []byte // WEBFORGE_SECRET_KEY
-	apiURL string // agent heartbeat base URL, reachable from the container
+	run   func(ctx context.Context, spec core.ContainerSpec, publish []int) (string, error)
+	ports func(ctx context.Context, workspaceID int64) ([]core.Port, error)
+	// imageExists reports whether the engine has an image ref (nil = unknown,
+	// every prebuild is treated as missing and rebuilt).
+	imageExists func(ctx context.Context, ref string) (bool, error)
+	tmpDir      string // parent of the per-build temp folders ("" = os.TempDir)
+	prefix      string // engine object prefix ("" = webforge-)
+	key         []byte // WEBFORGE_SECRET_KEY
+	apiURL      string // agent heartbeat base URL, reachable from the container
+}
+
+// prebuildTag is the shared, content-addressed image ref for a prebuild key.
+func (r runnerAdapter) prebuildTag(key string) string {
+	prefix := r.prefix
+	if prefix == "" {
+		prefix = defaultPrefix
+	}
+	if len(key) > 24 {
+		key = key[:24]
+	}
+	return fmt.Sprintf("localhost/%sprebuild-%s:latest", prefix, key)
+}
+
+// PrebuildTag implements workspace.DevcontainerRunner.
+func (r runnerAdapter) PrebuildTag(ctx context.Context, key string) (string, bool, error) {
+	tag := r.prebuildTag(key)
+	if r.imageExists == nil {
+		return tag, false, nil
+	}
+	exists, err := r.imageExists(ctx, tag)
+	return tag, exists, err
 }
 
 func (r runnerAdapter) Build(ctx context.Context, req workspace.BuildRequest, log func(string)) (string, error) {
@@ -223,11 +248,16 @@ func (r runnerAdapter) Build(ctx context.Context, req workspace.BuildRequest, lo
 	if err := os.WriteFile(cfgPath, req.DevcontainerJSON, 0o600); err != nil {
 		return "", err
 	}
-	prefix := r.prefix
-	if prefix == "" {
-		prefix = defaultPrefix
+	image := ""
+	if req.PrebuildKey != "" {
+		image = r.prebuildTag(req.PrebuildKey)
+	} else {
+		prefix := r.prefix
+		if prefix == "" {
+			prefix = defaultPrefix
+		}
+		image = fmt.Sprintf("localhost/%sws-%d:latest", prefix, req.WorkspaceID)
 	}
-	image := fmt.Sprintf("localhost/%sws-%d:latest", prefix, req.WorkspaceID)
 	w := &lineWriter{log: log}
 	err = r.cli.Build(ctx, devcontainercli.BuildOpts{WorkspaceFolder: dir, ConfigPath: cfgPath, ImageName: image}, w)
 	w.flush()

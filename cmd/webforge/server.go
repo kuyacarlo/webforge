@@ -131,7 +131,8 @@ func run(ctx context.Context, getenv func(string) string, ln net.Listener) error
 		Store: st, Engine: eng, Log: blog, Hosts: hostFor,
 		Resolver: resolverAdapter{base: base},
 		Runner: runnerAdapter{cli: cli, run: publishingRun(cfg.DockerHost), ports: st.Ports, key: cfg.SecretKey, prefix: prefix,
-			apiURL: agentAPIURL(getenv, ln.Addr())},
+			imageExists: eng.ImageExists,
+			apiURL:      agentAPIURL(getenv, ln.Addr())},
 		RuntimeDir: cfg.RuntimeDir,
 		Prefix:     prefix,
 	})

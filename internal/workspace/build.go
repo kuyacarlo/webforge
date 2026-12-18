@@ -3,6 +3,8 @@ package workspace
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"slices"
@@ -15,7 +17,7 @@ import (
 
 // startBuild moves the workspace to building, records a builds row and
 // runs the step list in the background.
-func (s *Service) startBuild(ctx context.Context, ws core.Workspace, from core.State) error {
+func (s *Service) startBuild(ctx context.Context, ws core.Workspace, from core.State, forceImage bool) error {
 	s.mu.Lock()
 	busy := s.builds[ws.ID] != nil
 	s.mu.Unlock()
@@ -49,7 +51,7 @@ func (s *Service) startBuild(ctx context.Context, ws core.Workspace, from core.S
 	go func() {
 		defer s.wg.Done()
 		defer close(rb.done)
-		err := s.build(bctx, ws, &b)
+		err := s.build(bctx, ws, &b, forceImage)
 		canceled := err != nil && bctx.Err() != nil
 		cancel()
 		s.mu.Lock()
@@ -90,7 +92,7 @@ func (s *Service) finishBuild(ctx context.Context, id int64, b core.Build, err e
 
 // build runs core.BuildSteps in order. Each step is reported to the build
 // log and the builds row before it runs.
-func (s *Service) build(ctx context.Context, ws core.Workspace, b *core.Build) error {
+func (s *Service) build(ctx context.Context, ws core.Workspace, b *core.Build, forceImage bool) error {
 	log, scrub := s.logger(ws.ID)
 	step := func(name string) error {
 		if err := ctx.Err(); err != nil {
@@ -158,10 +160,7 @@ func (s *Service) build(ctx context.Context, ws core.Workspace, b *core.Build) e
 	if err := step("build image"); err != nil {
 		return err
 	}
-	image, err := s.cfg.Runner.Build(ctx, BuildRequest{
-		WorkspaceID: ws.ID, WorkspaceName: ws.Name, Volume: ws.VolumeName,
-		RepoDir: repoDir(ws), BaseImage: res.Image, DevcontainerJSON: res.DevcontainerJSON,
-	}, log)
+	image, err := s.builtImage(ctx, ws, res, forceImage, log)
 	if err != nil {
 		return fmt.Errorf("build image: %w", err)
 	}
@@ -211,6 +210,52 @@ func (s *Service) build(ctx context.Context, ws core.Workspace, b *core.Build) e
 	s.postStart(ctx, ws, cfg, cid, log)
 	log("workspace is ready")
 	return nil
+}
+
+// builtImage returns the image to run the workspace from. The image is a pure
+// function of the resolved config (the repo lives on the volume, not in the
+// image), so identical configs share one content-addressed prebuild tag:
+// first build wins, every later workspace reuses it. singleflight collapses
+// concurrent misses on the same key into one CLI build.
+func (s *Service) builtImage(ctx context.Context, ws core.Workspace, res Resolved, force bool, log func(string)) (string, error) {
+	key := prebuildKey(res)
+	v, err, _ := s.prebuilds.Do(key, func() (any, error) {
+		tag, exists, err := s.cfg.Runner.PrebuildTag(ctx, key)
+		if err != nil {
+			return "", err
+		}
+		// force (user rebuild) always rebuilds: it refreshes a prebuild whose
+		// base image tag moved upstream.
+		if exists && !force {
+			log("using prebuild " + key[:12])
+			return tag, nil
+		}
+		image, err := s.cfg.Runner.Build(ctx, BuildRequest{
+			WorkspaceID: ws.ID, WorkspaceName: ws.Name, Volume: ws.VolumeName,
+			RepoDir: repoDir(ws), BaseImage: res.Image, DevcontainerJSON: res.DevcontainerJSON,
+			PrebuildKey: key,
+		}, log)
+		if err != nil {
+			return "", err
+		}
+		return image, nil
+	})
+	if err != nil {
+		return "", err
+	}
+	return v.(string), nil
+}
+
+// prebuildKey hashes everything that changes the built image: the generated
+// devcontainer.json (which already carries merged features and settings) and
+// the base image ref. Repo content, secrets and workspace identity are not in
+// the image, so they stay out of the key.
+func prebuildKey(res Resolved) string {
+	h := sha256.New()
+	h.Write(res.DevcontainerJSON)
+	h.Write([]byte{0})
+	h.Write([]byte(res.Image))
+	return hex.EncodeToString(h.Sum(nil))
 }
 
 // connection loads the owner's Git connection and the provider's host.

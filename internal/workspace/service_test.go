@@ -6,7 +6,9 @@ import (
 	"io"
 	"slices"
 	"strings"
+	"sync"
 	"testing"
+	"time"
 
 	"webforge/internal/buildlog"
 	"webforge/internal/core"
@@ -147,7 +149,7 @@ func TestCreateRunsAllStepsInOrder(t *testing.T) {
 	}
 	// Workspace container: hardened spec from the resolved config.
 	spec := h.engine.runs[1]
-	if spec.Image != "webforge-built/"+ws.Name || spec.CPUs != 2 || spec.MemoryMB != 4096 || spec.User != "dev" ||
+	if !strings.HasPrefix(spec.Image, "webforge-prebuild/") || spec.CPUs != 2 || spec.MemoryMB != 4096 || spec.User != "dev" ||
 		spec.RuntimeDir != "/srv/webforge/runtime" || spec.Privileged || spec.Labels["webforge.workspace"] != itoa(ws.ID) ||
 		spec.Network != "webforge-"+ws.Name || spec.Volume != "webforge-"+ws.Name {
 		t.Errorf("spec = %+v", spec)
@@ -279,7 +281,7 @@ func TestStopKeepsVolumeAndStartSkipsBuild(t *testing.T) {
 		t.Error("start ran the build")
 	}
 	last := h.engine.runs[len(h.engine.runs)-1]
-	if last.Image != "webforge-built/"+ws.Name {
+	if !strings.HasPrefix(last.Image, "webforge-prebuild/") {
 		t.Errorf("start used image %q", last.Image)
 	}
 	if !strings.Contains(h.engine.execJoined(), "echo started") {
@@ -445,6 +447,70 @@ func TestResolvePreview(t *testing.T) {
 	}
 	if in := h.resolver.inputs[0]; in.DevcontainerJSON != nil || in.DevcontainerPath != "" || in.Size != "small" {
 		t.Errorf("input = %+v", in)
+	}
+}
+
+func TestPrebuildSharedAcrossWorkspaces(t *testing.T) {
+	h := newHarness(t)
+	h.createRunning(t)
+	h.createRunning(t)
+	h.svc.Wait()
+	if h.runner.buildCount() != 1 {
+		t.Fatalf("builds = %d, want 1 (second workspace should reuse the prebuild)", h.runner.buildCount())
+	}
+	imgs := map[string]bool{}
+	for _, spec := range h.engine.runs {
+		if spec.Labels["webforge.workspace"] != "" && !strings.HasSuffix(spec.Name, "-clone") {
+			imgs[spec.Image] = true
+		}
+	}
+	if len(imgs) != 1 {
+		t.Errorf("workspace images = %v, want one shared prebuild", imgs)
+	}
+}
+
+func TestPrebuildMissOnConfigChange(t *testing.T) {
+	h := newHarness(t)
+	h.createRunning(t)
+	h.resolver.devcontainerJSON = []byte(`{"image":"webforge/base:bookworm","features":["git"]}`)
+	h.createRunning(t)
+	h.svc.Wait()
+	if h.runner.buildCount() != 2 {
+		t.Fatalf("builds = %d, want 2 (changed config must miss the prebuild)", h.runner.buildCount())
+	}
+	if len(h.runner.tags) != 2 || h.runner.tags[0] == h.runner.tags[1] {
+		t.Errorf("prebuild tags = %v, want two distinct", h.runner.tags)
+	}
+}
+
+func TestPrebuildConcurrentCreatesBuildOnce(t *testing.T) {
+	h := newHarness(t)
+	gate := make(chan struct{})
+	h.runner.blockFn = func(ctx context.Context) error {
+		select {
+		case <-gate:
+			return nil
+		case <-ctx.Done():
+			return ctx.Err()
+		}
+	}
+	var wg sync.WaitGroup
+	for i := 0; i < 2; i++ {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			if _, err := h.svc.Create(context.Background(), owner, req); err != nil {
+				t.Error(err)
+			}
+		}()
+	}
+	// Let both builds reach the runner, then release.
+	time.Sleep(100 * time.Millisecond)
+	close(gate)
+	wg.Wait()
+	h.svc.Wait()
+	if h.runner.buildCount() != 1 {
+		t.Fatalf("builds = %d, want 1 (singleflight)", h.runner.buildCount())
 	}
 }
 

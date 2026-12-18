@@ -354,6 +354,9 @@ type fakeResolver struct {
 	onCreate  string
 	postStart string
 	image     string
+	// devcontainerJSON becomes Resolved.DevcontainerJSON; nil derives one
+	// from the image so different configs produce different prebuild keys.
+	devcontainerJSON []byte
 }
 
 func (r *fakeResolver) Policy(context.Context) (Policy, error) {
@@ -375,7 +378,12 @@ func (r *fakeResolver) Resolve(_ context.Context, in ResolveInput) (Resolved, er
 	if image == "" {
 		image = "webforge/base:bookworm"
 	}
+	dcJSON := r.devcontainerJSON
+	if dcJSON == nil {
+		dcJSON = []byte(`{"image":"` + image + `"}`)
+	}
 	return Resolved{
+		DevcontainerJSON: dcJSON,
 		Fields: []core.ResolvedField{
 			{Path: "image", Value: image, Layer: core.LayerPlatform},
 			{Path: "features", Value: "ghcr.io/devcontainers/features/git:1", Layer: core.LayerPlatform},
@@ -393,11 +401,31 @@ func (r *fakeResolver) Resolve(_ context.Context, in ResolveInput) (Resolved, er
 
 // fakeRunner "builds" by naming an image and starts containers on the engine.
 type fakeRunner struct {
-	engine  core.Engine
-	mu      sync.Mutex
-	builds  int
-	blockFn func(ctx context.Context) error
-	image   string // when set, Build returns this instead of a derived name
+	engine   core.Engine
+	mu       sync.Mutex
+	builds   int
+	blockFn  func(ctx context.Context) error
+	image    string          // when set, Build returns this instead of a derived name
+	prebuilt map[string]bool // prebuild tags the "engine" already has
+	tags     []string        // image tag each Build produced
+}
+
+func (r *fakeRunner) prebuildTag(key string) string {
+	if len(key) > 12 {
+		key = key[:12]
+	}
+	return "webforge-prebuild/" + key
+}
+
+// PrebuildTag implements DevcontainerRunner.
+func (r *fakeRunner) PrebuildTag(_ context.Context, key string) (string, bool, error) {
+	r.mu.Lock()
+	defer r.mu.Unlock()
+	if r.prebuilt == nil {
+		r.prebuilt = map[string]bool{}
+	}
+	tag := r.prebuildTag(key)
+	return tag, r.prebuilt[tag], nil
 }
 
 func (r *fakeRunner) Build(ctx context.Context, req BuildRequest, log func(string)) (string, error) {
@@ -413,6 +441,17 @@ func (r *fakeRunner) Build(ctx context.Context, req BuildRequest, log func(strin
 	}
 	if r.image != "" {
 		return r.image, nil
+	}
+	if req.PrebuildKey != "" {
+		tag := r.prebuildTag(req.PrebuildKey)
+		r.mu.Lock()
+		if r.prebuilt == nil {
+			r.prebuilt = map[string]bool{}
+		}
+		r.prebuilt[tag] = true
+		r.tags = append(r.tags, tag)
+		r.mu.Unlock()
+		return tag, nil
 	}
 	return "webforge-built/" + req.WorkspaceName, nil
 }

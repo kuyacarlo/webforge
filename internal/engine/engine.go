@@ -262,6 +262,18 @@ func (e *Engine) createAndStart(ctx context.Context, opts client.ContainerCreate
 	return res.ID, nil
 }
 
+// ImageExists reports whether the engine has an image with this exact ref.
+func (e *Engine) ImageExists(ctx context.Context, ref string) (bool, error) {
+	_, err := e.cli.ImageInspect(ctx, ref)
+	if err == nil {
+		return true, nil
+	}
+	if cerrdefs.IsNotFound(err) {
+		return false, nil
+	}
+	return false, fmt.Errorf("inspect image %s: %w", ref, err)
+}
+
 // ensureImage pulls ref when the engine does not have it yet.
 func (e *Engine) ensureImage(ctx context.Context, ref string) error {
 	if _, err := e.cli.ImageInspect(ctx, ref); err == nil {
