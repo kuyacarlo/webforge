@@ -1,0 +1,26 @@
+# E1 — Podman end-to-end results
+
+**Purpose**: Collect e2e suite results that drive the real webforge binary on rootless Podman.
+
+**Prerequisites** (from 00-CONTEXT.md):
+- `scripts/test-db.sh` → export WEBFORGE_TEST_DATABASE_URL
+- `DOCKER_HOST=unix:///run/user/$UID/podman/podman.sock`
+- `@devcontainers/cli` on PATH
+
+**Expected artifacts**:
+- Full e2e test output (wall-clock time, which checks failed first)
+- `done-when report` JSON from the suite
+- `webflare.log` tail + build logs (harness dumps on fatal)
+- Screenshots/DOM assertions for each passing check
+- Standard report block
+
+**Format**: Standard report block at the bottom:
+
+```
+## Report — E1
+- Evals run: <ids> — PASS/FAIL each with one-line evidence
+- New artifacts: <files written>
+- Bugs found: <id, severity, repro>
+- Unverified: <what you could not run and why>
+- Commits: <hashes>
+```

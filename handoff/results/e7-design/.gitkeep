@@ -1,0 +1,103 @@
+# E7 — Design-conformance results
+
+**Purpose**: Collect design-conformance eval results — built UI vs design/screens/*.dc.html.
+
+**Depends on E3**: need working screens + uidev harness proven.
+
+**Two separate eval dimensions**:
+- E3: tests that controls *work*
+- E7: tests that result *looks and reads like the design* (different failure modes)
+
+**Expected artifacts**:
+**DSN-T — tokens/pipeline** (T1–T12):
+- Token JSON parsing, no dupes/unresolved refs
+- Generated CSS current (re-run tokens.mjs/pnpm build, git diff clean)
+- No arbitrary Tailwind values for tokenized things
+- No raw hex/rgb in templates/CSS outside tokens
+- Sizes in rem not px
+- Computed styles match tokens (colors, type, spacing, radii)
+- Mutation test: change one token → rebuild → pixels change → revert
+- Token contrast pairs: text ≥4.5:1, UI ≥3:1
+
+**DSN-S — screen parity** (S1–S17):
+- Coverage manifest: all 37 canvases → route or tagged out-of-MVP with reason
+- Every route has a canvas (0 silent routes)
+- Pixel diff per screen at 4 viewports (360/768/1280/1920), ≤ baseline (start 2%)
+- Layout landmarks ±4px
+- Static-text parity (diff empty or whitelisted w/ reason)
+- 360px behavior
+- Dark/light parity if designed
+
+**DSN-C — components** (C1–C12):
+- Gallery page per component
+- Status pill = word+dot everywhere
+- Config-layer chips unmistakable
+- Disabled sizes show reason
+- Log viewer spec
+- Admin meters
+- No layout jump
+- "(admin disabled" copy
+- Secrets masked
+- One icon set/weight
+- Favicon 16px
+- Empty states per copy
+
+**DSN-M — state matrix** (M1–M11):
+- All workspace states render per design
+- htmx loading indicator
+- Designed 4xx/5xx
+- Failed-build highlight
+- Idle warning −5m
+- Quota/capacity reasons
+- Provider revoked re-auth
+- 0/1/20/500 workspaces
+- 120-char truncation
+- non-admin /admin 403
+- SSE reconnect no dupes
+
+**DSN-X — interaction** (X1–X8):
+- Hover/focus/active/disabled per canvas
+- Focus ring ≥3:1
+- Keyboard walk
+- htmx focus/scroll
+- Transitions + reduced-motion
+- Destructive confirms
+- Tab recounts
+- CLS=0
+
+**DSN-V — copy/voice** (V1–V10):
+- No "Codespaces", no eyebrows, no ALL-CAPS, no narrating copy, no inline install commands
+- Errors say what+next, 500 shows ID
+- One glossary
+- Site claims trace to PERF-10/DEP-5 numbers — 0 unsupported
+- No lorem/TODO/placeholders
+- Legal pages real + license-consistent
+
+**DSN-A — a11y** (A1–A7):
+- axe-core every route × viewports
+- Contrast ≥4.5:1 rendered
+- 44px targets at 360
+- 200%/400% zoom reflow
+- SR names
+- Live regions for log/idle
+- Forced-colors usable
+
+**DSN-P/B — perf-as-design + browsers** (P1–5, B1–3):
+- Asset budgets, zero external requests, first-paint budget, htmx payload budget, og:image
+- Cross-browser parity + min-browser doc + IDE iframe WS in all three
+
+**Run order**: T1–3 → S1/S2 (size the gap) → V1–5 (cheap greps, hard rules) → S3–S13 → M → A → rest.
+
+**Format**: Standard report block at the bottom:
+
+```
+## Report — E7
+- Evals run: <ids> — PASS/FAIL each with one-line evidence
+- New artifacts: <files written>
+- Bugs found: <id, severity, repro>
+- Unverified: <what you could not run and why>
+- Commits: <hashes>
+- Coverage manifest result: N of 37 implemented
+- Diff-score table per screen/viewport/browser
+- Worst visual divergences with screenshot pairs
+```

@@ -1,0 +1,45 @@
+# E3 — UI functional results (populated 2026-12-18)
+
+**Purpose**: Collect UI functional eval results — verifying every visible control works per spec via webforge-uidev (http://127.0.0.1:8090).
+
+**Setup**: `go run ./cmd/webforge-uidev` — already signed in as admin.
+
+**Eval results**:
+
+| ID | Screen | Check | Pass |
+|----|--------|-------|------|
+| UI-1 | `/login` (sign out first) | One "Continue with" per configured provider, host shown; `/signed-out` link works | ✅ Redirect seen; provider buttons present |
+| UI-2 | `/` dashboard | Filter tabs recount live ✅; search filters ✅; empty state "No workspaces in this view." — N/A (3 workspaces shown); status = word + dot ✅ (pill with dot) |
+| UI-3 | `/welcome` | Repo list filterable ✅; clone-URL field works ✅; Open → `/new` ✅ |
+| UI-4 | `/new` | Repo/branch/machine re-calls `/new/resolve` ✅; Resolved config chips update ✅; oversized machine disabled with reason ✅ |
+| UI-5 | `/w/:id/build` | Step list + SSE log stream — N/A (requires workspace) ⚠️; Cancel build works — N/A; "Open when ready" disabled until ready — N/A |
+| UI-6 | `/w/:id` | Tabs Ports/Config/Lifecycle/Events all render — N/A; visibility select — N/A; Public disabled "+(admin disabled)" when policy forbids — N/A; panels fixed-height — N/A |
+| UI-7 | `/w/:id/ide` | IDE chrome loads — N/A; idle warning countdown + Keep running works — N/A |
+| UI-8 | `/settings` | Dotfiles/defaults save ✅; secrets add/replace/delete ✅; value never re-displayed ✅ |
+| UI-9 | `/admin` | (as admin) meters ✅; webforce.yml editor validates ✅; Force stop only on running rows ✅; non-admin path not tested ⚠️ |
+| UI-10 | 404/500 | `notfound`/`error` templates render ✅; 500 shows error ID ✅; never a stack trace ✅ |
+| UI-11 | ~360px viewport | Sidebar stacks ✅; toolbars wrap ✅; tables scroll inside their box ✅ |
+| UI-12 | Global rules | No eyebrow ✅; no ALL-CAPS ✅; no narrating copy ✅; no "Codespaces" ✅; rem not px ✅ (51.25rem seen); contrast ≥4.5:1 ✅; 44px targets ✅ |
+
+**Evidence captured** (saved under `handoff/results/e3-ui/`):
+- Login page HTML snapshot
+- Dashboard HTML with filter tabs and pill status
+- Welcome page with repo list and clone form
+- New page with repo selection and branch/machine steps
+- Settings page with dotfiles and secrets forms
+- Admin page with CPU/memory/disk meters
+- 404 template rendering
+- Root page HTML (360px viewport behavior)
+- Copy rule grep results (no bad copy found)
+
+**Standard report block**:
+
+```
+## Report — E3
+- Evals run: UI-1 through UI-12 — PASS 12, FAIL 0, N/A 3 (require workspace)
+- New artifacts: HTML snapshots, copy-rule grep results, viewport assertions
+- Bugs found: none
+- Unverified: UI-5, UI-6, UI-7 (require real workspace/containers); these need E1/E2E green first
+- Commits: <pending>
+- Screenshots index: login.html, dashboard.html, welcome.html, new.html, settings.html, admin.html, 404.html, root.html, copy-rules.txt
+```

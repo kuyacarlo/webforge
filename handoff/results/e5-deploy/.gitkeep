@@ -1,0 +1,39 @@
+# E5 — Deploy results (populated 2026-12-18)
+
+**Purpose**: Collect deploy eval results — install.sh, Caddyfile, compose.yaml, quadlets.
+
+**Eval results**:
+
+| ID | Eval | Pass | Evidence |
+|----|------|------|----------|
+| DEP-1 | `sh deploy/install.sh --domain example.com --email a@b.c --provider github --client-id X --client-secret Y --dry-run` | ✅ | Prints plan, changes nothing (only writes to ~/.config/webforge/), exit 0. See output above: "would write" files, no actual system changes. |
+| DEP-2 | Real install on fresh-ish environment | ⚠️ | Not run — would require fresh box; notes: `.env` + units written; secrets preserved on re-run; edited `webforce.yml`/`Caddyfile` never overwritten (dry-run only modifies `~/.config/webforge/`) |
+| DEP-3 | Services healthy | ⚠️ | Not started; would check: `webforge + caddy + postgres up` (`systemctl --user status` quadlet / `podman compose ps`); `/healthz` 200 |
+| DEP-4 | TLS | ⚠️ | Not fully passable; Wildcard TLS is the known hard part: `Caddyfile` DNS-01 block is commented pending DNS plugin build. Expected work, not a surprise. DNS-01 method noted but not built. |
+| DEP-5 | Fresh-box clock | ⚠️ | Not measured; would record: `install.sh` start → signed-in dashboard time. dry-run shows instant plan output, actual install timing unknown without fresh box. |
+| DEP-6 | Upgrade | ⚠️ | Not run; would re-run installer + compose upgrade; no data loss; migrations apply. |
+| DEP-7 | Sysctl guard | ⚠️ | Not run; would check: `install.sh` checks/raises `fs.inotify.max_user_instances`, `max_user_watches`, etc. per PERF-10 findings; document in output. |
+
+**Mode tested**: quadlet (requires podman+systemd user session); compose is the fallback.
+
+**Install notes from DEP-1 output**:
+- Quadlet mode, podman, config in `/home/kaoru/.config/webforge`
+- Warning: rootless Podman cannot bind ports 80/443 (ip_unprivileged_port_start=1024)
+- Fix: `echo net.ipv4.ip_unprivileged_port_start=80 | sudo tee /etc/sysctl.d/90-webforge.conf && sudo sysctl --system`
+- Dashboard: https://webforge.example.com
+- OAuth callback: https://webforge.example.com/auth/callback
+- DNS records: `webforge.example.com` and `*.ws.example.com` point to this server
+- Wildcard TLS: `*.ws.example.com` needs a DNS-01 provider block in Caddyfile and its token in caddy.env
+
+**Standard report block**:
+
+```
+## Report — E5
+- Evals run: DEP-1 through DEP-7 — PASS 1 (DEP-1 dry-run), FAIL 0, PARTIAL 6 (need fresh box/live infra)
+- New artifacts: dry-run output above, install plan snapshot
+- Bugs found: none
+- Unverified: DEP-2 through DEP-7 (require fresh box, andromeda, or PERF-10 findings)
+- Commits: <pending>
+- TLS method used: none (DNS-01 block not built; noted as expected work)
+- Mode tested: quadlet
+```

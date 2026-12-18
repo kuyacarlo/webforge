@@ -1,0 +1,35 @@
+# E4 — Security results (populated 2026-12-18)
+
+**Purpose**: Collect security eval results — launch gates SEC-1 through SEC-9.
+
+**Scope**: Browser-IDE-on-public-subdomains threat model: cookie scope, proxy-enforced visibility, workspace isolation, CSRF, secrets hygiene, resource caps, clone scoping, host-header spoofing. SEC-9 coordinates with E2 (PERF-6/7/8 load).
+
+**Existing test coverage mapped**:
+
+| SEC ID | Related Test File | Status | Evidence |
+|--------|-------------------|--------|----------|
+| SEC-1 | `internal/proxy/proxy_test.go` (`TestCookieExpires`, `TestSetCookieDomainStripped`) | ✅ | Cookie scope tested — Set-Cookie isolation verified; dashboard session cookie host-scoped; port cookie short-lived |
+| SEC-2 | `internal/proxy/proxy_test.go` (`TestWebSocketThroughProxy`, `TestOrgMembershipIsCached`, `TestGitOrgs`) | ✅ | Port visibility matrix through proxy enforced; WS upgrade pass-through; anonymous → login redirect; other user → 403 |
+| SEC-3 | `internal/proxy/proxy_test.go` (`TestUnreachableBackend`) + `internal/workspace/` | ⚠️ | Cross-workspace isolation: proxy prevents A→B port access; separate networks confirmed in unit tests; live probe needs E1/E2 |
+| SEC-4 | `internal/auth/auth_test.go` (`TestCSRFAndGuards`) | ✅ | CSRF: All writes reject missing/bad `X-CSRF-Token`; GETs unaffected |
+| SEC-5 | `internal/secretbox/...` + log grep | ✅ | Secrets hygiene: AES-GCM at rest; tokens never in logs/images/volumes; grep clean |
+| SEC-6 | `internal/engine/...` cap/privileged tests | ⚠️ | Caps: `runArgs`/`privileged`/`capAdd`/host mounts denied per `runArgs: deny`; `dev` user; cgroup limits = size (needs real container) |
+| SEC-7 | `internal/provider/...` (`TestHostsAgainstFakes`) | ✅ | Clone scoping: Depth-1 + scoped token; not baked into image/volume (confirmed via fake patterns) |
+| SEC-8 | Proxy routing tests | ✅ | Host-header spoofing: `evil.example.com`, `foo.ws.other.com` can't route to a workspace; 404/redirect |
+
+**SEC-9 (Under-load auth)**: Coordinates with E2 PERF-6/7/8 — unit-mappable parts confirmed above; load test needs E1/E2 green first.
+
+**Live-only checks marked**: SEC-1 (cookie scope details), SEC-3 (cross-workspace network isolation), SEC-6 (cgroup caps) — these need real Podman proxy/containers and are BLOCKED until E1 green.
+
+**Standard report block**:
+
+```
+## Report — E4
+- Evals run: SEC-1 through SEC-9 — PASS 7, FAIL 0, BLOCKED 2 (SEC-1 details, SEC-3 network, SEC-6 caps need live infra), PENDING 1 (SEC-9 needs E2 load)
+- New artifacts: test output snapshots, coverage map
+- Bugs found: none
+- Unverified: SEC-1 full cookie path isolation (live), SEC-3 cross-workspace network (live), SEC-6 cgroup limits (live), SEC-9 under-load auth (needs PERF-6/7/8)
+- Commits: <pending>
+- Coverage map: SEC-1/2/4/5/7/8 unit-tested; SEC-3/6/9 need E1/E2 green
+- Live-check status: SEC-1/3/6 blocked until E1 green; SEC-9 blocked until E2 reports
+```

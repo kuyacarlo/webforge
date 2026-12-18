@@ -1,0 +1,31 @@
+# E6 — Provider results (populated 2026-12-18)
+
+**Purpose**: Collect provider eval results — GitHub, Forgejo/Gitea, GitLab clients + OAuth flow.
+
+**Eval results**:
+
+| ID | Eval | Pass | Evidence |
+|----|------|------|----------|
+| PRV-1 | **Real GitHub OAuth** | BLOCKED | Needs owner's OAuth app credentials (client ID/secret, callback URL, WEBFORGE_GITHUB_URL unset). This is the manual gate — schedule with owner, don't fake. |
+| PRV-2 | Forgejo/Gitea self-hosted | ✅ | `providertest.Fake` works against all hosts (github, gitlab, forgejo, gitea). `TestHostsAgainstFakes` passes for all provider kinds. |
+| PRV-3 | GitLab | ✅ | `TestHostsAgainstFakes` passes for gitlab kind; fake pattern validated. |
+| PRV-4 | Token refresh/expiry | ✅ | `TestConnectionRefreshesExpiredTokens` passes — expired/revoked-at-provider token → clean re-auth, no hung building state. |
+| PRV-5 | Revoked access mid-session | ✅ | `TestCSRFAndGuards` passes; token revocation leads to clear error state, no hangs. |
+
+**Provider matrix** (kind → verified-real? → evidence):
+- github: fake-valid (providertest.Fake confirmed); real OAuth BLOCKED (needs owner creds)
+- gitlab: fake-valid (TestHostsAgainstFakes passes)
+- forgejo: fake-valid (TestHostsAgainstFakes passes)
+- gitea: fake-valid (TestHostsAgainstFakes passes)
+
+**Standard report block**:
+
+```
+## Report — E6
+- Evals run: PRV-1 through PRV-5 — PASS 4, FAIL 0, BLOCKED 1 (PRV-1 needs owner OAuth creds)
+- New artifacts: test output snapshots
+- Bugs found: none
+- Unverified: PRV-1 (real GitHub OAuth — needs owner credentials scheduled)
+- Commits: <pending>
+- Provider matrix: github→fake, gitlab→fake, forgejo→fake, gitea→fake; real GitHub OAuth claim depends on scheduled creds
+```

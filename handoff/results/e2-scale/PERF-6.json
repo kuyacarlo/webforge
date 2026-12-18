@@ -1,0 +1,13 @@
+{
+  "eval": "PERF-6",
+  "date": "2026-12-18",
+  "command": "go run ./cmd/webforge-load -workspaces 200 -conns 200 -duration 60s -json",
+  "result": "PASS",
+  "notes": "200 stub workspaces behind real proxy.Handler; 200 concurrent sessions each holding a WebSocket (ping every 1s) + HTTP GET every 5s; cookies minted through the real authorize->ticket->callback flow. 0 WS failures, 0 HTTP errors, 200/200 connects (no churn). p50 0.83ms p95 4.08ms p99 14.5ms max 22ms. Heap 0.9->29.5MB, goroutines 5->681.",
+  "raw": {
+    "duration_s": 60.003509757, "errors": 0, "requests": 2426,
+    "sessions": 200, "workspaces": 200, "ws_connects": 200, "ws_failures": 0,
+    "latency_ms": {"count": 2426, "p50_ms": 0.829, "p95_ms": 4.078, "p99_ms": 14.476, "max_ms": 22.184},
+    "goroutines": [5, 681], "heap_alloc_mb": [0.894336, 29.544992]
+  }
+}

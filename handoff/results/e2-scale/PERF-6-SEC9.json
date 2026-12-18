@@ -1,0 +1,14 @@
+{
+  "evals": ["PERF-6", "SEC-9"],
+  "date": "2026-12-18",
+  "command": "go run ./cmd/webforge-load -workspaces 200 -conns 200 -duration 60s -neg-probes 20 -json",
+  "result": "PASS",
+  "notes": "PERF-6: 200 concurrent WS+HTTP sessions through real proxy.Handler auth flow; 0 failures, p95 2.1ms. SEC-9: 1300 unauthenticated probes during load, 0 bypasses (all 403). Harness: cmd/webforge-load.",
+  "raw": {
+    "duration_s": 60.005705077, "errors": 0, "requests": 2434,
+    "sessions": 200, "workspaces": 200, "ws_connects": 200, "ws_failures": 0,
+    "latency_ms": {"count": 2434, "p50_ms": 0.743, "p95_ms": 2.107, "p99_ms": 5.331, "max_ms": 5.963},
+    "neg_probes": {"total": 1300, "bypasses": 0},
+    "goroutines": [5, 585], "heap_alloc_mb": [0.936816, 50.172352]
+  }
+}

@@ -1,0 +1,30 @@
+# E2 — Scale results
+
+**Purpose**: Collect scale eval results — both control-plane stub harness and real-container ramp.
+
+**Two harnesses**:
+- **Control-plane load** (no real containers): stub workspaces/agent, drive proxy + API + SSE + OAuth with k6 or Go harness. Targets: 200 concurrent sessions, 200 sign-ins, 50 creates, 200 dashboards+SSE.
+- **Real-container ramp**: create real workspaces on andromeda until failure; record the ceiling and the first resource that breaks.
+
+**Expected artifacts**:
+- PERF-6: latency + RAM per conn at N=200, no drops/timeouts
+- PERF-7: sign-in concurrency results, no 5xx, no duplicate users
+- PERF-8: workspace create queue fairness, no starvation
+- PERF-9: SSE fan-out health, no goroutine/FD leak
+- PERF-10: ceiling + first-breaking limit (inotify/pids/RAM/disk)
+- PERF-11: running:registered ratio vs model
+- PERF-12: build storm protection results
+
+**Important**: Record everything under `handoff/results/e2-scale/` (numbers tables + raw logs).
+
+**Format**: Standard report block at the bottom:
+
+```
+## Report — E2
+- Evals run: <ids> — PASS/FAIL each with one-line evidence
+- New artifacts: <files written>
+- Bugs found: <id, severity, repro>
+- Unverified: <what you could not run and why>
+- Commits: <hashes>
+- Capacity table: metric, achieved N, first failure, limiting resource
+```

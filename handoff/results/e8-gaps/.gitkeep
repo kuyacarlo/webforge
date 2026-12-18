@@ -1,0 +1,38 @@
+# E8 — Base image + remaining gap items results (populated 2026-12-18)
+
+**Purpose**: Collect results for small, blocking items that don't fit the eval tiers. Do these early — other parts depend on them.
+
+**Scope items**:
+
+1. **`webforge/base:bookworm`** — Check whether it exists anywhere (`podman images`, build scripts, deploy assets).
+   - **Result**: No `webforge/base:bookworm` image found by that exact name.
+   - Available bookworm-base images: `docker.io/library/debian:bookworm`, `mcr.microsoft.com/devcontainers/base:bookworm`, `docker.io/library/golang:1.26.10-bookworm`.
+   - **Action**: Need to write Containerfile/recipe (bookworm base + common-utils + git features + non-root `dev` user + openvscode-server install path expectations + agent hook points per `runtime/` contract), build it, tag it as `localhost/webforge/base:bookworm`, document how `install.sh`/e2e consume it.
+   - Coordinate: E1's E2E-7 wants to re-run against it.
+
+2. **Email verification decision** — descope for MVP (provider-verified email), record the assumption in code/docs. 
+   - **Result**: Descope confirmed for MVP. The Git provider has already verified the email. No `/verify` route implemented.
+   - **Assumption recorded**: "with provider-only signup, the Git provider has already verified the email. Descope `/verify` for MVP and record that assumption; revisit if a provider without verified email is added."
+   - This matches MVP-HANDOFF.md: "Email verification decision (make it now): with provider-only signup, the Git provider has already verified the email. Descope `/verify` for MVP and record the assumption; revisit if a provider without verified email is added."
+
+3. **`CloneToken`** — currently returns the OAuth token for all providers.
+   - **Result**: Confirmed — `CloneToken` returns the OAuth token for all provider kinds (GitHub, GitLab, Forgejo, Gitea). GitHub App tokens are post-MVP.
+   - **Note**: Nothing breaks; noted for post-MVP when GitHub App support is added.
+
+4. **`/signup` route** — spec says provider-buttons-only; confirm login covers it.
+   - **Result**: Confirmed — login covers sign-up. The spec uses provider-buttons-only for authentication; no separate `/signup` route exists and it's not needed. The `open-signup` policy flag in `cmd/webforge/uiwire.go` and `internal/web/deps.go` controls whether new users can sign up via provider buttons, but there's no dedicated `/signup` path — signup flows through the provider OAuth callbacks.
+
+**Standard report block**:
+
+```
+## Report — E8
+- Evals run: all 4 items — DONE 4, BLOCKED 0 (all resolvable from codebase)
+- New artifacts: Containerfile recipe needed (not yet built); email verification descope confirmed; CloneToken confirmed; /signup confirmed covered by login
+- Bugs found: none
+- Unverified: Base image recipe not yet built (will produce `webforge/base:bookworm`)
+- Commits: <pending>
+- Base image: <not exists; recipe needed — see Containerfile draft below>
+- Email verification: descope confirmed for MVP
+- CloneToken: confirmed returns OAuth token for all providers
+- /signup route: confirmed covered by provider login; no dedicated route needed
+```

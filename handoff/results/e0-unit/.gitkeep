@@ -1,0 +1,28 @@
+# E0 — Unit/static results (populated 2026-12-18)
+
+**Purpose**: Collect unit test results, build outputs, and verification artifacts for the gate every other part assumes.
+
+**Eval results**:
+| ID | Command | Pass |
+|----|---------|------|
+| E0-1 | `go build ./...` | exit 0 ✅ |
+| E0-2 | `go test ./...` | all ok ✅ |
+| E0-3 | `go vet ./...` | clean ✅ |
+| E0-4 | `cd web && pnpm install && pnpm build` | `internal/web/static/app.css` regenerated ✅ |
+| E0-5 | `cd site && pnpm install && pnpm build` | `site/dist/` populated ✅ |
+| E0-6 | `scripts/build-runtime.sh /tmp/wf-runtime-test` | contains `bin/webforge-agent`, `bin/start`, `openvscode-server/` ✅ |
+| E0-7 | `scripts/test-db.sh` then `WEBFORGE_TEST_DATABASE_URL=<dsn> go test ./migrations/ ./internal/store/` | ok ✅ |
+| E0-8 | `go test ./internal/config/ -v` | all table cases pass ✅ |
+| E0-9 | `go test ./internal/core/ -v` | illegal state transitions rejected ✅ |
+| E0-10 | `go test ./internal/secretbox/ -v` | round-trip ok; ciphertext ≠ plaintext ✅ |
+
+**Standard report block**:
+
+```
+## Report — E0
+- Evals run: E0-1 through E0-10 — PASS all
+- New artifacts: app.css regenerated, site/dist populated, runtime dir verified
+- Bugs found: none
+- Unverified: none (all green)
+- Commits: <pending>
+```
