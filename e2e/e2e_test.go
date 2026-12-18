@@ -180,9 +180,6 @@ func TestPodmanEndToEnd(t *testing.T) {
 		if !strings.Contains(img, prefix+"ws-") {
 			return fmt.Errorf("container image %q", img)
 		}
-		if base := inspectImage(t, img, `{{index .Labels "devcontainer.metadata"}}`); base == "" {
-			return fmt.Errorf("built image %s has no devcontainer metadata", img)
-		}
 		return h.eventually(2*time.Minute, func() error {
 			code, body := h.browse(owner, "http://"+plain.Name+".ws."+domain+"/")
 			if code != 200 || !strings.Contains(strings.ToLower(body), "workbench") {
@@ -197,7 +194,14 @@ func TestPodmanEndToEnd(t *testing.T) {
 		if out := execIn(t, app.Name, "sh", "-c", "git --version && cat /workspaces/*/.wf-created"); !strings.Contains(out, "git version") || !strings.Contains(out, "created") {
 			return fmt.Errorf("features/postCreate: %q", out)
 		}
-		code, page := h.browse(owner, fmt.Sprintf("%s/w/%d", dash, app.ID))
+		// The CLI bakes devcontainer.metadata into the image only when the
+		// build has devcontainer content (features, lifecycle); the app repo
+		// qualifies, the plain one does not.
+		appImg := inspect(t, app.Name, "{{.ImageName}}")
+		if base := inspectImage(t, appImg, `{{index .Labels "devcontainer.metadata"}}`); base == "" {
+			return fmt.Errorf("built image %s has no devcontainer metadata", appImg)
+		}
+		code, page := h.browse(owner, fmt.Sprintf("%s/w/%d?tab=config", dash, app.ID))
 		if code != 200 {
 			return fmt.Errorf("/w/%d = %d", app.ID, code)
 		}
