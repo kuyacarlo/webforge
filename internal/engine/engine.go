@@ -274,6 +274,37 @@ func (e *Engine) ImageExists(ctx context.Context, ref string) (bool, error) {
 	return false, fmt.Errorf("inspect image %s: %w", ref, err)
 }
 
+// ImageInfo is the slice of image metadata GC needs.
+type ImageInfo struct {
+	ID      string
+	Tags    []string
+	Created time.Time
+}
+
+// Images lists every image known to the engine.
+func (e *Engine) Images(ctx context.Context) ([]ImageInfo, error) {
+	res, err := e.cli.ImageList(ctx, client.ImageListOptions{All: true})
+	if err != nil {
+		return nil, fmt.Errorf("list images: %w", err)
+	}
+	out := make([]ImageInfo, 0, len(res.Items))
+	for _, s := range res.Items {
+		out = append(out, ImageInfo{
+			ID:      s.ID,
+			Tags:    s.RepoTags,
+			Created: time.Unix(s.Created, 0),
+		})
+	}
+	return out, nil
+}
+
+// RemoveImage untags ref; the image layers go away once nothing references
+// them. Removing by tag never touches other tags on the same image.
+func (e *Engine) RemoveImage(ctx context.Context, ref string) error {
+	_, err := e.cli.ImageRemove(ctx, ref, client.ImageRemoveOptions{})
+	return ignoreNotFound(err)
+}
+
 // ensureImage pulls ref when the engine does not have it yet.
 func (e *Engine) ensureImage(ctx context.Context, ref string) error {
 	if _, err := e.cli.ImageInspect(ctx, ref); err == nil {

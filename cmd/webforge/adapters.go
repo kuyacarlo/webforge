@@ -18,6 +18,8 @@ import (
 	"webforge/internal/config"
 	"webforge/internal/config/devcontainercli"
 	"webforge/internal/core"
+	"webforge/internal/engine"
+	"webforge/internal/imagegc"
 	"webforge/internal/proxy"
 	"webforge/internal/workspace"
 )
@@ -179,6 +181,25 @@ func enginePrefix(v string) (string, error) {
 		return "", fmt.Errorf("WEBFORGE_ENGINE_PREFIX must be lowercase letters, digits, '.', '_' or '-' and end with '-'")
 	}
 	return v, nil
+}
+
+// imageGC adapts *engine.Engine to imagegc.Engine.
+type imageGC struct{ eng *engine.Engine }
+
+func (a imageGC) ListImages(ctx context.Context) ([]imagegc.Image, error) {
+	infos, err := a.eng.Images(ctx)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]imagegc.Image, len(infos))
+	for i, in := range infos {
+		out[i] = imagegc.Image{ID: in.ID, Tags: in.Tags, Created: in.Created}
+	}
+	return out, nil
+}
+
+func (a imageGC) RemoveImage(ctx context.Context, ref string) error {
+	return a.eng.RemoveImage(ctx, ref)
 }
 
 // cliBuilder is the slice of devcontainercli.Runner the build needs.

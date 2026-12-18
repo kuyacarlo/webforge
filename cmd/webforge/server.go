@@ -26,6 +26,7 @@ import (
 	"webforge/internal/core"
 	"webforge/internal/engine"
 	"webforge/internal/idle"
+	"webforge/internal/imagegc"
 	"webforge/internal/provider"
 	"webforge/internal/proxy"
 	"webforge/internal/secretbox"
@@ -147,6 +148,17 @@ func run(ctx context.Context, getenv func(string) string, ln net.Listener) error
 	bg, stopBG := context.WithCancel(ctx)
 	defer stopBG()
 	go reaper.Run(bg, 30*time.Second)
+	// Image GC: collect ws-<id> orphans and unreferenced prebuild tags daily.
+	go every(bg, 24*time.Hour, func(ctx context.Context) {
+		res, err := imagegc.Run(ctx, imageGC{eng}, st, imagegc.Options{Prefix: prefix})
+		if err != nil {
+			log.Error("image gc", "err", err)
+			return
+		}
+		if len(res.Removed) > 0 {
+			log.Info("image gc", "scanned", res.Scanned, "removed", len(res.Removed), "kept", res.Kept, "tags", res.Removed)
+		}
+	})
 	go every(bg, time.Hour, func(ctx context.Context) {
 		if _, err := st.DeleteExpiredSessions(ctx); err != nil {
 			log.Error("delete expired sessions", "err", err)

@@ -186,6 +186,51 @@ func TestRunExecAndCleanup(t *testing.T) {
 	}
 }
 
+func TestImagesAndRemoveImage(t *testing.T) {
+	e := newTestEngine(t, Options{})
+	ctx := context.Background()
+	const tag = "localhost/wftest-gc-image:latest"
+
+	// Tag the test image, then find it in the list.
+	if _, err := e.cli.ImageTag(ctx, client.ImageTagOptions{Source: testImage, Target: tag}); err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = e.RemoveImage(context.Background(), tag) })
+
+	images, err := e.Images(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	found := false
+	for _, img := range images {
+		for _, tg := range img.Tags {
+			if tg == tag {
+				found = true
+			}
+		}
+	}
+	if !found {
+		t.Fatalf("tagged image %s not in Images()", tag)
+	}
+
+	// Untag it: the image may still exist under alpine:latest, but the tag
+	// must be gone from the listing.
+	if err := e.RemoveImage(ctx, tag); err != nil {
+		t.Fatal(err)
+	}
+	images, err = e.Images(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, img := range images {
+		for _, tg := range img.Tags {
+			if tg == tag {
+				t.Fatalf("tag %s survived RemoveImage", tag)
+			}
+		}
+	}
+}
+
 func TestReadMeminfoAndCPU(t *testing.T) {
 	dir := t.TempDir()
 	os.WriteFile(filepath.Join(dir, "meminfo"), []byte("MemTotal:       2048 kB\nMemFree: 1 kB\nMemAvailable:   1024 kB\n"), 0o644)
