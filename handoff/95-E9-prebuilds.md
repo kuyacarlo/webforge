@@ -1,5 +1,7 @@
 # Part E9 — prebuilds (Codespaces-parity cold start)
 
+> **Status 2026-12-19:** PB-A implemented (`internal/workspace` `builtImage`/`prebuildKey`, `runnerAdapter.PrebuildTag`, `engine.ImageExists`) and image GC implemented (`internal/imagegc`, daily pass in `server.go`, PB-6). Remaining: PB-7 cold-start measurement on andromeda, PB-C background refresher, e2e coverage of the hit path.
+
 Read `handoff/00-CONTEXT.md` first. This is a **feature build**, not just an eval — it closes the biggest gap vs hosted dev environments: every workspace create currently pays clone + `devcontainer build`.
 
 ## Why it's tractable here

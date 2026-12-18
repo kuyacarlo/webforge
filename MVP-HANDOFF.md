@@ -123,7 +123,7 @@ Quality:
 | Full e2e on live Podman | **Green 5/5 (2026-12-18, 274s)** | Low — rerun on changes |
 | `webforge/base:bookworm` image | **Built** (`images/base/Containerfile`); install.sh builds it when missing | Low |
 | Scale: concurrency evidence | PERF-6 + SEC-9 done via `cmd/webforge-load` (200 sessions, 0 fail); PERF-7/8/9/10 pending live install | Medium |
-| Prebuilds / cold start | **PB-A implemented** (2026-12-18): content-addressed `prebuild-<sha>` tags shared across workspaces, singleflight, rebuild=force. Remaining: image GC (PB-6), refresher (PB-C), e2e proof on live Podman | Medium |
+| Prebuilds / cold start | **PB-A + image GC implemented** (2026-12-19): content-addressed `prebuild-<sha>` tags shared across workspaces, singleflight, rebuild=force, daily `internal/imagegc` pass. Remaining: refresher (PB-C), e2e proof on live Podman (PB-7 delta) | Low |
 | Email verification (`/verify`) | Not in code; spec says unverified can't create workspaces | Medium — decide now (see below) |
 | Docker Engine parity | Code supports it; e2e is Podman-only | Medium — cut claim unless E2E-2 green |
 | Wildcard TLS DNS-01 | Caddyfile block commented pending DNS plugin build | Medium |
