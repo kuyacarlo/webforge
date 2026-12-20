@@ -61,7 +61,7 @@ Security (launch gates, not optional):
 
 Quality:
 - [x] `go test ./...` passes
-- [ ] DSN-V1..V5 copy-rule greps clean; DSN-S1 coverage manifest complete (every canvas mapped or tagged out-of-MVP) — V1/V3/V9 clean, V5 edge flagged (install command on selfhost page), V2/V4 + manifest need DOM/Playwright pass
+- [x] DSN-V1..V5 copy-rule greps clean; DSN-S1 coverage manifest complete (every canvas mapped or tagged out-of-MVP) — harness `tests/design/conformance.mjs` + manifest.json: all V rules PASS (V5 whitelists selfhost install page), 36/36 canvases mapped, 13 uidev routes DOM-checked
 
 ---
 
