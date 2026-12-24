@@ -219,6 +219,9 @@ func (s *Service) build(ctx context.Context, ws core.Workspace, b *core.Build, f
 // concurrent misses on the same key into one CLI build.
 func (s *Service) builtImage(ctx context.Context, ws core.Workspace, res Resolved, force bool, log func(string)) (string, error) {
 	key := prebuildKey(res)
+	// builtByThisCall reports whether this caller ran the CLI build; the
+	// singleflight waiters reuse the image without running it.
+	builtByThisCall := false
 	v, err, _ := s.prebuilds.Do(key, func() (any, error) {
 		tag, exists, err := s.cfg.Runner.PrebuildTag(ctx, key)
 		if err != nil {
@@ -227,9 +230,9 @@ func (s *Service) builtImage(ctx context.Context, ws core.Workspace, res Resolve
 		// force (user rebuild) always rebuilds: it refreshes a prebuild whose
 		// base image tag moved upstream.
 		if exists && !force {
-			log("using prebuild " + key[:12])
 			return tag, nil
 		}
+		builtByThisCall = true
 		image, err := s.cfg.Runner.Build(ctx, BuildRequest{
 			WorkspaceID: ws.ID, WorkspaceName: ws.Name, Volume: ws.VolumeName,
 			RepoDir: repoDir(ws), BaseImage: res.Image, DevcontainerJSON: res.DevcontainerJSON,
@@ -242,6 +245,11 @@ func (s *Service) builtImage(ctx context.Context, ws core.Workspace, res Resolve
 	})
 	if err != nil {
 		return "", err
+	}
+	// Every build that did not run the CLI says why the step was instant,
+	// including waiters on another workspace's in-flight build.
+	if !builtByThisCall {
+		log("using prebuild " + key[:12])
 	}
 	return v.(string), nil
 }

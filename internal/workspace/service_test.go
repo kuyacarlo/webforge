@@ -495,13 +495,20 @@ func TestPrebuildConcurrentCreatesBuildOnce(t *testing.T) {
 		}
 	}
 	var wg sync.WaitGroup
+	var mu sync.Mutex
+	var ids []int64
 	for i := 0; i < 2; i++ {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			if _, err := h.svc.Create(context.Background(), owner, req); err != nil {
+			ws, err := h.svc.Create(context.Background(), owner, req)
+			if err != nil {
 				t.Error(err)
+				return
 			}
+			mu.Lock()
+			ids = append(ids, ws.ID)
+			mu.Unlock()
 		}()
 	}
 	// Let both builds reach the runner, then release.
@@ -511,6 +518,22 @@ func TestPrebuildConcurrentCreatesBuildOnce(t *testing.T) {
 	h.svc.Wait()
 	if h.runner.buildCount() != 1 {
 		t.Fatalf("builds = %d, want 1 (singleflight)", h.runner.buildCount())
+	}
+	// Both workspaces' logs explain the step: one ran the build, the waiter
+	// reused the prebuild the other one built.
+	built, reused := 0, 0
+	for _, id := range ids {
+		for _, ev := range h.events(id) {
+			if strings.Contains(ev.Line, "building ") {
+				built++
+			}
+			if strings.Contains(ev.Line, "using prebuild ") {
+				reused++
+			}
+		}
+	}
+	if built != 1 || reused != 1 {
+		t.Errorf("build logs: %d built and %d reused, want 1 and 1", built, reused)
 	}
 }
 
