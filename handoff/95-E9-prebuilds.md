@@ -1,6 +1,6 @@
 # Part E9 — prebuilds (Codespaces-parity cold start)
 
-> **Status 2026-12-19:** PB-A implemented (`internal/workspace` `builtImage`/`prebuildKey`, `runnerAdapter.PrebuildTag`, `engine.ImageExists`) and image GC implemented (`internal/imagegc`, daily pass in `server.go`, PB-6). Remaining: PB-7 cold-start measurement on andromeda, PB-C background refresher, e2e coverage of the hit path.
+> **Status 2026-12-25:** PB-A implemented (`internal/workspace` `builtImage`/`prebuildKey`, `runnerAdapter.PrebuildTag`, `engine.ImageExists`), image GC implemented (`internal/imagegc`, daily pass in `server.go`, PB-6), and the prebuild-hit e2e suite covers PB-1..6 (`e2e/prebuild_test.go`, results in `results/e9-prebuilds/result.md`, last run 6/6 green). Remaining: PB-7 cold-start measurement on andromeda, PB-C background refresher (PB-8).
 
 Read `handoff/00-CONTEXT.md` first. This is a **feature build**, not just an eval — it closes the biggest gap vs hosted dev environments: every workspace create currently pays clone + `devcontainer build`.
 
@@ -72,3 +72,12 @@ Prebuilds are content-addressed so stale ones are just unused images. Add `webfo
 ## Report
 
 Standard block + PB-1..8 results + measured cold-start delta (PB-7) + key-format documentation for operators debugging "why did it rebuild".
+
+### Results so far
+
+`results/e9-prebuilds/result.md` — `TestPrebuildE2E` (real binary, rootless Podman, Postgres):
+PB-1..6 green; PB-7 not verified (andromeda cold-start delta); PB-8 not built (PB-C).
+
+Key format: `localhost/<engine prefix>prebuild-<sha256[:24]>:latest`, where the hash covers the
+generated `devcontainer.json` (merged features, env, lifecycle, and the locked `--cpus/--memory`
+runArgs) plus the base image ref. Repo content, secrets, workspace/user identity are not in the key.

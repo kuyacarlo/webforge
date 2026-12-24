@@ -112,7 +112,7 @@ Quality:
 
 ### Tests
 - ~200 `func Test` across 34 files; `go test ./...` all green.
-- `e2e/e2e_test.go`: fake GitHub + real git smart-HTTP + real `@devcontainers/cli` builds on rootless Podman, driving the real binary. Gated behind `WEBFORGE_E2E=1`.
+- `e2e/e2e_test.go`: fake GitHub + real git smart-HTTP + real `@devcontainers/cli` builds on rootless Podman, driving the real binary. Gated behind `WEBFORGE_E2E=1`. `e2e/prebuild_test.go` covers the prebuild hit path PB-1..6 on the same harness (`e2e/env_test.go`).
 
 ---
 
@@ -120,10 +120,10 @@ Quality:
 
 | Area | State | Risk |
 |------|-------|------|
-| Full e2e on live Podman | **Green 5/5 (2026-12-18, 274s)** | Low — rerun on changes |
+| Full e2e on live Podman | **Green** — `TestPodmanEndToEnd` 5/5 (2026-12-25, 312s); prebuild suite PB-1..6 6/6 (57s) | Low — rerun on changes |
 | `webforge/base:bookworm` image | **Built** (`images/base/Containerfile`); install.sh builds it when missing | Low |
 | Scale: concurrency evidence | PERF-6 + SEC-9 done via `cmd/webforge-load` (200 sessions, 0 fail); PERF-7/8/9/10 pending live install | Medium |
-| Prebuilds / cold start | **PB-A + image GC implemented** (2026-12-19): content-addressed `prebuild-<sha>` tags shared across workspaces, singleflight, rebuild=force, daily `internal/imagegc` pass. Remaining: refresher (PB-C), e2e proof on live Podman (PB-7 delta) | Low |
+| Prebuilds / cold start | **PB-A + image GC + PB-1..6 e2e implemented** (2026-12-25): content-addressed `prebuild-<sha>` tags shared across workspaces, singleflight, rebuild=force, daily `internal/imagegc` pass, prebuild-hit e2e green on rootless Podman (`handoff/results/e9-prebuilds/result.md`). Remaining: refresher (PB-C), PB-7 cold-start delta on andromeda | Low |
 | Email verification (`/verify`) | Not in code; spec says unverified can't create workspaces | Medium — decide now (see below) |
 | Docker Engine parity | Code supports it; e2e is Podman-only | Medium — cut claim unless E2E-2 green |
 | Wildcard TLS DNS-01 | Caddyfile block commented pending DNS plugin build | Medium |
@@ -146,7 +146,7 @@ Quality:
 5. **Sysctls in `install.sh`** — raise/document inotify etc. per PERF-10 findings; rerun.
 6. **Real GitHub OAuth smoke (MAN-1)** — scheduled, not optional.
 7. **Deploy evals DEP-1..6**, then finish **SEC live checks** (SEC-3 two-tenant probe).
-8. **E9 prebuilds** — content-addressed image reuse (`handoff/95-E9-prebuilds.md`); closes the cold-start gap. PB-A (lazy build-once-reuse) is small; PB-C refresher + GC follow.
+8. ~~**E9 prebuilds PB-A + image GC + e2e PB-1..6**~~ — **done** (`handoff/95-E9-prebuilds.md`, `handoff/results/e9-prebuilds/result.md`). Remaining: PB-C refresher, PB-7 cold-start delta on andromeda.
 9. **DSN evals** — V1..5 greps first (cheap), then S1/S2 manifest, then screen diffs.
 10. Post-MVP: worker-node design doc, Cloud decision, License screen if revenue path.
 
