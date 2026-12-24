@@ -13,7 +13,6 @@ import (
 	"bytes"
 	"context"
 	"crypto/rand"
-	"encoding/base64"
 	"encoding/hex"
 	"encoding/json"
 	"fmt"
@@ -35,7 +34,6 @@ import (
 
 	"github.com/jackc/pgx/v5"
 
-	"webforge/internal/core"
 	"webforge/internal/provider/providertest"
 )
 
@@ -83,73 +81,16 @@ const appDevcontainer = `{
 `
 
 func TestPodmanEndToEnd(t *testing.T) {
-	if os.Getenv("WEBFORGE_E2E") != "1" {
-		t.Skip("set WEBFORGE_E2E=1 (plus WEBFORGE_TEST_DATABASE_URL and DOCKER_HOST) to run the Podman end-to-end test")
-	}
-	dockerHost := os.Getenv("DOCKER_HOST")
-	if dockerHost == "" || os.Getenv("WEBFORGE_TEST_DATABASE_URL") == "" {
-		t.Fatal("WEBFORGE_TEST_DATABASE_URL and DOCKER_HOST are required")
-	}
-	work := os.Getenv("WEBFORGE_E2E_DIR")
-	if work == "" {
-		work = t.TempDir()
-	}
-	cleanupEngine(t) // leftovers of an aborted run
-	t.Cleanup(func() { cleanupEngine(t) })
-
-	// Fixture repos on a git smart-HTTP server behind the fake GitHub.
-	fake := providertest.New(t, core.ProviderGitHub)
-	gitRoot := filepath.Join(work, "git")
-	makeRepo(t, gitRoot, "acme/app", map[string]string{"README.md": "# app\n", ".devcontainer/devcontainer.json": appDevcontainer})
-	makeRepo(t, gitRoot, "acme/plain", map[string]string{"README.md": "# plain\n"})
-	fake.Repos = []providertest.Repo{
-		{FullName: "acme/app", DefaultBranch: "main", Private: true, Branches: []string{"main"},
-			Files: map[string]string{"main:.devcontainer/devcontainer.json": appDevcontainer}},
-		{FullName: "acme/plain", DefaultBranch: "main", Private: true, Branches: []string{"main"}},
-	}
-	frontPort := serveFront(t, fake, gitRoot)
-	providerURL := fmt.Sprintf("http://%s:%d", hostAlias, frontPort)
-
-	// The host cannot resolve host.containers.internal: an HTTP proxy for the
-	// webforge process maps it to loopback, so the server and the containers
-	// use the same provider URL.
-	proxyURL := serveAliasProxy(t)
-
-	// Binary, runtime dir, config, database schema.
-	root, _ := filepath.Abs("..")
-	bin := filepath.Join(work, "webforge")
-	run(t, root, "go", "build", "-o", bin, "./cmd/webforge")
-	runtimeDir := filepath.Join(work, "runtime")
-	run(t, root, "scripts/build-runtime.sh", runtimeDir)
-	cfgPath := filepath.Join(work, "webforge.yml")
-	os.WriteFile(cfgPath, []byte(e2eConfig), 0o600)
-	dsn := freshSchema(t)
-	dataDir := filepath.Join(work, "data")
-
-	port := freePort(t)
-	key := make([]byte, 32)
-	rand.Read(key)
-	env := []string{
-		"PATH=" + os.Getenv("PATH"), "HOME=" + os.Getenv("HOME"), "XDG_RUNTIME_DIR=" + os.Getenv("XDG_RUNTIME_DIR"),
-		"WEBFORGE_DOMAIN=" + domain,
-		"WEBFORGE_LISTEN=" + fmt.Sprintf("0.0.0.0:%d", port),
-		"WEBFORGE_DATABASE_URL=" + dsn,
-		"WEBFORGE_SECRET_KEY=" + base64.StdEncoding.EncodeToString(key),
-		"WEBFORGE_DATA_DIR=" + dataDir,
-		"WEBFORGE_RUNTIME_DIR=" + runtimeDir,
-		"WEBFORGE_CONFIG=" + cfgPath,
-		"WEBFORGE_SECURE_COOKIES=false",
-		"WEBFORGE_ENGINE_PREFIX=" + prefix,
-		"WEBFORGE_GITHUB_CLIENT_ID=" + fake.ClientID,
-		"WEBFORGE_GITHUB_CLIENT_SECRET=" + fake.ClientSecret,
-		"WEBFORGE_GITHUB_URL=" + providerURL,
-		"DOCKER_HOST=" + dockerHost,
-		"HTTP_PROXY=" + proxyURL,
-	}
-	logPath := filepath.Join(work, "webforge.log")
-	startServer(t, bin, env, logPath)
-	h := newHarness(t, port, logPath, dataDir)
-	h.waitHealthy()
+	e := newE2E(t, e2eConfig, func(fake *providertest.Fake, gitRoot string) {
+		makeRepo(t, gitRoot, "acme/app", map[string]string{"README.md": "# app\n", ".devcontainer/devcontainer.json": appDevcontainer})
+		makeRepo(t, gitRoot, "acme/plain", map[string]string{"README.md": "# plain\n"})
+		fake.Repos = []providertest.Repo{
+			{FullName: "acme/app", DefaultBranch: "main", Private: true, Branches: []string{"main"},
+				Files: map[string]string{"main:.devcontainer/devcontainer.json": appDevcontainer}},
+			{FullName: "acme/plain", DefaultBranch: "main", Private: true, Branches: []string{"main"}},
+		}
+	})
+	h, fake := e.h, e.fake
 
 	owner := h.signIn(fake, "octo")
 	other := h.signIn(fake, "hubot")
@@ -177,8 +118,8 @@ func TestPodmanEndToEnd(t *testing.T) {
 	// 1. No devcontainer: the base image, and the IDE through the proxy.
 	check("no devcontainer boots on the base image and opens the IDE", func() error {
 		img := inspect(t, plain.Name, "{{.ImageName}}")
-		if !strings.Contains(img, prefix+"ws-") {
-			return fmt.Errorf("container image %q", img)
+		if !strings.Contains(img, prefix+"prebuild-") {
+			return fmt.Errorf("container image %q, want the shared prebuild tag", img)
 		}
 		return h.eventually(2*time.Minute, func() error {
 			code, body := h.browse(owner, "http://"+plain.Name+".ws."+domain+"/")
