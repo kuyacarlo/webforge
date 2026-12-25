@@ -1,0 +1,57 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.13.1
+      - name: Go build, vet and tests
+        run: |
+          go build ./...
+          go vet ./...
+          go test ./...
+      - name: Build embedded web UI
+        working-directory: web
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+      - name: Build marketing site
+        working-directory: site
+        run: |
+          pnpm install --frozen-lockfile
+          pnpm build
+      - name: Check generated assets are committed
+        run: git diff --exit-code -- internal/web/static site/dist
+
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build container image
+        run: podman build -t webforge:ci .
+      - name: Smoke check image contents
+        run: |
+          podman run --rm --entrypoint sh webforge:ci -c "
+            test -x /usr/local/bin/webforge &&
+            test -x /usr/local/bin/forge-container &&
+            test -x /opt/webforge-runtime/bin/webforge-agent &&
+            test -x /opt/webforge-runtime/bin/start &&
+            test -f /opt/webforge-runtime/openvscode-server/.webforge-version &&
+            command -v devcontainer >/dev/null &&
+            command -v docker >/dev/null
+          "
