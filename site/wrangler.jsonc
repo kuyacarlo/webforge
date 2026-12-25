@@ -1,0 +1,18 @@
+// Assets-only Cloudflare Workers static-assets config for the WebForge homepage.
+// Serves site/dist on https://webforge.kuyacarlo.dev/ (custom domain on the
+// magallanes account). Deploy from site/: wrangler deploy
+{
+  "name": "webforge",
+  "compatibility_date": "2026-12-25",
+  "account_id": "04a311dd63265e896ca15a8e8124f144",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "webforge.kuyacarlo.dev",
+      "custom_domain": true
+    }
+  ],
+  "assets": {
+    "directory": "./dist"
+  }
+}
