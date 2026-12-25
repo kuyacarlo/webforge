@@ -7,7 +7,7 @@ Self-hostable cloud dev environment for any Git host. `docs/HANDOFF.md` is the b
 - App UI: **Go `html/template` + htmx**, served by the Go binary. No Next.js. Styling via **Tailwind** (standalone CLI through pnpm), theme from `design/design-system/tokens.json`.
 - Module path `webforge`. Go 1.26. Postgres via `pgx/v5`, migrations with `goose` (embedded SQL in `migrations/`).
 - Container engine: Docker Engine API Go SDK; must work on rootless Podman's socket (`unix:///run/user/$UID/podman/podman.sock`).
-- License undecided (BSL 1.1 vs AGPL-3.0). `LICENSE` stays a placeholder.
+- License: MIT. `LICENSE` holds the MIT license text (decided 2026-12-25).
 
 ## Contracts
 
