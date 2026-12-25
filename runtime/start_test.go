@@ -66,12 +66,29 @@ func write(t *testing.T, path, body string) {
 // start runs bin/start --detach with the given extra env.
 func (r rt) start(t *testing.T, env ...string) string {
 	t.Helper()
+	outPath := filepath.Join(t.TempDir(), "start.out")
+	outFile, err := os.Create(outPath)
+	if err != nil {
+		t.Fatal(err)
+	}
 	cmd := exec.Command(filepath.Join(r.root, "bin", "start"), "--detach")
 	cmd.Env = append(os.Environ(), "WEBFORGE_STATE_DIR="+r.state, "WEBFORGE_USER=")
 	cmd.Env = append(cmd.Env, env...)
-	out, err := cmd.CombinedOutput()
-	if err != nil {
-		t.Fatalf("start: %v\n%s", err, out)
+	// Use a regular file, not a pipe: backgrounded children may keep the
+	// inherited descriptors open, and CombinedOutput would wait for EOF.
+	cmd.Stdout = outFile
+	cmd.Stderr = outFile
+	runErr := cmd.Run()
+	closeErr := outFile.Close()
+	out, readErr := os.ReadFile(outPath)
+	if runErr != nil {
+		t.Fatalf("start: %v\n%s", runErr, out)
+	}
+	if closeErr != nil {
+		t.Fatal(closeErr)
+	}
+	if readErr != nil {
+		t.Fatal(readErr)
 	}
 	return string(out)
 }

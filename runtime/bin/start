@@ -71,7 +71,7 @@ LAUNCHED=0
 if alive "$STATE/agent.pid"; then
   log "agent already running"
 else
-  as_user "exec '$ROOT/bin/webforge-agent'" >>"$STATE/agent.log" 2>&1 &
+  as_user "exec '$ROOT/bin/webforge-agent'" </dev/null >>"$STATE/agent.log" 2>&1 &
   echo $! > "$STATE/agent.pid"
   LAUNCHED=1
   log "agent started (pid $!)"
@@ -87,7 +87,7 @@ else
   [ -n "${WEBFORGE_FOLDER:-}" ] && FOLDER_ARG="--default-folder '$WEBFORGE_FOLDER'"
   as_user "unset WEBFORGE_AGENT_TOKEN WEBFORGE_IDE_TOKEN; cd \"\$HOME\" 2>/dev/null || cd /; \
 exec '$ROOT/openvscode-server/bin/openvscode-server' --host 0.0.0.0 --port $IDE_PORT \
---connection-token-file '$TOKEN_FILE' --telemetry-level off $FOLDER_ARG" >>"$STATE/ide.log" 2>&1 &
+--connection-token-file '$TOKEN_FILE' --telemetry-level off $FOLDER_ARG" </dev/null >>"$STATE/ide.log" 2>&1 &
   echo $! > "$STATE/ide.pid"
   LAUNCHED=1
   log "IDE started on port $IDE_PORT (pid $!)"
