@@ -28,32 +28,12 @@
     var state = { open: 0 };
 
     var plans = [
-      { name: "Self-hosted", who: "Run WebForge on your own server. Open source.", price: "Free", unit: "", note: "No user limit", cta: "Install now", href: "selfhost.html", lead: "Includes:",
-        items: ["Public and private repositories", "Unlimited users and workspaces", "One host with Docker", "Base config + devcontainer.json", "Community forum"] },
-      { name: "Self-hosted Business", who: "For teams that run it in production.", price: "[PRICE]", unit: "/ user / year", note: "License key, billed yearly", cta: "Start 30-day trial", href: "selfhost.html", hi: true, lead: "Everything in Self-hosted, plus:",
-        items: ["Prebuilds and live PR twins", "SSO (SAML, OIDC) and SCIM", "Audit log export", "Multi-host and Kubernetes", "Email support and LTS releases"] },
-      { name: "Self-hosted Enterprise", who: "For regulated and air-gapped environments.", price: "Custom", unit: "", note: "Annual contract", cta: "Contact sales", href: "contact.html", lead: "Everything in Business, plus:",
-        items: ["Air-gapped install bundle", "gVisor sandboxing", "Dedicated support engineer", "SLA", "Custom terms"] }
-    ];
-
-    var Y = "✓", N = "—";
-    var specs = [
-      ["g", "Workspaces"],
-      ["Repositories", "Public + private", "Public + private", "Public + private"],
-      ["Users", "Unlimited", "Per seat", "Per seat"],
-      ["Hosts", "1", "Multi-host, Kubernetes", "Multi-host, Kubernetes"],
-      ["Prebuilds and live PR twins", N, Y, Y],
-      ["g", "Security"],
-      ["SSO (SAML, OIDC) and SCIM", N, Y, Y],
-      ["Audit log export", N, Y, Y],
-      ["gVisor sandboxing", N, N, Y],
-      ["Air-gapped install bundle", N, N, Y],
-      ["g", "Support"],
-      ["Support", "Community", "Email + LTS releases", "Dedicated engineer + SLA"]
+      { name: "Self-hosted", who: "Run WebForge on your own server. Open source.", price: "Free", unit: "", note: "No user limit", cta: "Install now", href: "selfhost.html", hi: true, lead: "Includes:",
+        items: ["Public and private repositories", "Unlimited users and workspaces", "One host with Docker", "Base config + devcontainer.json", "Community forum"] }
     ];
 
     var faqs = [
-      ["Is WebForge free to run myself?", "Yes. The core is free and open source, with no user limit. Paid licenses add team and security features."],
+      ["Is WebForge free to run myself?", "Yes. The core is free and open source, with no user limit."],
       ["Which Git hosts work?", "GitHub, GitLab, Forgejo and Gitea, on their cloud services or on your own server."],
       ["What do I need to self-host it?", "One Linux server, a domain and an OAuth app on your Git host. The Self-host page walks through install, DNS and TLS."]
     ];
@@ -66,16 +46,7 @@
     }
 
     var plansEl = document.getElementById("plans");
-    var rowsEl = document.getElementById("cmp-rows");
-    var headsEl = document.getElementById("cmp-heads");
     var faqEl = document.getElementById("faq-list");
-
-    function cellClass(v, hi) {
-      var c = "px-3.5 py-3";
-      if (v === N) return c + " text-[#8A929E]" + (hi ? " bg-[#0F1A2B]" : "");
-      if (v === Y) return c + " font-semibold text-text" + (hi ? " bg-[#0F1A2B]" : "");
-      return c + " text-text" + (hi ? " bg-[#0F1A2B]" : "");
-    }
 
     function render() {
       plansEl.textContent = "";
@@ -122,35 +93,6 @@
         body.appendChild(ul);
         card.appendChild(body);
         plansEl.appendChild(card);
-      });
-
-      var cols = ["Self-hosted", "Self-hosted Business", "Self-hosted Enterprise"];
-      headsEl.textContent = "";
-      var featTh = el("th", "w-[32%] px-5 py-3.5 font-medium text-text-3");
-      featTh.appendChild(el("span", "sr-only", "Feature"));
-      headsEl.appendChild(featTh);
-      cols.forEach(function (n) {
-        headsEl.appendChild(el("th", "px-3.5 py-3.5 font-semibold", n));
-      });
-
-      rowsEl.textContent = "";
-      specs.forEach(function (r) {
-        if (r[0] === "g") {
-          var gtr = el("tr", "border-t border-border bg-raised");
-          var gth = el("th", "px-5 py-3 text-left text-base font-medium text-text-3", r[1]);
-          gth.colSpan = cols.length + 1;
-          gtr.appendChild(gth);
-          rowsEl.appendChild(gtr);
-          return;
-        }
-        var tr = el("tr", "border-t border-[#1C2430]");
-        tr.appendChild(el("td", "px-5 py-3", r[0]));
-        for (var i = 1; i < r.length; i++) {
-          var td = el("td", cellClass(r[i], i === 2));
-          td.textContent = r[i];
-          tr.appendChild(td);
-        }
-        rowsEl.appendChild(tr);
       });
 
       faqEl.textContent = "";
