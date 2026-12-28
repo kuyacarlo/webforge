@@ -117,8 +117,10 @@ func TestInstallKeepsLandingAndDashboardOnSeparatePaths(t *testing.T) {
 		t.Fatalf("static site root and dashboard path must have separate routing:\n%s", site)
 	}
 	landing := read(t, "../site/src/index.html")
-	if !strings.Contains(landing, `href="/app/login"`) || !strings.Contains(landing, `href="/app/signup"`) {
-		t.Fatalf("landing page header must enter the dashboard through /app:\n%s", landing)
+	hasDemoLink := strings.Contains(landing, `href="/app/"`) && strings.Contains(landing, `>View demo</a>`)
+	hasOldCTA := strings.Contains(landing, `href="/app/login"`) || strings.Contains(landing, `href="/app/signup"`) || strings.Contains(landing, "Read the docs")
+	if !hasDemoLink || hasOldCTA {
+		t.Fatalf("landing page must offer only View demo and link it to /app:\n%s", landing)
 	}
 }
 
