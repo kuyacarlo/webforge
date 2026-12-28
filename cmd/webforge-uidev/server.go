@@ -38,8 +38,16 @@ type app struct {
 }
 
 func newServer(logger *slog.Logger) http.Handler {
+	return newServerAt(logger, "/app")
+}
+
+func newServerAt(logger *slog.Logger, basePath string) http.Handler {
 	_, h := build(logger)
-	return h
+	prefixed, err := appPrefix(h, basePath)
+	if err != nil {
+		panic(err)
+	}
+	return prefixed
 }
 
 // build seeds the sample data and wires the UI plus the fake auth and engine routes.

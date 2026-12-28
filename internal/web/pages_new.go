@@ -62,7 +62,7 @@ func (h *Handler) welcome(w http.ResponseWriter, r *http.Request) {
 	steps := []setupStep{
 		{Label: "Connect a Git provider", Done: len(conns) > 0},
 		{Label: "Open a workspace", Done: len(wss) > 0},
-		{Label: "Add dotfiles", Done: st.DotfilesRepo != "", Optional: true, Href: "/settings#dotfiles"},
+		{Label: "Add dotfiles", Done: st.DotfilesRepo != "", Optional: true, Href: "settings#dotfiles"},
 	}
 	done := 0
 	for _, s := range steps {

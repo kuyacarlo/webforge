@@ -41,7 +41,7 @@ func TestLoadDefaults(t *testing.T) {
 	if c.DockerHost != "unix:///var/run/docker.sock" {
 		t.Errorf("docker host = %q", c.DockerHost)
 	}
-	if !c.SecureCookies || c.Scheme() != "https" || c.DashboardURL() != "https://webforge.example.com" {
+	if !c.SecureCookies || c.Scheme() != "https" || c.DashboardURL() != "https://webforge.example.com/app" {
 		t.Errorf("secure defaults: %v %q %q", c.SecureCookies, c.Scheme(), c.DashboardURL())
 	}
 	if len(c.SecretKey) != 32 {
@@ -88,7 +88,7 @@ func TestLoadOverrides(t *testing.T) {
 	if c.Listen != "127.0.0.1:9000" || c.RuntimeDir != "/srv/wf/runtime" || c.ConfigPath != seed {
 		t.Errorf("paths: %+v", c)
 	}
-	if c.SecureCookies || c.DashboardURL() != "http://dev.example.com" {
+	if c.SecureCookies || c.DashboardURL() != "http://dev.example.com/app" {
 		t.Errorf("insecure: %v %q", c.SecureCookies, c.DashboardURL())
 	}
 	got := map[core.ProviderKind]string{}

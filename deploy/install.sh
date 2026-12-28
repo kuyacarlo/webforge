@@ -12,7 +12,7 @@ usage() {
 	cat <<'EOF'
 Usage: install.sh [options]
 
-  --domain DOMAIN         apex domain; dashboard at webforge.DOMAIN, workspaces at *.ws.DOMAIN
+  --domain DOMAIN         apex domain; site at webforge.DOMAIN/, dashboard at webforge.DOMAIN/app, workspaces at *.ws.DOMAIN
   --dashboard-host HOST   dashboard host (default webforge.DOMAIN)
   --email EMAIL           ACME account email for TLS certificates
   --provider KIND         github | gitlab | forgejo | gitea (default github)
@@ -165,7 +165,7 @@ upper() { printf '%s' "$1" | tr '[:lower:]' '[:upper:]'; }
 
 # Hostnames.
 DOMAIN=$(pick "$F_DOMAIN" WEBFORGE_DOMAIN)
-ask DOMAIN "Domain (dashboard at webforge.<domain>)"
+ask DOMAIN "Domain (public site at webforge.<domain>/, dashboard at webforge.<domain>/app)"
 DOMAIN=$(lower "$DOMAIN")
 [ -n "$DOMAIN" ] || die "--domain is required"
 printf '%s' "$DOMAIN" | grep -Eq '^([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z][a-z0-9-]{0,61}[a-z0-9]$' ||
@@ -200,7 +200,7 @@ CLIENT_ID=$(pick "$F_ID" "WEBFORGE_${PK}_CLIENT_ID")
 CLIENT_SECRET=$(pick "$F_SECRET" "WEBFORGE_${PK}_CLIENT_SECRET")
 PROVIDER_URL=$(pick "$F_URL" "WEBFORGE_${PK}_URL")
 if [ -z "$CLIENT_ID" ] || [ -z "$CLIENT_SECRET" ]; then
-	say "Create a $PROVIDER OAuth app with callback URL https://$DASH/auth/callback"
+	say "Create a $PROVIDER OAuth app with callback URL https://$DASH/app/auth/callback"
 fi
 ask CLIENT_ID "$PROVIDER OAuth client id"
 ask CLIENT_SECRET "$PROVIDER OAuth client secret" 1
@@ -412,8 +412,8 @@ fi
 cat <<EOF
 
 Done.
-  Dashboard:       https://$DASH
-  OAuth callback:  https://$DASH/auth/callback
+  Dashboard:       https://$DASH/app
+  OAuth callback:  https://$DASH/app/auth/callback
   DNS records:     $DASH and *.ws.$DOMAIN point to this server
   Wildcard TLS:    *.ws.$DOMAIN needs a DNS-01 provider block in $CONFIG_DIR/Caddyfile
                    and its token in $CADDY_ENV

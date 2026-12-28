@@ -3,7 +3,7 @@
   {{template "sidebar" .}}
   <main class="{{template "app-main-class"}}">
     <header><h1 class="title">New workspace</h1></header>
-    <form id="new-form" method="post" action="/new" class="flex flex-wrap gap-6 items-start">
+    <form id="new-form" method="post" action="new" class="flex flex-wrap gap-6 items-start">
       {{template "csrf" .CSRF}}
       <div class="flex-[3_1_32.5rem] min-w-0 flex flex-col gap-5">
         <section aria-labelledby="s-repo" class="p-5 card flex flex-col gap-3.5">
@@ -11,7 +11,7 @@
           <label class="flex items-center gap-2 min-h-11 px-3 border border-border-strong rounded-md bg-bg text-text-3">
             {{template "search-icon"}}<span class="sr-only">Search repositories</span>
             <input type="search" name="q" value="{{.D.Q}}" placeholder="Search your repos or paste a clone URL" autocomplete="off"
-              hx-get="/new/repos" hx-trigger="input changed delay:250ms, search" hx-include="#new-form" hx-target="#repo-list" hx-swap="outerHTML"
+              hx-get="/app/new/repos" hx-trigger="input changed delay:250ms, search" hx-include="#new-form" hx-target="#repo-list" hx-swap="outerHTML"
               class="flex-1 min-w-0 bg-transparent border-0 outline-none text-text font-[inherit] placeholder:text-text-3">
           </label>
           {{template "repo-list" .}}
@@ -25,7 +25,7 @@
             <span class="text-text-3">Limits set by your admin. Platform config always wins here.</span>
           </div>
           <div role="radiogroup" aria-label="Machine size" class="grid grid-cols-[repeat(auto-fit,minmax(9.5rem,1fr))] gap-2.5"
-            hx-get="/new/resolve" hx-trigger="change" hx-include="#new-form" hx-target="#branch-section" hx-swap="outerHTML">
+            hx-get="/app/new/resolve" hx-trigger="change" hx-include="#new-form" hx-target="#branch-section" hx-swap="outerHTML">
             {{range .D.Machines}}
             <label class="radio-card flex-col items-start gap-1 min-h-22 p-3.5">
               <input type="radio" name="size" value="{{.Key}}" class="sr-only" {{if .Checked}}checked{{end}} {{if .Disabled}}disabled{{end}}>
@@ -45,7 +45,7 @@
 
 {{define "repo-list"}}
 <div id="repo-list" role="radiogroup" aria-label="Repository" class="flex flex-col gap-1.5"
-  hx-get="/new/resolve" hx-trigger="change" hx-include="#new-form" hx-vals='{"repo_changed": "1"}' hx-target="#branch-section" hx-swap="outerHTML">
+  hx-get="/app/new/resolve" hx-trigger="change" hx-include="#new-form" hx-vals='{"repo_changed": "1"}' hx-target="#branch-section" hx-swap="outerHTML">
   {{range .D.Repos}}{{$key := printf "%d:%s" .ProviderID .FullName}}
   <label class="radio-card items-center justify-between gap-3 min-h-14 py-2.5 px-3.5">
     <input type="radio" name="repo" value="{{$key}}" class="sr-only" {{if eq $key $.D.RepoKey}}checked{{end}}>
@@ -65,7 +65,7 @@
   <div class="flex-[1_1_13.75rem] flex flex-col gap-1.5">
     <label for="branch" class="label">Branch</label>
     <select id="branch" name="branch" class="field"
-      hx-get="/new/resolve" hx-trigger="change" hx-include="#new-form" hx-target="#branch-section" hx-swap="outerHTML">
+      hx-get="/app/new/resolve" hx-trigger="change" hx-include="#new-form" hx-target="#branch-section" hx-swap="outerHTML">
       {{range .D.Branches}}<option {{if eq . $.D.Branch}}selected{{end}}>{{.}}</option>{{end}}
     </select>
   </div>
@@ -108,7 +108,7 @@
   {{if and .D.HasRepo (not .D.Repo.Devcontainer)}}<p class="banner bg-surface-hover text-text-2">No devcontainer.json in this repo, so it boots on the instance base image. You can add one later and rebuild.</p>{{end}}
   <div class="flex gap-2.5 flex-wrap mt-1">
     <button type="submit" class="btn btn-primary flex-[1_1_auto] min-h-11.5" {{if not .D.HasRepo}}disabled{{end}}>Create workspace</button>
-    <a href="/" class="btn font-normal min-h-11.5 px-4.5">Cancel</a>
+    <a href="" class="btn font-normal min-h-11.5 px-4.5">Cancel</a>
   </div>
 </section>
 {{end}}

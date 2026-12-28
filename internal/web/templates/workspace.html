@@ -8,11 +8,11 @@
         <span class="mono text-text-3 [overflow-wrap:anywhere]">{{$w.RepoFullName}} · {{$w.Branch}}{{if $w.CommitSHA}} @ {{shortSHA $w.CommitSHA}}{{end}}{{if .D.Uptime}} · {{.D.Uptime}}{{end}}</span>
       </div>
       <div class="flex flex-wrap gap-2">
-        {{if eq $w.State "running"}}<a href="/w/{{$w.ID}}/ide" class="btn btn-primary px-4.5">Open in browser</a>
-        <form method="post" action="/w/{{$w.ID}}/stop">{{template "csrf" .CSRF}}<button class="btn font-normal">Stop</button></form>
-        {{else if or (eq $w.State "stopped") (eq $w.State "failed")}}<form method="post" action="/w/{{$w.ID}}/start">{{template "csrf" .CSRF}}<button class="btn btn-primary px-4.5">Start</button></form>
-        {{else if or (eq $w.State "building") (eq $w.State "pending")}}<a href="/w/{{$w.ID}}/build" class="btn btn-primary px-4.5">View build</a>{{end}}
-        {{if or (eq $w.State "running") (eq $w.State "stopped") (eq $w.State "failed")}}<form method="post" action="/w/{{$w.ID}}/rebuild">{{template "csrf" .CSRF}}<button class="btn font-normal">Rebuild</button></form>{{end}}
+        {{if eq $w.State "running"}}<a href="w/{{$w.ID}}/ide" class="btn btn-primary px-4.5">Open in browser</a>
+        <form method="post" action="w/{{$w.ID}}/stop">{{template "csrf" .CSRF}}<button class="btn font-normal">Stop</button></form>
+        {{else if or (eq $w.State "stopped") (eq $w.State "failed")}}<form method="post" action="w/{{$w.ID}}/start">{{template "csrf" .CSRF}}<button class="btn btn-primary px-4.5">Start</button></form>
+        {{else if or (eq $w.State "building") (eq $w.State "pending")}}<a href="w/{{$w.ID}}/build" class="btn btn-primary px-4.5">View build</a>{{end}}
+        {{if or (eq $w.State "running") (eq $w.State "stopped") (eq $w.State "failed")}}<form method="post" action="w/{{$w.ID}}/rebuild">{{template "csrf" .CSRF}}<button class="btn font-normal">Rebuild</button></form>{{end}}
         {{if ne $w.State "deleting"}}<button type="button" class="btn btn-danger font-normal min-[50rem]:ml-3" data-open-dialog="del-dlg">Delete</button>{{end}}
       </div>
     </header>
@@ -27,7 +27,7 @@
 
     <div id="ws-tabs-region" class="flex flex-col gap-6">
       <div role="tablist" aria-label="Workspace sections" class="tabbar">
-        {{range .D.Tabs}}<a role="tab" href="{{.Href}}" aria-selected="{{.Selected}}" class="tab" hx-get="{{.Href}}" hx-target="#ws-tabs-region" hx-select="#ws-tabs-region" hx-swap="outerHTML" hx-push-url="true">{{.Label}}</a>{{end}}
+        {{range .D.Tabs}}<a role="tab" href="{{.Href}}" aria-selected="{{.Selected}}" class="tab" hx-get="/app/{{.Href}}" hx-target="#ws-tabs-region" hx-select="#ws-tabs-region" hx-swap="outerHTML" hx-push-url="true">{{.Label}}</a>{{end}}
       </div>
 
       {{if eq .D.Tab "ports"}}
@@ -43,7 +43,7 @@
                 <td class="st-main p-3">{{or .Label "Detected"}}</td>
                 <td class="st-full p-3 mono [overflow-wrap:anywhere]">{{if .URL}}<a href="{{.URL}}" target="_blank" rel="noopener" class="text-link">{{trimScheme .URL}}</a>{{else}}<span class="text-text-3">Not exposed</span>{{end}}</td>
                 <td class="st-act p-3">
-                  <form method="post" action="/w/{{$w.ID}}/ports/{{.Port.Port}}" hx-post="/w/{{$w.ID}}/ports/{{.Port.Port}}" hx-trigger="change" hx-swap="none">{{template "csrf" $.CSRF}}
+                  <form method="post" action="w/{{$w.ID}}/ports/{{.Port.Port}}" hx-post="/app/w/{{$w.ID}}/ports/{{.Port.Port}}" hx-trigger="change" hx-swap="none">{{template "csrf" $.CSRF}}
                     <label for="vis-{{.Port.Port}}" class="sr-only">Visibility for port {{.Port.Port}}</label>
                     <select id="vis-{{.Port.Port}}" name="visibility" class="field rounded-sm px-2.5">
                       <option value="private" {{if eq .Visibility "private"}}selected{{end}}>Private</option>
@@ -94,7 +94,7 @@
 </div>
 
 <dialog id="del-dlg" aria-labelledby="del-title" class="m-auto w-[min(28rem,calc(100vw-2rem))] p-0 rounded-lg border border-border-strong bg-surface text-text backdrop:bg-bg/80">
-  <form method="post" action="/w/{{$w.ID}}/delete" class="p-5 flex flex-col gap-4">{{template "csrf" .CSRF}}
+  <form method="post" action="w/{{$w.ID}}/delete" class="p-5 flex flex-col gap-4">{{template "csrf" .CSRF}}
     <h2 id="del-title" class="m-0 text-lg font-semibold">Delete {{$w.Name}}?</h2>
     <p class="m-0 text-text-2 leading-normal">This removes the container and its volume. Files that aren't pushed are lost.</p>
     <label class="flex flex-col gap-1.5"><span class="label">Type <code class="mono">{{$w.Name}}</code> to confirm</span>

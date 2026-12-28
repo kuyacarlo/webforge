@@ -1,0 +1,5 @@
+FROM gcr.io/distroless/static-debian12:nonroot
+COPY --chown=65532:65532 webforge-uidev /usr/local/bin/webforge-uidev
+ENV WEBFORGE_UI_LISTEN=:8090 WEBFORGE_UI_BASE_PATH=/app
+EXPOSE 8090
+ENTRYPOINT ["/usr/local/bin/webforge-uidev"]

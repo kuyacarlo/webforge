@@ -1,8 +1,11 @@
 // Assets-only Cloudflare Workers static-assets config for the WebForge homepage.
-// Serves site/dist on https://webforge.kuyacarlo.dev/ (custom domain on the
-// magallanes account). Deploy from site/: wrangler deploy
+// Serves the landing page at https://webforge.kuyacarlo.dev/ and forwards /app/*
+// plus ACME HTTP-01 challenges to the WebForge origin hostname. Set
+// WEBFORGE_ORIGIN_HOST to the tunnel public hostname for the demo service.
+// Deploy from site/.
 {
   "name": "webforge",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-25",
   "account_id": "04a311dd63265e896ca15a8e8124f144",
   "workers_dev": true,
@@ -12,7 +15,12 @@
       "custom_domain": true
     }
   ],
+  "vars": {
+    "WEBFORGE_ORIGIN_HOST": "webforge-origin.kuyacarlo.dev"
+  },
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": ["/app", "/app/*", "/.well-known/acme-challenge/*"]
   }
 }

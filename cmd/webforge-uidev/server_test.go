@@ -17,7 +17,11 @@ import (
 // Every screen renders with sample data and no bracketed placeholders.
 func TestEveryScreenRenders(t *testing.T) {
 	a, h := build(slog.New(slog.NewTextHandler(io.Discard, nil)))
-	srv := httptest.NewServer(h)
+	prefixed, err := appPrefix(h, "/app")
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv := httptest.NewServer(prefixed)
 	defer srv.Close()
 	id := func(name string) string {
 		w, err := a.st.WorkspaceByName(context.Background(), name)
@@ -44,9 +48,9 @@ func TestEveryScreenRenders(t *testing.T) {
 		"/login":              "Continue with Forgejo",
 		"/nope":               "This page doesn't exist",
 	} {
-		resp, err := noRedirect.Get(srv.URL + path)
+		resp, err := noRedirect.Get(srv.URL + "/app" + path)
 		if path == "/login" {
-			req, _ := http.NewRequest("GET", srv.URL+path, nil)
+			req, _ := http.NewRequest("GET", srv.URL+"/app"+path, nil)
 			req.AddCookie(&http.Cookie{Name: signedOutCk, Value: "1"})
 			resp, err = noRedirect.Do(req)
 		}
@@ -57,21 +61,58 @@ func TestEveryScreenRenders(t *testing.T) {
 		resp.Body.Close()
 		body := string(b)
 		if !strings.Contains(body, want) {
-			t.Errorf("%s (%d): missing %q", path, resp.StatusCode, want)
+			t.Errorf("/app%s (%d): missing %q", path, resp.StatusCode, want)
 		}
 		if m := bracket.FindString(body); m != "" {
 			t.Errorf("%s: placeholder %s", path, m)
 		}
+	}
+	appResp, err := noRedirect.Get(srv.URL + "/app/")
+	if err != nil {
+		t.Fatal(err)
+	}
+	appBody, _ := io.ReadAll(appResp.Body)
+	appResp.Body.Close()
+	if !strings.Contains(string(appBody), `<base href="/app/">`) {
+		t.Fatal("dashboard page is missing its /app/ base URL")
+	}
+	rootResp, err := noRedirect.Get(srv.URL + "/")
+	if err != nil {
+		t.Fatal(err)
+	}
+	rootResp.Body.Close()
+	if rootResp.StatusCode != http.StatusNotFound {
+		t.Fatalf("root landing path status = %d, want 404", rootResp.StatusCode)
+	}
+	canonical, err := noRedirect.Get(srv.URL + "/app")
+	if err != nil {
+		t.Fatal(err)
+	}
+	canonical.Body.Close()
+	if canonical.StatusCode != http.StatusPermanentRedirect || canonical.Header.Get("Location") != "/app/" {
+		t.Fatalf("/app canonical redirect = %d %q", canonical.StatusCode, canonical.Header.Get("Location"))
+	}
+	login, err := noRedirect.Get(srv.URL + "/app/auth/github/login")
+	if err != nil {
+		t.Fatal(err)
+	}
+	login.Body.Close()
+	if login.StatusCode != http.StatusFound || login.Header.Get("Location") != "/app/" {
+		t.Fatalf("fake login redirect = %d %q", login.StatusCode, login.Header.Get("Location"))
 	}
 }
 
 // The fake stream speaks the engine's JSON SSE format.
 func TestStreamIsEngineShaped(t *testing.T) {
 	a, h := build(slog.New(slog.NewTextHandler(io.Discard, nil)))
-	srv := httptest.NewServer(h)
+	prefixed, err := appPrefix(h, "/app")
+	if err != nil {
+		t.Fatal(err)
+	}
+	srv := httptest.NewServer(prefixed)
 	defer srv.Close()
 	w, _ := a.st.WorkspaceByName(context.Background(), "freestack")
-	resp, err := http.Get(srv.URL + "/api/workspaces/" + strconv.FormatInt(w.ID, 10) + "/build/stream")
+	resp, err := http.Get(srv.URL + "/app/api/workspaces/" + strconv.FormatInt(w.ID, 10) + "/build/stream")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -93,18 +134,18 @@ func TestSignOutFlow(t *testing.T) {
 	srv := httptest.NewServer(newServer(slog.New(slog.NewTextHandler(io.Discard, nil))))
 	defer srv.Close()
 	c := &http.Client{CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
-	resp, _ := c.PostForm(srv.URL+"/auth/logout", url.Values{})
+	resp, _ := c.PostForm(srv.URL+"/app/auth/logout", url.Values{})
 	if resp.StatusCode != http.StatusForbidden {
 		t.Fatalf("logout without token = %d", resp.StatusCode)
 	}
-	resp, _ = c.PostForm(srv.URL+"/auth/logout", url.Values{"csrf_token": {csrfToken}})
-	if resp.Header.Get("Location") != "/signed-out" {
+	resp, _ = c.PostForm(srv.URL+"/app/auth/logout", url.Values{"csrf_token": {csrfToken}})
+	if resp.Header.Get("Location") != "/app/signed-out" {
 		t.Fatalf("logout = %d %s", resp.StatusCode, resp.Header.Get("Location"))
 	}
-	req, _ := http.NewRequest("GET", srv.URL+"/", nil)
+	req, _ := http.NewRequest("GET", srv.URL+"/app/", nil)
 	req.AddCookie(resp.Cookies()[0])
 	resp, _ = c.Do(req)
-	if resp.Header.Get("Location") != "/login" {
+	if resp.Header.Get("Location") != "/app/login" {
 		t.Fatalf("signed-out dashboard = %s", resp.Header.Get("Location"))
 	}
 }

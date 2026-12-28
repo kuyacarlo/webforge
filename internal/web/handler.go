@@ -44,7 +44,7 @@ func New(d Deps) *Handler {
 		d.CurrentUser = func(r *http.Request) (core.User, bool) { return core.UserFrom(r.Context()) }
 	}
 	if d.LoginURL == nil {
-		d.LoginURL = func(p core.GitProvider) string { return fmt.Sprintf("/auth/%d/login", p.ID) }
+		d.LoginURL = func(p core.GitProvider) string { return fmt.Sprintf("auth/%d/login", p.ID) }
 	}
 	if d.IDEURL == nil {
 		d.IDEURL = func(core.Workspace) string { return "about:blank" }

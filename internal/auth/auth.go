@@ -49,7 +49,7 @@ type Store interface {
 type Config struct {
 	Store         Store
 	Box           *secretbox.Box // seals the short-lived OAuth state cookie
-	BaseURL       string         // dashboard origin, e.g. https://webforge.example.com
+	BaseURL       string         // dashboard URL, e.g. https://webforge.example.com/app
 	SecureCookies bool           // false only for plain-http local dev
 	SessionTTL    time.Duration  // default 30 days
 	LoginPath     string         // where RequireUser sends browsers; default /login
@@ -62,6 +62,7 @@ type Config struct {
 type Auth struct {
 	cfg        Config
 	callback   string
+	basePath   string
 	sessCookie string
 	authCookie string
 }
@@ -74,7 +75,7 @@ func New(cfg Config) (*Auth, error) {
 	}
 	u, err := url.Parse(strings.TrimRight(cfg.BaseURL, "/"))
 	if err != nil || u.Host == "" || (u.Scheme != "http" && u.Scheme != "https") {
-		return nil, errors.New("auth: BaseURL must be the dashboard origin, e.g. https://webforge.example.com")
+		return nil, errors.New("auth: BaseURL must be the dashboard URL, e.g. https://webforge.example.com/app")
 	}
 	if cfg.SessionTTL == 0 {
 		cfg.SessionTTL = 30 * 24 * time.Hour
@@ -96,7 +97,7 @@ func New(cfg Config) (*Auth, error) {
 	if cfg.SecureCookies {
 		prefix = "__Host-"
 	}
-	return &Auth{cfg: cfg, callback: u.String() + "/auth/callback",
+	return &Auth{cfg: cfg, callback: u.String() + "/auth/callback", basePath: strings.TrimRight(u.Path, "/"),
 		sessCookie: prefix + "wf_session", authCookie: prefix + "wf_oauth"}, nil
 }
 
@@ -167,7 +168,7 @@ func (a *Auth) login(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	st := oauthState{State: randomToken(), Verifier: oauth2.GenerateVerifier(), ProviderID: p.ID,
-		Next: safeNext(r.URL.Query().Get("next")), Expires: time.Now().Add(stateTTL)}
+		Next: a.localPath(safeNext(r.URL.Query().Get("next"))), Expires: time.Now().Add(stateTTL)}
 	raw, _ := json.Marshal(st)
 	sealed, err := a.cfg.Box.Seal(raw)
 	if err != nil {
@@ -187,6 +188,16 @@ func safeNext(next string) string {
 		return "/"
 	}
 	return next
+}
+
+func (a *Auth) localPath(path string) string {
+	if a.basePath == "" || path == a.basePath || strings.HasPrefix(path, a.basePath+"/") {
+		return path
+	}
+	if path == "/" {
+		return a.basePath + "/"
+	}
+	return a.basePath + path
 }
 
 func (a *Auth) readState(r *http.Request) (oauthState, error) {

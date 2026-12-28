@@ -157,7 +157,7 @@ Quality:
 - Postgres 15+ (`scripts/test-db.sh` spins a throwaway one on Podman)
 - Docker Engine **or** rootless Podman (`unix:///run/user/$UID/podman/podman.sock`)
 - `@devcontainers/cli` on PATH for `forge-container`
-- DNS: `webforge.<domain>` + `*.ws.<domain>` → server; Caddy DNS-01 for the wildcard
+- DNS: public site at `webforge.<domain>/`, dashboard at `webforge.<domain>/app`, and `*.ws.<domain>` → server; Caddy DNS-01 for the wildcard
 - Env: `deploy/webforge.env.example`
 
 ---

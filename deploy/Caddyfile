@@ -7,7 +7,8 @@
 	email {$WEBFORGE_ACME_EMAIL}
 }
 
-# Dashboard: a normal certificate via the HTTP-01 challenge.
+# Dashboard origin. Cloudflare's site Worker forwards /app/* here and keeps the
+# public webforge.<domain> Host header, so the root remains the static landing page.
 {$WEBFORGE_DASHBOARD_HOST} {
 	reverse_proxy webforge:8080
 }

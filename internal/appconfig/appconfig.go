@@ -49,8 +49,8 @@ func (c Config) Scheme() string {
 	return "http"
 }
 
-// DashboardURL is the public origin of the dashboard.
-func (c Config) DashboardURL() string { return c.Scheme() + "://" + c.DashboardHost }
+// DashboardURL is the public path-prefix URL of the dashboard.
+func (c Config) DashboardURL() string { return c.Scheme() + "://" + c.DashboardHost + "/app" }
 
 // WorkspaceSuffix is the host suffix every workspace and port subdomain ends with.
 func (c Config) WorkspaceSuffix() string { return ".ws." + c.Domain }
@@ -84,7 +84,7 @@ func Load(getenv func(string) string) (Config, error) {
 		return v
 	}
 
-	// Hostnames: apex domain plus the dashboard host, which must sit outside *.ws.
+	// Hostnames: apex domain plus the shared landing/dashboard host, outside *.ws.
 	c := Config{Domain: normHost(get("WEBFORGE_DOMAIN"))}
 	if c.Domain == "" {
 		fail("WEBFORGE_DOMAIN is required (apex domain, e.g. example.com)")

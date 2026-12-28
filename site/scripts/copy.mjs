@@ -9,7 +9,7 @@ const dist = join(root, "dist");
 
 mkdirSync(join(dist, "assets"), { recursive: true });
 for (const f of readdirSync(src)) {
-  if (f.endsWith(".html") || f.endsWith(".js")) {
+  if (f.endsWith(".html") || (f.endsWith(".js") && f !== "worker.js")) {
     cpSync(join(src, f), join(dist, f));
   }
 }

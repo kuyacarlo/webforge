@@ -77,9 +77,9 @@ func (h *Handler) dashboard(w http.ResponseWriter, r *http.Request) {
 		if q != "" {
 			v.Set("q", q)
 		}
-		t.Href = "/?" + v.Encode()
+		t.Href = "?" + v.Encode()
 	}
-	self := "/?" + url.Values{"filter": {filter}, "q": {q}}.Encode()
+	self := "?" + url.Values{"filter": {filter}, "q": {q}}.Encode()
 	d := map[string]any{"Filter": filter, "Q": q, "Tabs": tabs, "Rows": rows, "Poll": poll, "Self": self}
 	h.render(w, r, http.StatusOK, "main", "", h.page(w, r, "Workspaces", "workspaces", d))
 }
@@ -89,13 +89,13 @@ func (h *Handler) wsRow(ws core.Workspace, machines []core.MachineOption) wsRow 
 	id := fmt.Sprint(ws.ID)
 	switch ws.State {
 	case core.StateRunning:
-		row.Primary, row.PrimaryHref = "Open", "/w/"+id+"/ide"
+		row.Primary, row.PrimaryHref = "Open", "w/"+id+"/ide"
 	case core.StateBuilding, core.StatePending:
-		row.Primary, row.PrimaryHref, row.Last = "View logs", "/w/"+id+"/build", "Building…"
+		row.Primary, row.PrimaryHref, row.Last = "View logs", "w/"+id+"/build", "Building…"
 	case core.StateStopped:
-		row.Primary, row.PrimaryHref, row.PrimaryPost = "Start", "/w/"+id+"/start", true
+		row.Primary, row.PrimaryHref, row.PrimaryPost = "Start", "w/"+id+"/start", true
 	default:
-		row.Primary, row.PrimaryHref = "Details", "/w/"+id
+		row.Primary, row.PrimaryHref = "Details", "w/"+id
 	}
 	return row
 }

@@ -63,7 +63,7 @@ func (h *Handler) workspace(w http.ResponseWriter, r *http.Request) {
 		v.Tab = "ports"
 	}
 	for _, t := range wsTabs {
-		v.Tabs = append(v.Tabs, filterTab{ID: t[0], Label: t[1], Selected: t[0] == v.Tab, Href: fmt.Sprintf("/w/%d?tab=%s", ws.ID, t[0])})
+		v.Tabs = append(v.Tabs, filterTab{ID: t[0], Label: t[1], Selected: t[0] == v.Tab, Href: fmt.Sprintf("w/%d?tab=%s", ws.ID, t[0])})
 	}
 	machines, _ := h.d.Lifecycle.Machines(ctx)
 	v.Machine = machineSpec(machines, ws.MachineSize)

@@ -90,8 +90,8 @@ func (h *Handler) ownedWorkspace(ctx context.Context, r *http.Request) (core.Wor
 
 func (h *Handler) buildView(ctx context.Context, r *http.Request, ws core.Workspace) buildView {
 	machines, _ := h.d.Lifecycle.Machines(ctx)
-	v := buildView{W: ws, Machine: machineSpec(machines, ws.MachineSize), IDEHref: fmt.Sprintf("/w/%d/ide", ws.ID),
-		StreamURL: fmt.Sprintf("/api/workspaces/%d/build/stream", ws.ID)}
+	v := buildView{W: ws, Machine: machineSpec(machines, ws.MachineSize), IDEHref: fmt.Sprintf("/app/w/%d/ide", ws.ID),
+		StreamURL: fmt.Sprintf("api/workspaces/%d/build/stream", ws.ID)}
 	if h.d.CSRFToken != nil {
 		v.CSRF = h.d.CSRFToken(r)
 	}

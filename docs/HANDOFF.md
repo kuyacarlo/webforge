@@ -211,7 +211,8 @@ Every workspace and every forwarded port gets its own subdomain, and every reque
 
 **Hostnames:**
 
-- Dashboard: `webforge.<domain>`
+- Public site: `webforge.<domain>/` (static marketing site)
+- Dashboard: `webforge.<domain>/app`
 - IDE: `<workspace>.ws.<domain>` (openvscode-server on an internal port, connection token injected by the proxy)
 - Ports: `<port>-<workspace>.ws.<domain>`; PR twins later use `<port>-pr-<n>.ws.<domain>`
 - Caddy holds one wildcard cert for `*.ws.<domain>` (DNS-01) and forwards everything to the API.

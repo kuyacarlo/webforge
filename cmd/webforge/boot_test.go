@@ -164,26 +164,30 @@ func (b *bootServer) get(t *testing.T, rawURL string, hdr map[string]string) (*h
 }
 
 const dash = "http://webforge." + bootDomain
+const dashApp = dash + "/app"
 
 func TestBootSignInAndRouting(t *testing.T) {
 	b := startBoot(t, nil)
 
-	// Dashboard host serves health and the login seam.
-	if resp, body := b.get(t, dash+"/healthz", nil); resp.StatusCode != 200 {
-		t.Fatalf("dashboard /healthz = %d %s", resp.StatusCode, body)
+	// The origin rejects the landing root; Cloudflare owns it, and forwards /app.
+	if resp, _ := b.get(t, dash+"/", nil); resp.StatusCode != http.StatusNotFound {
+		t.Fatalf("origin landing root = %d", resp.StatusCode)
 	}
-	if resp, body := b.get(t, dash+"/login", nil); resp.StatusCode != 200 || !strings.Contains(body, "/auth/github/login") {
+	if resp, _ := b.get(t, "http://"+b.addr+"/healthz", nil); resp.StatusCode != 200 {
+		t.Fatalf("origin /healthz = %d", resp.StatusCode)
+	}
+	if resp, body := b.get(t, dashApp+"/login", nil); resp.StatusCode != 200 || !strings.Contains(body, `href="auth/github/login`) {
 		t.Fatalf("/login = %d %s", resp.StatusCode, body)
 	}
 
 	// Anonymous /api/me is refused.
-	if resp, _ := b.get(t, dash+"/api/me", nil); resp.StatusCode != http.StatusUnauthorized {
+	if resp, _ := b.get(t, dashApp+"/api/me", nil); resp.StatusCode != http.StatusUnauthorized {
 		t.Fatalf("anon /api/me = %d", resp.StatusCode)
 	}
 
 	// Fake GitHub OAuth -> callback -> session on the dashboard host.
-	resp, body := b.get(t, dash+"/auth/github/login?next=/api/me", nil)
-	if resp.StatusCode != 200 || resp.Request.URL.Host != "webforge."+bootDomain || resp.Request.URL.Path != "/api/me" {
+	resp, body := b.get(t, dashApp+"/auth/github/login?next=/api/me", nil)
+	if resp.StatusCode != 200 || resp.Request.URL.Host != "webforge."+bootDomain || resp.Request.URL.Path != "/app/api/me" {
 		t.Fatalf("sign-in ended at %s (%d): %s", resp.Request.URL, resp.StatusCode, body)
 	}
 	var me struct {
@@ -196,13 +200,13 @@ func TestBootSignInAndRouting(t *testing.T) {
 	}
 
 	// The seeded webforge.yml drives the machine list.
-	resp, body = b.get(t, dash+"/api/machines", nil)
+	resp, body = b.get(t, dashApp+"/api/machines", nil)
 	if resp.StatusCode != 200 || !strings.Contains(body, "small") {
 		t.Fatalf("/api/machines = %d %s", resp.StatusCode, body)
 	}
 
 	// Writes without the CSRF token are refused.
-	req, _ := http.NewRequest("POST", dash+"/api/workspaces", strings.NewReader(`{}`))
+	req, _ := http.NewRequest("POST", dashApp+"/api/workspaces", strings.NewReader(`{}`))
 	req.Header.Set("Content-Type", "application/json")
 	if r, err := b.client.Do(req); err != nil || r.StatusCode != http.StatusForbidden {
 		t.Fatalf("POST without CSRF = %v %v", r, err)
@@ -238,11 +242,11 @@ func TestBootSignInAndRouting(t *testing.T) {
 // authorize endpoint; the signed-in owner gets through the access check.
 func TestBootWorkspaceHostRoutesToProxy(t *testing.T) {
 	b := startBoot(t, nil)
-	resp, body := b.get(t, dash+"/auth/github/login?next=/api/me", nil)
+	resp, body := b.get(t, dashApp+"/auth/github/login?next=/api/me", nil)
 	var me struct {
 		ID int64 `json:"id"`
 	}
-	if resp.Request.URL.Path != "/api/me" || json.Unmarshal([]byte(body), &me) != nil || me.ID == 0 {
+	if resp.Request.URL.Path != "/app/api/me" || json.Unmarshal([]byte(body), &me) != nil || me.ID == 0 {
 		t.Fatalf("sign-in failed at %s: %s", resp.Request.URL, body)
 	}
 	st, closeStore := openTestStore(t, b.env)
@@ -268,7 +272,7 @@ func TestBootWorkspaceHostRoutesToProxy(t *testing.T) {
 	}
 	r.Body.Close()
 	loc, _ := url.Parse(r.Header.Get("Location"))
-	if r.StatusCode/100 != 3 || loc == nil || loc.Host != "webforge."+bootDomain {
+	if r.StatusCode/100 != 3 || loc == nil || loc.Host != "webforge."+bootDomain || loc.Path != "/app/proxy/authorize" {
 		t.Fatalf("anon ws = %d Location %q", r.StatusCode, r.Header.Get("Location"))
 	}
 
@@ -312,7 +316,7 @@ func (b *bootServer) signIn(t *testing.T, login string) (session, int) {
 	t.Helper()
 	b.fake.Login = login
 	c := b.newClient()
-	resp, err := c.Get(dash + "/auth/github/login?next=/api/me")
+	resp, err := c.Get(dashApp + "/auth/github/login?next=/api/me")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -353,10 +357,10 @@ func TestBootUI(t *testing.T) {
 
 	// Signed out: /login renders the provider button, / sends browsers to it.
 	anon := session{c: b.newClient()}
-	if resp, body := anon.do(t, "GET", dash+"/login", nil); resp.StatusCode != 200 || !strings.Contains(body, `href="/auth/github/login`) {
+	if resp, body := anon.do(t, "GET", dashApp+"/login", nil); resp.StatusCode != 200 || !strings.Contains(body, `href="auth/github/login`) {
 		t.Fatalf("/login = %d %.300s", resp.StatusCode, body)
 	}
-	if resp, _ := anon.do(t, "GET", dash+"/", nil); resp.Request.URL.Path != "/login" {
+	if resp, _ := anon.do(t, "GET", dashApp+"/", nil); resp.Request.URL.Path != "/app/login" {
 		t.Fatalf("anon / ended at %s", resp.Request.URL)
 	}
 
@@ -366,8 +370,8 @@ func TestBootUI(t *testing.T) {
 	}
 
 	// First run: no workspaces -> /welcome lists repos through the Repos adapter.
-	resp, body := admin.do(t, "GET", dash+"/", nil)
-	if resp.StatusCode != 200 || resp.Request.URL.Path != "/welcome" || !strings.Contains(body, "acme/app") {
+	resp, body := admin.do(t, "GET", dashApp+"/", nil)
+	if resp.StatusCode != 200 || resp.Request.URL.Path != "/app/welcome" || !strings.Contains(body, "acme/app") {
 		t.Fatalf("/ first run = %d at %s: %.300s", resp.StatusCode, resp.Request.URL, body)
 	}
 
@@ -380,26 +384,26 @@ func TestBootUI(t *testing.T) {
 		RepoFullName: "acme/app", Branch: "main", MachineSize: "small", State: core.StateStopped, VolumeName: "wftest-integration-ui"}); err != nil {
 		t.Fatal(err)
 	}
-	resp, body = admin.do(t, "GET", dash+"/", nil)
-	if resp.StatusCode != 200 || resp.Request.URL.Path != "/" || !strings.Contains(body, "ui-ws") {
+	resp, body = admin.do(t, "GET", dashApp+"/", nil)
+	if resp.StatusCode != 200 || resp.Request.URL.Path != "/app/" || !strings.Contains(body, "ui-ws") {
 		t.Fatalf("/ = %d at %s: %.300s", resp.StatusCode, resp.Request.URL, body)
 	}
 
 	// Unknown paths get the UI 404; API and auth routes still win over "/".
-	if resp, body := admin.do(t, "GET", dash+"/no/such/page", nil); resp.StatusCode != 404 || !strings.Contains(body, "This page doesn") {
+	if resp, body := admin.do(t, "GET", dashApp+"/no/such/page", nil); resp.StatusCode != 404 || !strings.Contains(body, "This page doesn") {
 		t.Fatalf("404 = %d %.200s", resp.StatusCode, body)
 	}
-	if resp, body := admin.do(t, "GET", dash+"/api/me", nil); resp.StatusCode != 200 || !strings.Contains(body, `"csrf_token"`) {
+	if resp, body := admin.do(t, "GET", dashApp+"/api/me", nil); resp.StatusCode != 200 || !strings.Contains(body, `"csrf_token"`) {
 		t.Fatalf("/api/me = %d %.200s", resp.StatusCode, body)
 	}
 	noFollow := *admin.c
 	noFollow.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
-	if r, err := noFollow.Get(dash + "/auth/github/login"); err != nil || r.StatusCode != http.StatusFound || !strings.HasPrefix(r.Header.Get("Location"), b.fake.URL()) {
+	if r, err := noFollow.Get(dashApp + "/auth/github/login"); err != nil || r.StatusCode != http.StatusFound || !strings.HasPrefix(r.Header.Get("Location"), b.fake.URL()) {
 		t.Fatalf("/auth/github/login = %v %v", r, err)
 	}
 
 	// Admin renders every adapter-backed panel.
-	resp, body = admin.do(t, "GET", dash+"/admin", nil)
+	resp, body = admin.do(t, "GET", dashApp+"/admin", nil)
 	for _, want := range []string{"Public ports", "octo", "ui-ws", "small"} {
 		if resp.StatusCode != 200 || !strings.Contains(body, want) {
 			t.Fatalf("/admin = %d lacks %q", resp.StatusCode, want)
@@ -407,7 +411,7 @@ func TestBootUI(t *testing.T) {
 	}
 
 	// Public ports switch rewrites locked.portVisibility.max in webforge.yml.
-	if resp, _ := admin.do(t, "POST", dash+"/admin/policies/public-ports", url.Values{"on": {"true"}}); resp.StatusCode != 200 {
+	if resp, _ := admin.do(t, "POST", dashApp+"/admin/policies/public-ports", url.Values{"on": {"true"}}); resp.StatusCode != 200 {
 		t.Fatalf("public-ports = %d", resp.StatusCode)
 	}
 	if yml, _ := st.AdminConfig(ctx); !strings.Contains(yml, "max: public") {
@@ -419,10 +423,10 @@ func TestBootUI(t *testing.T) {
 	if code != 200 {
 		t.Fatalf("second sign-in = %d", code)
 	}
-	if resp, _ := admin.do(t, "POST", fmt.Sprintf("%s/admin/users/%d/disable", dash, other.id), url.Values{}); resp.StatusCode != 200 {
+	if resp, _ := admin.do(t, "POST", fmt.Sprintf("%s/admin/users/%d/disable", dashApp, other.id), url.Values{}); resp.StatusCode != 200 {
 		t.Fatalf("disable = %d", resp.StatusCode)
 	}
-	if resp, _ := other.do(t, "GET", dash+"/api/me", nil); resp.StatusCode != http.StatusUnauthorized {
+	if resp, _ := other.do(t, "GET", dashApp+"/api/me", nil); resp.StatusCode != http.StatusUnauthorized {
 		t.Fatalf("disabled user's /api/me = %d", resp.StatusCode)
 	}
 	if _, code := b.signIn(t, "hubot"); code == 200 {
@@ -430,7 +434,7 @@ func TestBootUI(t *testing.T) {
 	}
 
 	// Closed sign-up refuses new users but keeps existing ones.
-	if resp, _ := admin.do(t, "POST", dash+"/admin/policies/open-signup", url.Values{"on": {"false"}}); resp.StatusCode != 200 {
+	if resp, _ := admin.do(t, "POST", dashApp+"/admin/policies/open-signup", url.Values{"on": {"false"}}); resp.StatusCode != 200 {
 		t.Fatalf("open-signup = %d", resp.StatusCode)
 	}
 	if _, code := b.signIn(t, "newcomer"); code == 200 {
@@ -441,11 +445,11 @@ func TestBootUI(t *testing.T) {
 	}
 
 	// Sign out lands on /signed-out and the session is gone.
-	resp, body = admin.do(t, "POST", dash+"/auth/logout", url.Values{})
-	if resp.StatusCode != 200 || resp.Request.URL.Path != "/signed-out" || !strings.Contains(body, "signed out") {
+	resp, body = admin.do(t, "POST", dashApp+"/auth/logout", url.Values{})
+	if resp.StatusCode != 200 || resp.Request.URL.Path != "/app/signed-out" || !strings.Contains(body, "signed out") {
 		t.Fatalf("logout = %d at %s", resp.StatusCode, resp.Request.URL)
 	}
-	if resp, _ := admin.do(t, "GET", dash+"/api/me", nil); resp.StatusCode != http.StatusUnauthorized {
+	if resp, _ := admin.do(t, "GET", dashApp+"/api/me", nil); resp.StatusCode != http.StatusUnauthorized {
 		t.Fatalf("/api/me after logout = %d", resp.StatusCode)
 	}
 }

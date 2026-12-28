@@ -188,10 +188,29 @@ func TestParseHost(t *testing.T) {
 
 func TestDashboardAndUnknownHosts(t *testing.T) {
 	f := newFixture(t)
-	if got := body(t, f.do("GET", "https://webforge.example.com/new", nil)); got != "dashboard:/new" {
+	if got := body(t, f.do("GET", "https://webforge.example.com/app/new", nil)); got != "dashboard:/new" {
 		t.Errorf("dashboard got %q", got)
 	}
-	resp := f.do("GET", "https://other.example.com/", browser)
+	if resp := f.do("GET", "https://webforge.example.com/", nil); resp.StatusCode != http.StatusNotFound {
+		t.Errorf("landing root reached the dashboard origin directly: %d", resp.StatusCode)
+	}
+	resp := f.do("GET", "https://webforge.example.com/app", nil)
+	if resp.StatusCode != http.StatusPermanentRedirect || resp.Header.Get("Location") != "/app/" {
+		t.Errorf("dashboard prefix canonical redirect = %d %q", resp.StatusCode, resp.Header.Get("Location"))
+	}
+
+	redirect, err := New(Options{Domain: "example.com", Key: testKey,
+		Dashboard:     http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { http.Redirect(w, r, "/login", http.StatusSeeOther) }),
+		SessionCookie: "s", Workspaces: f, Users: f, Ports: f, Addrs: f, Sessions: f})
+	if err != nil {
+		t.Fatal(err)
+	}
+	w := httptest.NewRecorder()
+	redirect.ServeHTTP(w, httptest.NewRequest("GET", "https://webforge.example.com/app/new", nil))
+	if w.Code != http.StatusSeeOther || w.Header().Get("Location") != "/app/login" {
+		t.Errorf("dashboard redirect lost base path: %d %q", w.Code, w.Header().Get("Location"))
+	}
+	resp = f.do("GET", "https://other.example.com/", browser)
 	if resp.StatusCode != http.StatusNotFound {
 		t.Errorf("unknown host status %d", resp.StatusCode)
 	}
@@ -208,6 +227,14 @@ func TestDashboardAndUnknownHosts(t *testing.T) {
 	}
 	if kind, _ := h2.parseHost("example.com"); kind != hostDashboard {
 		t.Errorf("apex dashboard kind %v", kind)
+	}
+	h3, err := New(Options{Domain: "example.com", Key: testKey, Dashboard: f.h.o.Dashboard,
+		SessionCookie: "s", Workspaces: f, Users: f, Ports: f, Addrs: f, Sessions: f})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if kind, _ := h3.parseHost("webforge.example.com"); kind != hostDashboard {
+		t.Errorf("default app dashboard kind %v", kind)
 	}
 }
 
@@ -235,7 +262,7 @@ func TestRedirectDance(t *testing.T) {
 		t.Fatalf("step1 status %d", resp.StatusCode)
 	}
 	loc, _ := url.Parse(resp.Header.Get("Location"))
-	if loc.Host != "webforge.example.com" || loc.Path != "/proxy/authorize" || loc.Scheme != "https" ||
+	if loc.Host != "webforge.example.com" || loc.Path != "/app/proxy/authorize" || loc.Scheme != "https" ||
 		loc.Query().Get("host") != "3000-demo.ws.example.com" || loc.Query().Get("rd") != "/app?x=1" {
 		t.Fatalf("step1 location %s", loc)
 	}
@@ -300,7 +327,7 @@ func TestRedirectDance(t *testing.T) {
 func TestTicketRules(t *testing.T) {
 	f := newFixture(t)
 	issue := func() string {
-		resp := f.do("GET", "https://webforge.example.com/proxy/authorize?host=demo.ws.example.com&rd=/x", func(r *http.Request) {
+		resp := f.do("GET", "https://webforge.example.com/app/proxy/authorize?host=demo.ws.example.com&rd=/x", func(r *http.Request) {
 			r.AddCookie(&http.Cookie{Name: "webforge_session", Value: "sess-owner"})
 		})
 		loc, _ := url.Parse(resp.Header.Get("Location"))
@@ -338,12 +365,12 @@ func TestAuthorizeEndpoint(t *testing.T) {
 	sess := func(name string) func(*http.Request) {
 		return func(r *http.Request) { r.AddCookie(&http.Cookie{Name: "webforge_session", Value: "sess-" + name}) }
 	}
-	base := "https://webforge.example.com/proxy/authorize?"
+	base := "https://webforge.example.com/app/proxy/authorize?"
 
 	// No session: go sign in first, then come back.
 	resp := f.do("GET", base+"host=3000-demo.ws.example.com&rd=/", nil)
 	loc, _ := url.Parse(resp.Header.Get("Location"))
-	if resp.StatusCode != http.StatusFound || loc.Path != "/login" || !strings.HasPrefix(loc.Query().Get("next"), "/proxy/authorize?") {
+	if resp.StatusCode != http.StatusFound || loc.Path != "/app/login" || !strings.HasPrefix(loc.Query().Get("next"), "/app/proxy/authorize?") {
 		t.Errorf("no session: %d %s", resp.StatusCode, loc)
 	}
 
