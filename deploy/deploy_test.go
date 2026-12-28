@@ -118,9 +118,10 @@ func TestInstallKeepsLandingAndDashboardOnSeparatePaths(t *testing.T) {
 	}
 	landing := read(t, "../site/src/index.html")
 	hasDemoLink := strings.Contains(landing, `href="/app/"`) && strings.Contains(landing, `>View demo</a>`)
-	hasOldCTA := strings.Contains(landing, `href="/app/login"`) || strings.Contains(landing, `href="/app/signup"`) || strings.Contains(landing, "Read the docs")
-	if !hasDemoLink || hasOldCTA {
-		t.Fatalf("landing page must offer only View demo and link it to /app:\n%s", landing)
+	hasInstallLink := strings.Contains(landing, `href="selfhost.html"`) && strings.Contains(landing, `>Install app</a>`)
+	hasOldCTA := strings.Contains(landing, `href="/app/login"`) || strings.Contains(landing, `href="/app/signup"`) || strings.Contains(landing, "Read the docs") || strings.Contains(landing, "Install on your server")
+	if !hasDemoLink || !hasInstallLink || hasOldCTA {
+		t.Fatalf("landing page must offer View demo and Install app without the old CTAs:\n%s", landing)
 	}
 }
 
