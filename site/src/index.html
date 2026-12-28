@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>WebForge — Self-hosted cloud dev environments</title>
 <meta name="description" content="Ready-to-code dev environments in the browser, on our cloud or your own servers.">
 <meta property="og:title" content="WebForge — Self-hosted cloud dev environments">
@@ -40,6 +41,7 @@
       <p class="m-0 max-w-[40rem] text-[clamp(1.0625rem,1.6vw,1.25rem)] leading-[1.6] text-text-2">Open any repo from GitHub, GitLab, Forgejo or Gitea in a container with an editor in the browser. Bring your devcontainer.json, or don't.</p>
       <div class="flex flex-wrap justify-center gap-3">
         <a href="/signup" class="inline-flex min-h-[3.125rem] items-center rounded-xl bg-accent px-6 font-semibold text-on-accent no-underline">Get started free</a>
+        <a href="#demo" class="inline-flex min-h-[3.125rem] items-center rounded-xl border border-border-strong px-6 text-text no-underline">View demo</a>
         <div class="group relative inline-flex">
           <a href="selfhost.html" aria-describedby="install-cmd" class="inline-flex min-h-[3.125rem] items-center gap-2.5 rounded-xl border border-border-strong px-6 text-text no-underline">Install on your server<svg class="h-[0.875em] w-[0.875em]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
           <div id="install-cmd" role="tooltip" class="absolute left-1/2 top-full z-[3] hidden w-max max-w-[min(26rem,90vw)] -translate-x-1/2 flex-col gap-2 rounded-xl border border-border-strong border-t-[0.625rem] border-t-transparent bg-surface px-3.5 py-3 [background-clip:padding-box] group-hover:flex group-focus-within:flex">
@@ -54,7 +56,7 @@
       </div>
     </section>
 
-    <section aria-label="Product demo" class="mx-auto box-border flex max-w-[75rem] flex-col gap-4 px-[clamp(1rem,4vw,2rem)] pb-20">
+    <section id="demo" aria-label="Product demo" class="mx-auto box-border flex max-w-[75rem] flex-col gap-4 px-[clamp(1rem,4vw,2rem)] pb-20">
       <div class="flex items-stretch gap-3">
         <div id="demo-tabs" role="tablist" aria-label="Demo chapters" class="grid min-w-0 flex-1 gap-3" style="grid-template-columns:repeat(auto-fit,minmax(13.75rem,1fr))"></div>
         <button id="demo-play" aria-label="Pause demo" class="flex h-[2.75rem] w-[2.75rem] flex-none cursor-pointer items-center justify-center self-start rounded-xl border border-border-strong bg-surface text-text"></button>
