@@ -129,7 +129,7 @@ Quality:
 | Wildcard TLS DNS-01 | Caddyfile block commented pending DNS plugin build | Medium |
 | Team/Billing/License/API keys/Notifications/Delete/Ops screens | Not implemented | Out of MVP scope; **License screen is a revenue dependency if self-hosted licensing is the business model — decide** |
 | WebForge Cloud | Spec mentions it; conflicts with "runs without me" | **Post-MVP, conditional** — see Business note |
-| License (BSL vs AGPL) | `LICENSE` placeholder | Owner decision; gates site/legal copy |
+| License | MIT chosen 2026-12-25; `LICENSE` and site copy updated | Closed |
 
 **Email verification decision (make it now):** with provider-only signup, the Git provider has already verified the email. Descope `/verify` for MVP and record that assumption; revisit if a provider without verified email is added.
 
@@ -157,7 +157,7 @@ Quality:
 - Postgres 15+ (`scripts/test-db.sh` spins a throwaway one on Podman)
 - Docker Engine **or** rootless Podman (`unix:///run/user/$UID/podman/podman.sock`)
 - `@devcontainers/cli` on PATH for `forge-container`
-- DNS: `webforge.<domain>` + `*.ws.<domain>` → server; Caddy DNS-01 for the wildcard
+- DNS: public site at `webforge.<domain>/`, dashboard at `webforge.<domain>/app`, and `*.ws.<domain>` → server; Caddy DNS-01 for the wildcard
 - Env: `deploy/webforge.env.example`
 
 ---

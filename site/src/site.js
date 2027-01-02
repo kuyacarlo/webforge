@@ -22,76 +22,20 @@
     });
   }
 
-  // Pricing: Cloud / Self-hosted tabs and Monthly / Yearly radio.
+  // Pricing: self-hosted plans only.
   var pricingRoot = document.querySelector("[data-pricing]");
   if (pricingRoot) {
-    var state = { mode: "cloud", yearly: true, open: 0 };
+    var state = { open: 0 };
 
-    var plans = {
-      cloud: [
-        { name: "Community", who: "For open-source projects and kicking the tires.", price: "Free", unit: "", note: "Public repositories only", cta: "Sign up free", href: "/signup", lead: "Includes:",
-          items: ["[HOURS] core-hours / month", "Small machines (2 vCPU · 4 GB)", "devcontainer.json support", "Browser editor and port forwarding", "Idle auto-stop"] },
-        { name: "Maker", who: "For one developer who lives in their workspaces.", price: "[PRICE]", unit: "/ month", note: "", cta: "Get Maker", href: "/signup", lead: "Everything in Community, plus:",
-          items: ["Private repositories", "[HOURS] core-hours / month", "Up to 8 vCPU · 16 GB", "Prebuilds on push", "Public share links for demos"] },
-        { name: "Team", who: "For small teams working on the same code.", price: "[PRICE]", unit: "/ user / month", note: "", cta: "Start 30-day trial", href: "/signup", hi: true, lead: "Everything in Maker, plus:",
-          items: ["Live PR twins for reviewers", "Org-wide port sharing", "Per-group spend limits", "Admin dashboard"] },
-        { name: "Business", who: "For companies with security and compliance needs.", price: "Custom", unit: "", note: "Annual contract", cta: "Contact sales", href: "contact.html", lead: "Everything in Team, plus:",
-          items: ["SSO (SAML, OIDC) and SCIM", "Audit log export", "Bring your own runners", "Data residency options", "Priority support and SLA"] }
-      ],
-      self: [
-        { name: "Self-hosted", who: "Run WebForge on your own server. Open source.", price: "Free", unit: "", note: "No user limit", cta: "Install now", href: "selfhost.html", lead: "Includes:",
-          items: ["Public and private repositories", "Unlimited users and workspaces", "One host with Docker", "Base config + devcontainer.json", "Community forum"] },
-        { name: "Self-hosted Business", who: "For teams that run it in production.", price: "[PRICE]", unit: "/ user / year", note: "License key, billed yearly", cta: "Start 30-day trial", href: "selfhost.html", hi: true, lead: "Everything in Self-hosted, plus:",
-          items: ["Prebuilds and live PR twins", "SSO (SAML, OIDC) and SCIM", "Audit log export", "Multi-host and Kubernetes", "Email support and LTS releases"] },
-        { name: "Self-hosted Enterprise", who: "For regulated and air-gapped environments.", price: "Custom", unit: "", note: "Annual contract", cta: "Contact sales", href: "contact.html", lead: "Everything in Business, plus:",
-          items: ["Air-gapped install bundle", "gVisor sandboxing", "Dedicated support engineer", "SLA", "Custom terms"] }
-      ]
-    };
-
-    var Y = "✓", N = "—";
-    var specs = {
-      cloud: [
-        ["g", "Workspaces"],
-        ["Repositories", "Public only", "Public + private", "Public + private", "Public + private"],
-        ["Included compute", "[HOURS] core-h", "[HOURS] core-h", "[HOURS] core-h / user", "Custom"],
-        ["Largest machine", "2 vCPU · 4 GB", "8 vCPU · 16 GB", "16 vCPU · 32 GB", "Custom"],
-        ["devcontainer.json and Features", Y, Y, Y, Y],
-        ["Idle auto-stop", Y, Y, Y, Y],
-        ["Prebuilds on push", N, Y, Y, Y],
-        ["Live PR twins", N, N, Y, Y],
-        ["g", "Collaboration"],
-        ["Users", "1", "1", "Per seat", "Per seat"],
-        ["Port sharing", "Private", "Private, public link", "Private, org, public", "Private, org, public"],
-        ["Spend limits", N, N, Y, Y],
-        ["g", "Security"],
-        ["SSO (SAML, OIDC) and SCIM", N, N, N, Y],
-        ["Audit log export", N, N, N, Y],
-        ["Bring your own runners", N, N, N, Y],
-        ["g", "Support"],
-        ["Support", "Community", "Email", "Email", "Priority + SLA"]
-      ],
-      self: [
-        ["g", "Workspaces"],
-        ["Repositories", "Public + private", "Public + private", "Public + private"],
-        ["Users", "Unlimited", "Per seat", "Per seat"],
-        ["Hosts", "1", "Multi-host, Kubernetes", "Multi-host, Kubernetes"],
-        ["Prebuilds and live PR twins", N, Y, Y],
-        ["g", "Security"],
-        ["SSO (SAML, OIDC) and SCIM", N, Y, Y],
-        ["Audit log export", N, Y, Y],
-        ["gVisor sandboxing", N, N, Y],
-        ["Air-gapped install bundle", N, N, Y],
-        ["g", "Support"],
-        ["Support", "Community", "Email + LTS releases", "Dedicated engineer + SLA"]
-      ]
-    };
+    var plans = [
+      { name: "Self-hosted", who: "Run WebForge on your own server. Open source.", price: "Free", unit: "", note: "No user limit", cta: "Install now", href: "selfhost.html", hi: true, lead: "Includes:",
+        items: ["Public and private repositories", "Unlimited users and workspaces", "One host with Docker", "Base config + devcontainer.json", "Community forum"] }
+    ];
 
     var faqs = [
-      ["What is the difference between Cloud and Self-hosted?", "Cloud runs on our servers, so you pay for seats and compute. Self-hosted runs on your hardware; the core is free and paid licenses add team and security features."],
-      ["Why is Cloud Community public repos only?", "Open-source work should never have to pay. Private code usually means you are building something for yourself or a company, so that is where paid plans start."],
-      ["What is a core-hour?", "One vCPU running for one hour. A 2 vCPU workspace open for 3 hours uses 6 core-hours. Stopped workspaces use none."],
-      ["Which Git hosts work?", "GitHub, GitLab, Forgejo and Gitea, on their cloud services or self-hosted."],
-      ["Can I move from Cloud to Self-hosted later?", "Yes. Both read the same config files, so your repos and devcontainer.json work unchanged."]
+      ["Is WebForge free to run myself?", "Yes. The core is free and open source, with no user limit."],
+      ["Which Git hosts work?", "GitHub, GitLab, Forgejo and Gitea, on their cloud services or on your own server."],
+      ["What do I need to self-host it?", "One Linux server, a domain and an OAuth app on your Git host. The Self-host page walks through install, DNS and TLS."]
     ];
 
     function el(tag, cls, text) {
@@ -102,59 +46,15 @@
     }
 
     var plansEl = document.getElementById("plans");
-    var rowsEl = document.getElementById("cmp-rows");
-    var headsEl = document.getElementById("cmp-heads");
-    var cmpTitle = document.getElementById("cmp-title");
-    var modeNote = document.getElementById("mode-note");
-    var periodWrap = document.getElementById("period-wrap");
     var faqEl = document.getElementById("faq-list");
 
-    function cellClass(v, hi) {
-      var c = "px-3.5 py-3";
-      if (v === N) return c + " text-[#8A929E]" + (hi ? " bg-[#0F1A2B]" : "");
-      if (v === Y) return c + " font-semibold text-text" + (hi ? " bg-[#0F1A2B]" : "");
-      return c + " text-text" + (hi ? " bg-[#0F1A2B]" : "");
-    }
-
     function render() {
-      var cloud = state.mode === "cloud";
-      var y = state.yearly;
-
-      // Mark the selected mode and period buttons.
-      document.querySelectorAll("[data-mode]").forEach(function (b) {
-        var on = b.getAttribute("data-mode") === state.mode;
-        b.setAttribute("aria-selected", on ? "true" : "false");
-        b.classList.toggle("bg-accent", on);
-        b.classList.toggle("text-on-accent", on);
-        b.classList.toggle("bg-transparent", !on);
-        b.classList.toggle("text-text-2", !on);
-      });
-      document.querySelectorAll("[data-period]").forEach(function (b) {
-        var on = (b.getAttribute("data-period") === "yearly") === y;
-        b.setAttribute("aria-checked", on ? "true" : "false");
-        b.classList.toggle("bg-[#242D3A]", on);
-        b.classList.toggle("text-text", on);
-        b.classList.toggle("bg-transparent", !on);
-        b.classList.toggle("text-text-2", !on);
-      });
-
-      // Period toggle only affects Cloud plan notes.
-      periodWrap.style.display = cloud ? "" : "none";
-      modeNote.textContent = cloud ? "We run it. Pay for seats and compute." : "You run it on your hardware. Pay only for licenses and support.";
-
-      // Plan cards.
       plansEl.textContent = "";
-      plans[cloud ? "cloud" : "self"].forEach(function (p) {
-        var note = p.note;
-        if (cloud && (p.name === "Maker" || p.name === "Team")) {
-          note = y ? "1 user · billed yearly" : "1 user · billed monthly";
-          if (p.name === "Team") note = y ? "Billed yearly · usage above quota billed hourly" : "Billed monthly · usage above quota billed hourly";
-        }
+      plans.forEach(function (p) {
         var card = el("section", "flex flex-col gap-5 rounded-2xl border p-7 " + (p.hi ? "border-accent bg-[#0F1A2B]" : "border-border bg-surface"));
         var head = el("div", "flex flex-col gap-1.5");
         var titleRow = el("div", "flex flex-wrap items-center gap-2");
         titleRow.appendChild(el("h2", "m-0 text-xl font-semibold", p.name));
-        if (p.tag) titleRow.appendChild(el("span", "rounded-full bg-surface-hover px-2 py-0.5 text-base text-text-2", p.tag));
         head.appendChild(titleRow);
         head.appendChild(el("span", "text-base leading-[1.5] text-text-3", p.who));
         card.appendChild(head);
@@ -163,7 +63,7 @@
         pr.appendChild(el("span", "font-display text-4xl font-semibold", p.price));
         if (p.unit) pr.appendChild(el("span", "text-base text-text-3", p.unit));
         price.appendChild(pr);
-        if (note) price.appendChild(el("span", "text-base text-text-3", note));
+        if (p.note) price.appendChild(el("span", "text-base text-text-3", p.note));
         card.appendChild(price);
         var btn = el("a", "flex min-h-[2.875rem] items-center justify-center rounded-[0.625rem] font-semibold no-underline " + (p.hi ? "bg-accent text-on-accent" : "border border-border-strong text-text"), p.cta);
         btn.href = p.href;
@@ -195,40 +95,6 @@
         plansEl.appendChild(card);
       });
 
-      // Compare table.
-      cmpTitle.textContent = cloud ? "Compare Cloud plans" : "Compare self-hosted plans";
-      headsEl.textContent = "";
-      // Empty first header keeps plan names above their own columns.
-      var featTh = el("th", "w-[32%] px-5 py-3.5 font-medium text-text-3");
-      featTh.appendChild(el("span", "sr-only", "Feature"));
-      headsEl.appendChild(featTh);
-      var cols = cloud ? ["Community", "Maker", "Team", "Business"] : ["Self-hosted", "Self-hosted Business", "Self-hosted Enterprise"];
-      cols.forEach(function (n) {
-        headsEl.appendChild(el("th", "px-3.5 py-3.5 font-semibold", n));
-      });
-
-      rowsEl.textContent = "";
-      var spec = specs[cloud ? "cloud" : "self"];
-      spec.forEach(function (r) {
-        if (r[0] === "g") {
-          var gtr = el("tr", "border-t border-border bg-raised");
-          var gth = el("th", "px-5 py-3 text-left text-base font-medium text-text-3", r[1]);
-          gth.colSpan = cols.length + 1;
-          gtr.appendChild(gth);
-          rowsEl.appendChild(gtr);
-          return;
-        }
-        var tr = el("tr", "border-t border-[#1C2430]");
-        tr.appendChild(el("td", "px-5 py-3", r[0]));
-        for (var i = 1; i < r.length; i++) {
-          var td = el("td", cellClass(r[i], i === 3));
-          td.textContent = r[i];
-          tr.appendChild(td);
-        }
-        rowsEl.appendChild(tr);
-      });
-
-      // FAQ.
       faqEl.textContent = "";
       faqs.forEach(function (q, i) {
         var open = state.open === i;
@@ -249,12 +115,6 @@
       });
     }
 
-    document.querySelectorAll("[data-mode]").forEach(function (b) {
-      b.addEventListener("click", function () { state.mode = b.getAttribute("data-mode"); render(); });
-    });
-    document.querySelectorAll("[data-period]").forEach(function (b) {
-      b.addEventListener("click", function () { state.yearly = b.getAttribute("data-period") === "yearly"; render(); });
-    });
     render();
   }
 

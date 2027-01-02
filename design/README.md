@@ -43,5 +43,5 @@ The files render inside the canvas runtime, not straight in a browser. To see a 
 
 - Pricing, quotas and amounts are placeholders: `[PRICE]`, `[HOURS]`, `[AMOUNT]`.
 - Brand and legal details: `[DOMAIN]`, `[LICENSE]`, `[COMPANY]`, `[INSTALL URL]`. Terms and Privacy need legal review.
-- License choice: BSL 1.1 or AGPL-3.0.
+- License: MIT (decided 2026-12-25).
 - Open Graph preview image.

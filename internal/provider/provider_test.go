@@ -129,9 +129,9 @@ func TestOAuthConfig(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		cfg := h.OAuth2("https://webforge.example.com/auth/callback")
+		cfg := h.OAuth2("https://webforge.example.com/app/auth/callback")
 		if cfg.Endpoint.AuthURL != c.authURL || cfg.Endpoint.TokenURL != c.tokURL || !slices.Equal(cfg.Scopes, c.scopes) ||
-			cfg.ClientID != "id" || cfg.ClientSecret != "sec" || cfg.RedirectURL != "https://webforge.example.com/auth/callback" {
+			cfg.ClientID != "id" || cfg.ClientSecret != "sec" || cfg.RedirectURL != "https://webforge.example.com/app/auth/callback" {
 			t.Errorf("%s: %+v", c.kind, cfg.Endpoint)
 		}
 	}

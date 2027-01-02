@@ -178,7 +178,7 @@ func TestLoginAndAuthRedirects(t *testing.T) {
 	if w.Code != 200 {
 		t.Fatalf("login = %d", w.Code)
 	}
-	mustContain(t, w.Body.String(), "Sign in to WebForge", "Continue with GitHub", "github.com", "/auth/1/login")
+	mustContain(t, w.Body.String(), "Sign in to WebForge", "Continue with GitHub", "github.com", "auth/1/login")
 
 	for _, p := range []string{"/", "/new", "/settings", "/w/1"} {
 		if w := e.do("GET", p, "", nil, nil); w.Code != http.StatusSeeOther || w.Header().Get("Location") != "/login" {
@@ -197,7 +197,7 @@ func TestDashboardFiltersAndSearch(t *testing.T) {
 		t.Fatalf("dashboard = %d", w.Code)
 	}
 	b := w.Body.String()
-	mustContain(t, b, "Workspaces", "para-po", "sgsite", "freestack", "4 vCPU · 8 GB", ">Open<", ">Start<", ">View logs<", `href="/admin"`)
+	mustContain(t, b, "Workspaces", "para-po", "sgsite", "freestack", "4 vCPU · 8 GB", ">Open<", ">Start<", ">View logs<", `href="admin"`, `<base href="/app/">`)
 	if !strings.Contains(b, `All <span class="text-text-3 font-mono">3</span>`) || !strings.Contains(b, `Active <span class="text-text-3 font-mono">2</span>`) {
 		t.Error("tab counts wrong")
 	}
@@ -214,7 +214,7 @@ func TestDashboardFiltersAndSearch(t *testing.T) {
 	if w.Code != http.StatusSeeOther || w.Header().Get("Location") != "/welcome" {
 		t.Fatalf("empty dashboard = %d %s", w.Code, w.Header().Get("Location"))
 	}
-	if b := e.do("GET", "/welcome", "user", nil, nil).Body.String(); strings.Contains(b, `href="/admin"`) {
+	if b := e.do("GET", "/welcome", "user", nil, nil).Body.String(); strings.Contains(b, `href="admin"`) {
 		t.Error("Admin link shown to non-admin")
 	}
 }
@@ -247,7 +247,7 @@ func TestCSRF(t *testing.T) {
 		t.Fatalf("legacy csrf field = %d, want 403", w.Code)
 	}
 	b := e.do("GET", "/", "admin", nil, nil).Body.String()
-	mustContain(t, b, `name="csrf_token" value="`+testToken+`"`, `action="/auth/logout"`, `aria-label="Sign out"`)
+	mustContain(t, b, `name="csrf_token" value="`+testToken+`"`, `action="auth/logout"`, `aria-label="Sign out"`)
 }
 
 func TestWorkspaceDetailAndPorts(t *testing.T) {
@@ -303,7 +303,7 @@ func TestBuildPage(t *testing.T) {
 	b := e.do("GET", "/w/"+id+"/build", "admin", nil, nil).Body.String()
 	// The page subscribes to the engine's JSON stream through the htmx SSE extension.
 	mustContain(t, b, "Cancel build", `aria-disabled="true"`, "Clone repository", `hx-ext="sse"`,
-		`sse-connect="/api/workspaces/`+id+`/build/stream"`, `sse-swap="step,line,done"`, `data-step="clone"`)
+		`sse-connect="/app/api/workspaces/`+id+`/build/stream"`, `sse-swap="step,line,done"`, `data-step="clone"`)
 
 	// The UI must not register the stream itself: the engine API owns that route.
 	if w := e.do("GET", "/api/workspaces/"+id+"/build/stream", "admin", nil, nil); w.Code != 404 {
@@ -312,7 +312,7 @@ func TestBuildPage(t *testing.T) {
 
 	// After "done", the client refetches the header with the outcome.
 	b = e.do("GET", "/w/"+id+"/build?done=1", "admin", nil, nil).Body.String()
-	mustContain(t, b, "Ready", `href="/w/`+id+`/ide" class="btn btn-primary`)
+	mustContain(t, b, "Ready", `href="/app/w/`+id+`/ide" class="btn btn-primary`)
 	b = e.do("GET", "/w/"+id+"/build?done=1&error=postCreateCommand+exited+1", "admin", nil, nil).Body.String()
 	mustContain(t, b, "Failed", "postCreateCommand exited 1", "Rebuild")
 	if strings.Contains(b, "sse-connect") {

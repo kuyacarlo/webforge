@@ -28,10 +28,7 @@
         <a href="docs.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Docs</a>
         <a href="changelog.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Changelog</a>
       </nav>
-      <div class="ml-auto flex gap-2 text-base">
-        <a href="/login" class="inline-flex min-h-[2.75rem] items-center px-3.5 text-text no-underline">Sign in</a>
-        <a href="/signup" class="inline-flex min-h-[2.75rem] items-center rounded-[0.5625rem] bg-accent px-4 font-semibold text-on-accent no-underline">Get started</a>
-      </div>
+      <div class="ml-auto flex gap-2 text-base"><a href="/app/login" class="inline-flex min-h-[2.75rem] items-center px-3 text-text-2 no-underline">Sign in</a><a href="/app/signup" class="inline-flex min-h-[2.75rem] items-center rounded-[0.5625rem] bg-accent px-4 font-semibold text-on-accent no-underline">Get started</a></div>
     </div>
   </header>
   <main class="mx-auto box-border flex max-w-[75rem] flex-wrap gap-12 px-[clamp(1rem,4vw,2rem)] pb-20 pt-[clamp(2.5rem,6vw,4.5rem)]">
@@ -48,15 +45,15 @@
     <article class="flex max-w-[47.5rem] min-w-0 flex-1 basis-[35rem] flex-col gap-8">
       <header class="flex flex-col gap-2.5">
         <h1 class="m-0 font-display text-[clamp(1.875rem,4vw,2.75rem)] font-semibold leading-[1.08] tracking-[-0.025em]">Privacy Policy</h1>
-        <p class="m-0 leading-[1.65] text-text-3">Last updated [DATE] · Applies to WebForge Cloud and this website. Draft for review by a lawyer before launch.</p>
+        <p class="m-0 leading-[1.65] text-text-3">Last updated [DATE] · Applies to this website and self-hosted WebForge. Draft for review by a lawyer before launch.</p>
       </header>
       <section id="summary" class="flex scroll-mt-6 flex-col gap-3">
         <h2 class="m-0 text-xl font-semibold">Short version</h2>
         <ul class="m-0 list-disc pl-5 leading-[1.8] text-text-2">
-          <li>We collect what we need to run your workspaces and bill you, nothing more.</li>
+          <li>The self-hosted software runs on your hardware; we do not receive your workspace data.</li>
           <li>We do not sell data, show ads, or train models on your code.</li>
           <li>You can export or delete your data yourself from Settings.</li>
-          <li>Self-hosted instances send us nothing except a license check.</li>
+          <li>Self-hosted instances send us nothing.</li>
         </ul>
       </section>
       <section id="collect" class="flex scroll-mt-6 flex-col gap-3">
@@ -68,7 +65,7 @@
               <tr class="border-t border-border"><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Git username, display name, avatar, email</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Your Git provider when you sign in</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Your account and sign-in</td></tr>
               <tr class="border-t border-border"><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Git access tokens (encrypted)</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Your Git provider</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Cloning and pushing your repos</td></tr>
               <tr class="border-t border-border"><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Repo contents, workspace files, secrets you add (encrypted)</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">You</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Running your workspaces</td></tr>
-              <tr class="border-t border-border"><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Workspace events and usage (start/stop times, compute used)</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Our servers</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Billing, limits, support</td></tr>
+              <tr class="border-t border-border"><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Workspace events and usage (start/stop times, compute used)</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Your server</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Billing, limits, support</td></tr>
               <tr class="border-t border-border"><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">IP address, browser, request logs</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Your browser</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Security and abuse prevention</td></tr>
               <tr class="border-t border-border"><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Billing name, address, tax ID</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">You, via the payment processor</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Invoices and tax</td></tr>
             </tbody>
@@ -81,7 +78,7 @@
           <table class="w-full min-w-[37.5rem] border-collapse text-base">
             <thead><tr><th class="px-3.5 py-2.5 text-left font-medium text-text-3">Processor</th><th class="px-3.5 py-2.5 text-left font-medium text-text-3">What for</th><th class="px-3.5 py-2.5 text-left font-medium text-text-3">Location</th></tr></thead>
             <tbody>
-              <tr class="border-t border-border"><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">[HOSTING PROVIDER]</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Servers that run WebForge Cloud and workspaces</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">[REGION]</td></tr>
+              <tr class="border-t border-border"><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">[HOSTING PROVIDER]</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Static hosting for this website</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">[REGION]</td></tr>
               <tr class="border-t border-border"><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">[PAYMENT PROCESSOR, e.g. Stripe or Paddle]</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Payments, invoices, card storage (we never see full card numbers)</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">[REGION]</td></tr>
               <tr class="border-t border-border"><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">[EMAIL PROVIDER]</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Verification, receipts and notification emails</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">[REGION]</td></tr>
               <tr class="border-t border-border"><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Your Git provider</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Sign-in and repo access you authorize</td><td class="px-3.5 py-3 align-top leading-[1.55] text-text-2">Their terms apply</td></tr>
@@ -123,7 +120,7 @@
     <div class="mx-auto box-border flex max-w-[75rem] flex-wrap justify-between gap-6 px-[clamp(1rem,4vw,2rem)] py-10 text-base">
       <div class="flex max-w-[21.25rem] flex-col gap-2">
         <span class="font-display font-semibold">WebForge</span>
-        <span class="leading-[1.6] text-text-3">Cloud dev environments, hosted or on your servers. [LICENSE]. Support: <a href="mailto:support@[DOMAIN]">support@[DOMAIN]</a></span>
+        <span class="leading-[1.6] text-text-3">Self-hosted cloud dev environments on your own servers. MIT License. Support: <a href="mailto:support@[DOMAIN]">support@[DOMAIN]</a></span>
       </div>
       <nav aria-label="Footer" class="-mt-3 flex content-start self-start max-w-[35rem] flex-wrap gap-x-6 gap-y-2.5">
         <a href="docs.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Docs</a>

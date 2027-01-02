@@ -1,0 +1,15 @@
+[Unit]
+Description=WebForge hosted UI demo
+
+[Container]
+ContainerName=webforge-uidev
+Image=localhost/webforge-uidev:latest
+Network=ferretops-app
+Environment=WEBFORGE_UI_LISTEN=:8090
+Environment=WEBFORGE_UI_BASE_PATH=/app
+
+[Service]
+Restart=always
+
+[Install]
+WantedBy=default.target

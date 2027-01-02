@@ -71,6 +71,7 @@ func (f PolicyFunc) MaxPortVisibility(ctx context.Context) core.Visibility { ret
 type Options struct {
 	Domain        string // apex, e.g. example.com
 	DashboardHost string // default webforge.<Domain>
+	DashboardPath string // dashboard prefix on the public site host; default /app
 	Secure        bool   // https URLs and Secure, __Host- cookies (false only for local HTTP dev)
 	Key           []byte // WEBFORGE_SECRET_KEY bytes; signs tickets and cookies, derives IDE tokens
 
@@ -129,8 +130,14 @@ func New(o Options) (*Handler, error) {
 	if o.DashboardHost == "" {
 		o.DashboardHost = "webforge." + o.Domain
 	}
+	if o.DashboardPath == "" {
+		o.DashboardPath = "/app"
+	}
+	if !strings.HasPrefix(o.DashboardPath, "/") || strings.HasSuffix(o.DashboardPath, "/") || strings.Contains(o.DashboardPath, "..") {
+		return nil, errors.New("proxy: DashboardPath must be a clean path prefix such as /app")
+	}
 	if o.LoginPath == "" {
-		o.LoginPath = "/login"
+		o.LoginPath = o.DashboardPath + "/login"
 	}
 	if o.CookieTTL == 0 {
 		o.CookieTTL = DefaultCookieTTL
@@ -160,11 +167,21 @@ func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	kind, t := h.parseHost(r.Host)
 	switch kind {
 	case hostDashboard:
-		if r.URL.Path == authorizePath {
-			h.authorize(w, r)
+		if r.URL.Path == h.o.DashboardPath {
+			http.Redirect(w, r, h.o.DashboardPath+"/", http.StatusPermanentRedirect)
 			return
 		}
-		h.o.Dashboard.ServeHTTP(w, r)
+		if !strings.HasPrefix(r.URL.Path, h.o.DashboardPath+"/") {
+			http.NotFound(w, r)
+			return
+		}
+		app := r.Clone(r.Context())
+		app.URL.Path = strings.TrimPrefix(r.URL.Path, h.o.DashboardPath)
+		if app.URL.Path == authorizePath {
+			h.authorize(w, app)
+			return
+		}
+		h.o.Dashboard.ServeHTTP(dashboardResponseWriter{ResponseWriter: w, prefix: h.o.DashboardPath}, app)
 	case hostWorkspace:
 		h.serveWorkspace(w, r, t)
 	default:

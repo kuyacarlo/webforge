@@ -104,6 +104,27 @@ func dryRun(t *testing.T, dir, mode string) string {
 	return string(out)
 }
 
+func TestInstallKeepsLandingAndDashboardOnSeparatePaths(t *testing.T) {
+	if runtime.GOOS != "linux" {
+		t.Skip("install.sh targets Linux")
+	}
+	out := dryRun(t, t.TempDir(), "compose")
+	if !strings.Contains(out, "Dashboard:       https://webforge.example.com/app") {
+		t.Fatalf("default dashboard URL is missing:\n%s", out)
+	}
+	site := read(t, "../site/wrangler.jsonc")
+	if !strings.Contains(site, `"pattern": "webforge.kuyacarlo.dev"`) || !strings.Contains(site, `"run_worker_first": ["/app", "/app/*", "/.well-known/acme-challenge/*"]`) {
+		t.Fatalf("static site root and dashboard path must have separate routing:\n%s", site)
+	}
+	landing := read(t, "../site/src/index.html")
+	hasDemoLink := strings.Contains(landing, `href="/app/"`) && strings.Contains(landing, `>View demo</a>`)
+	hasInstallLink := strings.Contains(landing, `href="selfhost.html"`) && strings.Contains(landing, `>Install app</a>`)
+	hasOldCTA := strings.Contains(landing, `href="/app/login"`) || strings.Contains(landing, `href="/app/signup"`) || strings.Contains(landing, "Read the docs") || strings.Contains(landing, "Install on your server")
+	if !hasDemoLink || !hasInstallLink || hasOldCTA {
+		t.Fatalf("landing page must offer View demo and Install app without the old CTAs:\n%s", landing)
+	}
+}
+
 func writeEnv(t *testing.T, dir, name, body string) {
 	t.Helper()
 	cfg := filepath.Join(dir, "cfg", "webforge")

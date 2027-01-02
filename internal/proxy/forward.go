@@ -117,6 +117,6 @@ func (h *Handler) page(w http.ResponseWriter, r *http.Request, status int, title
 	w.WriteHeader(status)
 	_ = pageTmpl.Execute(w, map[string]string{
 		"Title": title, "Detail": detail,
-		"Dashboard": h.scheme() + "://" + h.dashHost + portSuffix(r.Host) + "/",
+		"Dashboard": h.scheme() + "://" + h.dashHost + portSuffix(r.Host) + h.o.DashboardPath + "/",
 	})
 }

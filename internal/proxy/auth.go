@@ -140,7 +140,7 @@ func (h *Handler) cookieUser(r *http.Request, host string) (int64, bool) {
 // redirectToAuthorize sends a browser through the dashboard to get a cookie.
 func (h *Handler) redirectToAuthorize(w http.ResponseWriter, r *http.Request, host string) {
 	q := url.Values{"host": {host}, "rd": {r.URL.RequestURI()}}
-	dest := h.scheme() + "://" + h.dashHost + portSuffix(r.Host) + authorizePath + "?" + q.Encode()
+	dest := h.scheme() + "://" + h.dashHost + portSuffix(r.Host) + h.o.DashboardPath + authorizePath + "?" + q.Encode()
 	w.Header().Set("Cache-Control", "no-store")
 	http.Redirect(w, r, dest, http.StatusFound)
 }
@@ -162,7 +162,7 @@ func (h *Handler) authorize(w http.ResponseWriter, r *http.Request) {
 
 	user, ok := h.sessionUser(r)
 	if !ok {
-		login := h.o.LoginPath + "?" + url.Values{"next": {r.URL.RequestURI()}}.Encode()
+		login := h.o.LoginPath + "?" + url.Values{"next": {h.o.DashboardPath + r.URL.RequestURI()}}.Encode()
 		http.Redirect(w, r, login, http.StatusFound)
 		return
 	}
@@ -216,3 +216,30 @@ func safePath(rd string) string {
 	}
 	return rd
 }
+
+type dashboardResponseWriter struct {
+	http.ResponseWriter
+	prefix string
+}
+
+func (w dashboardResponseWriter) WriteHeader(status int) {
+	for _, key := range []string{"Location", "HX-Redirect"} {
+		if path := w.Header().Get(key); strings.HasPrefix(path, "/") &&
+			!strings.HasPrefix(path, w.prefix+"/") && !strings.HasPrefix(path, w.prefix+"?") && path != w.prefix {
+			w.Header().Set(key, w.prefix+path)
+		}
+	}
+	w.ResponseWriter.WriteHeader(status)
+}
+
+func (w dashboardResponseWriter) Write(p []byte) (int, error) {
+	return w.ResponseWriter.Write(p)
+}
+
+func (w dashboardResponseWriter) Flush() {
+	if f, ok := w.ResponseWriter.(http.Flusher); ok {
+		f.Flush()
+	}
+}
+
+func (w dashboardResponseWriter) Unwrap() http.ResponseWriter { return w.ResponseWriter }

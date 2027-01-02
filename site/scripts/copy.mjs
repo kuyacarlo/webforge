@@ -12,7 +12,7 @@ for (const f of readdirSync(src)) {
   if (f === "favicon.svg") {
     cpSync(join(src, f), join(dist, f));
   }
-  if (f.endsWith(".html") || f.endsWith(".js")) {
+  if (f.endsWith(".html") || (f.endsWith(".js") && f !== "worker.js")) {
     cpSync(join(src, f), join(dist, f));
   }
 }

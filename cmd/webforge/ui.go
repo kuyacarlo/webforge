@@ -46,7 +46,7 @@ func mountUI(mux *http.ServeMux, d uiDeps) {
 		Store:     d.Store,
 		Lifecycle: d.Lifecycle,
 		CSRFToken: auth.CSRFToken,
-		LoginURL:  func(p core.GitProvider) string { return "/auth/" + string(p.Kind) + "/login" },
+		LoginURL:  func(p core.GitProvider) string { return "auth/" + string(p.Kind) + "/login" },
 
 		HostStats:      d.Engine.HostStats,
 		IdleWarning:    idleWarning(d.Idle, d.Store, d.IdleTimeout, time.Now),

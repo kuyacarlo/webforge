@@ -89,7 +89,7 @@ _(Diagram: see the live handoff doc at https://claude.ai/artifact/ShdZFTEcsJ6CAA
 | Devcontainer build | **Wrap** `@devcontainers/cli` (`up`, `build`, `read-configuration`, `exec`) | Do not fork it. A thin Go wrapper named `forge-container` shells out to the upstream CLI |
 | Browser IDE | openvscode-server, injected into the workspace image at `/opt/webforge` | Works in arbitrary images; extensions from Open VSX |
 | In-workspace agent | Small static Go binary, also in `/opt/webforge` | Heartbeat, idle detection, port discovery, lifecycle-hook status |
-| License | Undecided (BSL 1.1 vs AGPL-3.0) | Leave a `LICENSE` placeholder; ask the owner before publishing |
+| License | MIT (decided 2026-12-25) | `LICENSE` holds the MIT text |
 
 Repo layout (monorepo, pnpm for JS):
 
@@ -211,7 +211,8 @@ Every workspace and every forwarded port gets its own subdomain, and every reque
 
 **Hostnames:**
 
-- Dashboard: `webforge.<domain>`
+- Public site: `webforge.<domain>/` (static marketing site)
+- Dashboard: `webforge.<domain>/app`
 - IDE: `<workspace>.ws.<domain>` (openvscode-server on an internal port, connection token injected by the proxy)
 - Ports: `<port>-<workspace>.ws.<domain>`; PR twins later use `<port>-pr-<n>.ws.<domain>`
 - Caddy holds one wildcard cert for `*.ws.<domain>` (DNS-01) and forwards everything to the API.
@@ -313,7 +314,7 @@ Ship in this order; each step ends with something you can demo on the owner's ho
 
 **Open decisions (ask, don't guess):**
 
-- License: BSL 1.1 vs AGPL-3.0. AGPL keeps open-source grants (e.g. NLnet) available; BSL blocks them.
+- License: MIT (decided 2026-12-25). Permissive: commercial use is allowed; revisit only if a source-available license is ever needed.
 - Next.js vs Go templates for the app UI.
 - Prices, core-hour quotas, install URL and image name are placeholders on the canvas (`[PRICE]`, `[HOURS]`, `[INSTALL URL]`, `[IMAGE]`).
 
@@ -337,7 +338,7 @@ The whole UI got a "would I want this?" pass. Build to the canvas as it is now.
 - **Ops panel** was rebuilt as a dense console: top bar with a `production` environment badge and a jump-to search, nav rail with live counts, stat strips, filters, bulk actions, pagination and a detail drawer. Disabling an account needs an inline confirm.
 - **Cut:** cookie banner (use cookieless analytics), dashboard tips box, "SSH & desktop editors – Coming later" card, "(coming)" docs nav items, the 404's third button, two false Home claims.
 - **Copy:** no ALL-CAPS labels anywhere (table headers included). No lines that narrate the UI ("Click a row to see its details", "Every action here is written to the audit log").
-- **Sample data:** in-app mockups use plausible sample values (names, dates, sizes). Only undecided business facts stay bracketed: `[PRICE]`, `[HOURS]`, `[AMOUNT]`, `[DOMAIN]`, `[LICENSE]`, `[INSTALL URL]`.
+- **Sample data:** in-app mockups use plausible sample values (names, dates, sizes). Only undecided business facts stay bracketed: `[PRICE]`, `[HOURS]`, `[AMOUNT]`, `[DOMAIN]`, `[INSTALL URL]`.
 
 ## What's in the handoff zip
 

@@ -5,9 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <title>WebForge — Pricing</title>
-<meta name="description" content="WebForge pricing for Cloud and self-hosted plans.">
+<meta name="description" content="WebForge pricing for self-hosted plans.">
 <meta property="og:title" content="WebForge — Pricing">
-<meta property="og:description" content="WebForge pricing for Cloud and self-hosted plans.">
+<meta property="og:description" content="WebForge pricing for self-hosted plans.">
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,48 +28,22 @@
         <a href="docs.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Docs</a>
         <a href="changelog.html" class="inline-flex min-h-[2.75rem] items-center px-2.5 text-text-2 no-underline">Changelog</a>
       </nav>
-      <div class="ml-auto flex gap-2 text-base">
-        <a href="/login" class="inline-flex min-h-[2.75rem] items-center px-3.5 text-text no-underline">Sign in</a>
-        <a href="/signup" class="inline-flex min-h-[2.75rem] items-center rounded-[0.5625rem] bg-accent px-4 font-semibold text-on-accent no-underline">Get started</a>
-      </div>
+      <div class="ml-auto flex gap-2 text-base"><a href="/app/login" class="inline-flex min-h-[2.75rem] items-center px-3 text-text-2 no-underline">Sign in</a><a href="/app/signup" class="inline-flex min-h-[2.75rem] items-center rounded-[0.5625rem] bg-accent px-4 font-semibold text-on-accent no-underline">Get started</a></div>
     </div>
   </header>
 
   <main class="mx-auto box-border flex max-w-[75rem] flex-col gap-14 px-[clamp(1rem,4vw,2rem)] pb-20 pt-[clamp(3rem,7vw,5.5rem)]">
     <div class="flex flex-col items-center gap-4 text-center">
       <h1 class="m-0 font-display text-[clamp(2.25rem,5vw,3.75rem)] font-semibold leading-[1.05] tracking-[-0.03em]">Pricing</h1>
-      <p class="m-0 max-w-[35rem] text-[1.125rem] leading-[1.6] text-text-2">Free for public repos; paid plans are priced per seat, on our cloud or your own servers.</p>
-      <div role="tablist" aria-label="Deployment" class="flex gap-1 rounded-xl border border-border-strong bg-raised p-1">
-        <button role="tab" data-mode="cloud" aria-selected="true" class="min-h-[2.75rem] rounded-[0.5625rem] border-0 bg-accent px-5 text-base font-semibold text-on-accent">WebForge Cloud</button>
-        <button role="tab" data-mode="self" aria-selected="false" class="min-h-[2.75rem] rounded-[0.5625rem] border-0 bg-transparent px-5 text-base font-semibold text-text-2">Self-hosted</button>
-      </div>
-      <p id="mode-note" class="m-0 text-base text-text-3">We run it. Pay for seats and compute.</p>
-      <div id="period-wrap" role="radiogroup" aria-label="Billing period" class="flex items-center gap-1 rounded-[0.625rem] border border-border bg-surface p-1">
-        <button role="radio" data-period="monthly" aria-checked="false" class="min-h-[2.75rem] rounded-[0.4375rem] border-0 bg-transparent px-4 text-base font-medium text-text-2">Monthly</button>
-        <button role="radio" data-period="yearly" aria-checked="true" class="min-h-[2.75rem] rounded-[0.4375rem] border-0 bg-[#242D3A] px-4 text-base font-medium text-text">Yearly</button>
-      </div>
+      <p class="m-0 max-w-[35rem] text-[1.125rem] leading-[1.6] text-text-2">The core is free and open source, with no user limit.</p>
     </div>
 
-    <div id="plans" class="grid grid-cols-[repeat(auto-fit,minmax(15.625rem,1fr))] items-stretch gap-3.5"></div>
+    <div id="plans" class="mx-auto grid w-full max-w-[24rem] grid-cols-1 items-stretch gap-3.5"></div>
 
     <a href="education.html" class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-xl border border-border bg-raised px-6 py-5 text-text no-underline">
       <span class="flex flex-col gap-1"><span class="font-semibold">Schools, bootcamps and student orgs</span><span class="text-base text-text-3">Discounts for schools, bootcamps and student organizations.</span></span>
       <span class="font-medium text-text-2">See the education program →</span>
     </a>
-
-    <section aria-labelledby="cmp" class="flex flex-col gap-4">
-      <h2 id="cmp-title" class="m-0 font-display text-[1.875rem] font-semibold">Compare Cloud plans</h2>
-      <div class="min-h-[50rem] overflow-x-auto rounded-xl border border-border bg-surface">
-        <table class="w-full min-w-[51.25rem] border-collapse text-base">
-          <thead>
-            <tr id="cmp-heads" class="text-left">
-              <th class="w-[32%] px-5 py-3.5 font-medium text-text-3"><span class="sr-only">Feature</span></th>
-            </tr>
-          </thead>
-          <tbody id="cmp-rows"></tbody>
-        </table>
-      </div>
-    </section>
 
     <section aria-labelledby="faq" class="mx-auto flex w-full max-w-[51.25rem] flex-col gap-4">
       <h2 id="faq" class="m-0 font-display text-[1.875rem] font-semibold">Questions</h2>
@@ -81,7 +55,7 @@
     <div class="mx-auto box-border flex max-w-[75rem] flex-wrap justify-between gap-6 px-[clamp(1rem,4vw,2rem)] py-10 text-base">
       <div class="flex max-w-[21.25rem] flex-col gap-2">
         <span class="font-display font-semibold">WebForge</span>
-        <span class="leading-[1.6] text-text-3">Cloud dev environments, hosted or on your servers. [LICENSE]. Support: <a href="mailto:support@[DOMAIN]">support@[DOMAIN]</a></span>
+        <span class="leading-[1.6] text-text-3">Self-hosted cloud dev environments on your own servers. MIT License. Support: <a href="mailto:support@[DOMAIN]">support@[DOMAIN]</a></span>
       </div>
       <nav aria-label="Footer" class="-mt-3 flex content-start self-start max-w-[35rem] flex-wrap gap-x-6 gap-y-2.5">
         <a href="docs.html" class="inline-flex min-h-[2.75rem] items-center text-text-2 no-underline">Docs</a>
